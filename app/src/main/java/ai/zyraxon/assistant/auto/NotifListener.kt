@@ -16,6 +16,7 @@ class NotifListener : NotificationListenerService() {
             val title = ex.getCharSequence(Notification.EXTRA_TITLE)?.toString().orEmpty()
             val text = (ex.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: ex.getCharSequence(Notification.EXTRA_TEXT))?.toString().orEmpty()
             if (title.isEmpty() && text.isEmpty()) return
+            Thread { runCatching { ai.zyraxon.assistant.radar.RadarRuntime.ingest(applicationContext, (sbn.packageName + ": " + title).take(80), title + ". " + text) } }.start()
             Thread { runCatching { AutoRuntime.event(applicationContext, Kind.NOTIFICATION, from = title, text = text, pkg = sbn.packageName) } }.start()
         } catch (_: Exception) {}
     }

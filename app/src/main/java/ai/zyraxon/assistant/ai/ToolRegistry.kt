@@ -250,6 +250,28 @@ object ToolRegistry {
             .put("parameters", S(JSONObject().put("name", str()).put("export", bool()), emptyList())),
         "skill_delete" to JSONObject().put("description", "Delete a saved skill.").put("parameters", S(JSONObject().put("name", str()), listOf("name"))),
         "skill_import" to JSONObject().put("description", "Load a .zxskill file (from a download or a shared file) as a skill.").put("parameters", S(JSONObject().put("path", str()), listOf("path"))),
+        "skill_learn" to JSONObject()
+            .put("description", "Keep what you just did on the phone as a reusable skill. After you finish a task with open_app / tap_text / type_text / press_key and the person would want it again (or says \"remember this\"), call this: the steps you took are saved the same way a recorded skill is, so skill_run can repeat them later with other values. Pass `name`, `description`, and `params` = {\"literal you typed\":\"param_name\"} for values that change each time (a number, an amount, a name).")
+            .put("parameters", S(JSONObject().put("name", str()).put("description", str()).put("params", JSONObject().put("type", "object")), emptyList())),
+        "radar_list" to JSONObject()
+            .put("description", "Today's radar: what is coming up, owed or promised — bills, meetings, deadlines, deliveries, trips, promises — read from the person's notifications and messages in any language. scope: brief (default: overdue, today, upcoming, undated, inbox count) | today | upcoming (days) | overdue | undated | all | inbox (messages waiting for you to read; add what matters with radar_add).")
+            .put("parameters", S(JSONObject().put("scope", str()).put("days", num()), emptyList())),
+        "radar_add" to JSONObject()
+            .put("description", "Put something on the radar: kind bill | meeting | deadline | delivery | travel | promise | event | other, a `title`, optional `detail`, `due` (\"2026-12-05\" or \"2026-12-05 17:30\" local time), `amount` and `currency`, `source`. Pass `from_inbox` = the inbox message id it came from.")
+            .put("parameters", S(JSONObject().put("title", str()).put("kind", str()).put("detail", str()).put("due", str()).put("due_ms", num()).put("all_day", bool())
+                .put("amount", str()).put("currency", str()).put("source", str()).put("from_inbox", str()), listOf("title"))),
+        "radar_update" to JSONObject()
+            .put("description", "Change a radar item: action done | snooze (minutes, or until=\"2026-12-05 09:00\") | dismiss | reopen | remove, with the item `id`. action=clear_inbox empties the inbox (or only `ids`).")
+            .put("parameters", S(JSONObject().put("action", str()).put("id", str()).put("minutes", num()).put("until", str()).put("ids", JSONObject().put("type", "array").put("items", str())), listOf("action"))),
+        "radar_settings" to JSONObject()
+            .put("description", "The radar's own settings: enabled, lead_minutes (reminder before a timed item), morning_hour (reminder hour for day-only items), speak_reminders, keep_days. Returns the current values and whether notification access is on (the radar needs it to see other apps' messages).")
+            .put("parameters", S(JSONObject().put("enabled", bool()).put("lead_minutes", num()).put("morning_hour", num()).put("speak_reminders", bool()).put("keep_days", num()), emptyList())),
+        "brief_say" to JSONObject()
+            .put("description", "Say something aloud through the phone's voice (the daily brief's voice). `text` is exactly what the person hears; call it once per part, in their language. aloud=false shows it as a notification instead.")
+            .put("parameters", S(JSONObject().put("text", str()).put("aloud", bool()), listOf("text"))),
+        "brief_schedule" to JSONObject()
+            .put("description", "The daily morning brief: action status | set | on | off | run_now. `time` \"07:30\", `days` all | weekdays | weekends | mon,wed,fri, `speak` (aloud or as a notification), `style` (words about what to favour, e.g. \"short, bills first\"). It runs by itself every chosen day, even with the app closed.")
+            .put("parameters", S(JSONObject().put("action", str()).put("time", str()).put("days", str()).put("speak", bool()).put("style", str()), listOf("action"))),
         "autopilot_add" to JSONObject()
             .put("description", "Make a rule that wakes you by itself when something happens on the phone, then do `task` without asking. kind: sms | notification | call | daily | once | interval | battery | app. Fill only what the rule needs: `from` (sender name/number/app title), `any` (words, at least one), `all`, `none`, `time` \"HH:MM\" (daily), `in_minutes` or `at_ms` (once), `every_minutes` (interval), `below` (battery %), `pkg` (app package or name, for app/notification). Turn the user's sentence, in whatever language it is, into these fields yourself, e.g. \"when PayPal texts me, add it to my ledger\" → kind sms, from paypal, any [received, paid, sent]; put the words the real SMS would contain in the sender's language. The result lists permissions still needed.")
             .put("parameters", S(JSONObject().put("task", str()).put("title", str()).put("kind", str()).put("from", str()).put("any", JSONObject().put("type", "array").put("items", str()))

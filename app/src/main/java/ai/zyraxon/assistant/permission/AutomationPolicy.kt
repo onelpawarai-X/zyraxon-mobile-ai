@@ -95,7 +95,10 @@ object AutomationPolicy {
         // the call agent answers their calls, and a timeline undo reverses a real
         // change the agent made.
         "skill_record", "skill_run", "skill_import", "ledger_scan", "ledger_report",
-        "ledger_budget", "call_agent", "timeline_undo"
+        "ledger_budget", "call_agent", "timeline_undo",
+        // Learning a skill, the radar's own settings and the brief's schedule change what the assistant keeps
+        // and when it speaks, nothing on the phone's own state.
+        "skill_learn", "radar_settings", "brief_schedule"
     )
 
     /**
@@ -115,7 +118,10 @@ object AutomationPolicy {
         // searching an index built on the phone, reading the action log and the
         // call log. None of these changes anything, so no level asks for them.
         "skill_list", "autopilot_list", "brain_index", "brain_search",
-        "timeline_list", "call_log"
+        "timeline_list", "call_log",
+        // The radar's list and the brief's voice: local, and a morning brief runs while the person sleeps,
+        // so these never wait for an approval nobody is there to give.
+        "radar_list", "radar_add", "radar_update", "brief_say"
     )
 
     /**

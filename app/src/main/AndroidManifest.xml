@@ -23,6 +23,7 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
@@ -198,6 +199,20 @@
         <receiver
             android:name="ai.zyraxon.assistant.shell.ScheduledCommandReceiver"
             android:exported="false" />
+
+        <!-- Today's radar reminders and the morning brief: both live in AlarmManager, so they fire with the app closed. -->
+        <receiver android:name="ai.zyraxon.assistant.radar.RadarReceiver" android:exported="false" />
+        <receiver android:name="ai.zyraxon.assistant.brief.BriefReceiver" android:exported="false" />
+        <receiver android:name="ai.zyraxon.assistant.brief.BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="ai.zyraxon.assistant.brief.BriefService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
 
         <!-- Lets a shared image be attached to a channel post without exposing
              the app's private storage. -->
