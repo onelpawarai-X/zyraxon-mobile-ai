@@ -670,6 +670,7 @@ class ZyraxonViewModel(application: Application) : AndroidViewModel(application)
 
         // Autopilot: rules fire agent turns; tasks that arrived while the app was closed run now; the clock is checked every 30 s.
         ai.zyraxon.assistant.auto.AutoTools.dispatcher = { title, prompt -> runAutoTask(title, prompt) }
+        ai.zyraxon.assistant.brief.BriefRuntime.speaker = { t -> voiceManager.speakQueued(t) }
         callAgent.applySetting()
         // The words of the money ledger, call summaries and the Automation hub, in the chosen language, even where no hand-made file exists yet.
         viewModelScope.launch(Dispatchers.IO) {
@@ -697,6 +698,16 @@ class ZyraxonViewModel(application: Application) : AndroidViewModel(application)
             repository.ensureConversation(id, title, AgentMode.AGENT)
             val s = session(id); s.mode.value = AgentMode.AGENT
             runTurn(s, prompt, emptyList(), speak = false)
+        }
+    }
+
+    /** Runs the morning brief as an agent turn in its own chat; [onDone] gets the written answer. The assistant speaks through `brief_say`. */
+    fun runBrief(prompt: String, onDone: (String) -> Unit) {
+        viewModelScope.launch {
+            val id = "c" + UUID.randomUUID().toString().take(8)
+            repository.ensureConversation(id, "☀", AgentMode.AGENT)
+            val s = session(id); s.mode.value = AgentMode.AGENT
+            runTurn(s, prompt, emptyList(), speak = false, onFinished = onDone)
         }
     }
 

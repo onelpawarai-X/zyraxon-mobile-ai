@@ -42,7 +42,8 @@ object AutoTools {
         "ledger_scan", "ledger_report", "ledger_budget",
         "timeline_list", "timeline_undo",
         "brain_index", "brain_search",
-        "call_agent", "call_log"
+        "call_agent", "call_log",
+        "skill_learn", "radar_list", "radar_add", "radar_update", "radar_settings", "brief_say", "brief_schedule"
     )
 
     /** Set by the ViewModel: runs an automation task as an agent turn. Until then tasks wait in a queue on disk. */
@@ -106,6 +107,7 @@ object AutoTools {
 
     /** While a skill is being taught, every UI tool the agent (or the user's own request) uses becomes a step. */
     fun onUiTool(name: String, args: JSONObject) {
+        learn(name, args)
         val r = rec ?: return
         try {
             when (name) {
@@ -123,7 +125,33 @@ object AutoTools {
         } catch (_: Exception) {}
     }
 
+    /** What the agent does on the phone is kept as a journal, so a finished task can become a skill with `skill_learn`. */
+    val journal = ai.zyraxon.assistant.skills.SkillLearner.Journal()
+
+    private fun learn(name: String, args: JSONObject) {
+        if (name !in ai.zyraxon.assistant.skills.SkillLearner.UI_TOOLS) return
+        try {
+            val call = ai.zyraxon.assistant.skills.UiCall(
+                name, text = args.safe("text"), app = args.safe("package").ifBlank { args.safe("name") }.ifBlank { args.safe("app") }, key = args.safe("key"),
+                x = args.optDouble("x"), y = args.optDouble("y"), y1 = args.optDouble("y1"), y2 = args.optDouble("y2")
+            )
+            val nodes = if (name == "tap_text" || name == "tap" || name == "type_text") readNodes() else emptyList()
+            ai.zyraxon.assistant.skills.SkillLearner.stepFor(call, nodes)?.let { journal.add(it, System.currentTimeMillis()) }
+        } catch (_: Exception) {}
+    }
+
     private fun skillTool(c: Context, name: String, args: JSONObject): JSONObject = when (name) {
+        "skill_learn" -> {
+            val steps = journal.snapshot()
+            if (!ai.zyraxon.assistant.skills.SkillLearner.worth(steps)) err("nothing-to-learn", "মনে রাখার মতো কোনো কাজ এখনও করা হয়নি — আগে কাজটা tap_text/type_text দিয়ে করো")
+            else {
+                val nm = skillName(args.safe("name")).ifBlank { skillName(ai.zyraxon.assistant.skills.SkillLearner.suggestName(journal.request, journal.app)) }
+                val params = HashMap<String, String>(); (args.optJSONObject("params") ?: JSONObject()).let { p -> p.keys().forEach { lit -> params[lit] = p.optString(lit) } }
+                val sk = ai.zyraxon.assistant.skills.SkillLearner.build(steps, nm, args.safe("description"), journal.app, params)
+                saveSkill(c, sk); journal.clear()
+                ok(JSONObject().put("name", sk.name).put("steps", sk.steps.size).put("params", JSONArray(sk.params)), "স্কিল মনে রাখা হয়েছে: ${sk.name} (${sk.steps.size} ধাপ)")
+            }
+        }
         "skill_record" -> when (args.safe("action", "status").lowercase()) {
             "start" -> {
                 val n = skillName(args.safe("name")); if (n.isEmpty()) err("no-name", "স্কিলের নাম দাও")
@@ -368,6 +396,8 @@ object AutoTools {
     // ------------------------------------------------------------------ entry point
     suspend fun run(context: Context, name: String, args: JSONObject): JSONObject = withContext(Dispatchers.IO) {
         when {
+            name in ai.zyraxon.assistant.radar.RadarRuntime.NAMES -> ai.zyraxon.assistant.radar.RadarRuntime.run(context, name, args)
+            name in ai.zyraxon.assistant.brief.BriefRuntime.NAMES -> ai.zyraxon.assistant.brief.BriefRuntime.run(context, name, args)
             name.startsWith("skill_") -> if (name == "skill_run") skillRun(context, args) else skillTool(context, name, args)
             name.startsWith("autopilot_") -> autopilotTool(context, name, args)
             name.startsWith("ledger_") -> ledgerTool(context, name, args)
@@ -411,6 +441,8 @@ object AutoRuntime {
             dispatch(c, Names.of("অটোপাইলট") + ": ${r.title}", Autopilot.taskPrompt(r, e))
         }
         if (changed) AutoTools.saveRules(c, rules)
+        runCatching { ai.zyraxon.assistant.radar.RadarRuntime.remind(c) }
+        runCatching { ai.zyraxon.assistant.brief.BriefRuntime.catchUp(c) }
     }
 
     fun event(c: Context, kind: Kind, from: String = "", text: String = "", pkg: String = "", battery: Int = -1) =

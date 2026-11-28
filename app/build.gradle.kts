@@ -110,8 +110,8 @@ android {
     // app's data dir, and the bundled ZYRAXON OS runs its binaries from there. Raising
     // this to 29+ silently breaks the whole ZYRAXON OS path. See AGENTS.md.
     targetSdk = 28
-    versionCode = 72
-    versionName = "6.25.10"
+    versionCode = 73
+    versionName = "6.25.11"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

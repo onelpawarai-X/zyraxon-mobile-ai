@@ -32,6 +32,7 @@ class SmsReceiver : BroadcastReceiver() {
                                 DeviceBridge.notify(context, Names.of("বাজেট সতর্কতা"), Names.of("cat_" + a.category) + ": " + ai.zyraxon.assistant.world.Money.format(a.used, a.currency) + " / " + ai.zyraxon.assistant.world.Money.format(a.limit, a.currency) + " (" + a.percent + "%)") }
                         }
                     }
+                    ai.zyraxon.assistant.radar.RadarRuntime.ingest(context, "sms:" + sender, text)
                     AutoRuntime.event(context, Kind.SMS, from = sender, text = text)
                 }
             } catch (_: Exception) {

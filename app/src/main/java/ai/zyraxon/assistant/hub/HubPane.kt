@@ -8,7 +8,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-/** The Automation hub: one place, six tabs, a button for everything the agent can do on its own. */
+/** The Automation hub: one place, eight tabs, a button for everything the agent can do on its own. */
 @Composable
 fun HubPane(viewModel: ai.zyraxon.assistant.viewmodel.ZyraxonViewModel) {
     val c = androidx.compose.ui.platform.LocalContext.current
@@ -20,7 +20,7 @@ fun HubPane(viewModel: ai.zyraxon.assistant.viewmodel.ZyraxonViewModel) {
 @Composable
 private fun HubPaneBody() {
     var tab by remember { mutableStateOf(0) }
-    val names = listOf(t("স্কিল"), t("অটোপাইলট"), t("হিসাব"), t("টাইমলাইন"), t("ব্রেন"), t("কল"))
+    val names = listOf(t("স্কিল"), t("অটোপাইলট"), t("হিসাব"), t("টাইমলাইন"), t("ব্রেন"), t("কল"), t("রাডার"), t("ব্রিফ"))
     HubCard {
         HubTitle(t("অটোমেশন হাব"))
         HubBody(t("ZYRAXON যা নিজে নিজে করতে পারে তার সব বাটন এখানে। প্রতিটি ট্যাবের ওপরে লেখা আছে সেটা কীভাবে কাজ করে।"))
@@ -34,6 +34,8 @@ private fun HubPaneBody() {
         2 -> HubMoneyTab()
         3 -> HubTimelineTab()
         4 -> HubBrainTab()
-        else -> HubCallTab()
+        5 -> HubCallTab()
+        6 -> HubRadarTab()
+        else -> HubBriefTab()
     }
 }

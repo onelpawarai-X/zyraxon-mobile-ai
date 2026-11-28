@@ -92,7 +92,7 @@ The native engine is one part inside the app. When it changes, **only that label
 moves, not `versionName` — the app version still steps by the rules above, and
 this file records that the engine moved with it.
 
-**Current native engine: `v3.1.0` (Zero Lag).**
+**Current native engine: `v3.2.0` (Zero Lag).**
 
 ---
 
@@ -124,6 +124,7 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 | `6.25.8` | `70` | 2026-11-19 | ✅ published | The maker's identity in every prompt: his name, family, links, contact and favourites, with "Alex" refused outright |
 | `6.25.9` | `71` | 2026-11-20 | ✅ published | Every prompt leaves the APK: eight sealed files downloaded on first open, the download is a real first screen, and a corrected prompt reaches every phone without a new build |
 | `6.25.10` | `72` | 2026-11-23 | ✅ published | One name, one address; the voice follows the identity, the mic never posts the assistant's own speech, all 60 languages are complete, and the agent runs the Automation hub itself |
+| `6.25.11` | `73` | 2026-11-28 | ✅ published | Today's radar, the spoken morning brief, skills the agent learns by itself; native engine v3.2.0 |
 
 > **What is the next version?** — the row below the last ✅ row, and nothing
 > else. With `6.25.6` published the next is `6.25.7` — the last published number
@@ -139,6 +140,56 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 Every section heading below must stay in the exact form `## vX.Y.Z` — the release
 workflow (`scripts/release-notes.sh`) finds the notes by that heading. The notes
 themselves are written in English, because they are the release body.
+
+## v6.25.11
+
+**Date:** 2026-11-28 · **versionCode:** 73 · **Native engine:** v3.2.0
+
+### Release notes
+
+# ZYRAXON v6.25.11 — Today's radar, the morning brief, skills that learn themselves
+
+**Three things the agent now does on its own, for any country, any bank and any language.**
+
+## 📡 Today's radar
+
+The phone reads the notifications and messages that arrive and collects what is
+coming up: bills, meetings, deadlines, deliveries, trips and promises, with their
+dates and amounts. Dates, times and money are understood in many languages and
+formats — digits of any script, day-first and month-first dates, 12/24-hour
+clocks, currency symbols, ISO codes and words. One-time codes and security codes
+are never stored. What is only maybe something waits in an inbox for the agent to
+read and add. Reminders come before the time, once, even with the app closed.
+
+- Tools: `radar_list`, `radar_add`, `radar_update`, `radar_settings`
+- A new **Radar** tab in the Automation hub: done / later / dismiss per item
+
+## ☀️ The spoken morning brief
+
+Every chosen morning the phone wakes the assistant, which decides what is worth
+saying and speaks it with the phone's voice. It runs in a foreground service
+started by an alarm, so it works with the app closed; it is re-armed after a
+restart or an update, and a brief missed because the phone was off is still given
+for a few hours. If the assistant says nothing aloud, the written answer or the
+radar's own lines still arrive as a notification.
+
+- Tools: `brief_say`, `brief_schedule` (time, days, spoken or notification, style, run now)
+- The person sets the time in the new **Brief** hub tab; the assistant can set it too
+- The phone's **full control** (automation level) stays the person's alone: none of
+  the new code can read or change it, and a test guards that
+
+## 🧠 Skills the agent learns by itself
+
+What the agent just did on the phone is kept as a journal of steps; `skill_learn`
+turns a finished task into a skill of the same kind a person records, so
+`skill_run` repeats it later with other values and heals itself if an app changes.
+
+## 🔧 Also
+
+- A chat read back from the cloud shows what was typed, not the screen digest or OCR.
+- Native engine label moves to **v3.2.0 (Zero Lag)**.
+
+---
 
 ## v6.25.10
 
