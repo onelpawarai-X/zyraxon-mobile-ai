@@ -98,7 +98,9 @@ object AutomationPolicy {
         "ledger_budget", "call_agent", "timeline_undo",
         // Learning a skill, the radar's own settings and the brief's schedule change what the assistant keeps
         // and when it speaks, nothing on the phone's own state.
-        "skill_learn", "radar_settings", "brief_schedule"
+        "skill_learn", "radar_settings", "brief_schedule",
+        // Settings of the shield, the continuity plan, the attention guard, and what leaves the phone as a report
+        "shield_settings", "life_set", "life_note", "attention_set", "evidence_export"
     )
 
     /**
@@ -121,7 +123,11 @@ object AutomationPolicy {
         "timeline_list", "call_log",
         // The radar's list and the brief's voice: local, and a morning brief runs while the person sleeps,
         // so these never wait for an approval nobody is there to give.
-        "radar_list", "radar_add", "radar_update", "brief_say"
+        "radar_list", "radar_add", "radar_update", "brief_say",
+        // Reading and keeping records on the phone: the shield's check and log, the evidence record, the health
+        // timeline, the negotiator's notebook, and the person's own "I am fine".
+        "shield_check", "shield_log", "evidence_add", "evidence_list", "evidence_day", "evidence_verify", "life_status", "life_checkin",
+        "attention_status", "health_add", "health_med", "health_list", "health_summary", "deal_start", "deal_log", "deal_list"
     )
 
     /**

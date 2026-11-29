@@ -49,6 +49,10 @@ public class AccessibilityBridge extends AccessibilityService {
 
     static boolean isOn() { return self != null; }
 
+    /** Public doors for the attention guard and continuity, which live in other packages. */
+    public static boolean pressHome() { return globalAction("home"); }
+    public static boolean isOnPublic() { return self != null; }
+
     static String foregroundPackage() { return fgPkg; }
     static String foregroundLabel() { return fgLabel; }
     static long foregroundSince() { return fgSince; }
@@ -117,6 +121,10 @@ public class AccessibilityBridge extends AccessibilityService {
                 fgLabel = labelOf(pkg);
                 fgSince = System.currentTimeMillis();
                 MainActivity.emit("screen", "changed", pkg + "\u0001" + fgLabel);
+                try {
+                    ai.zyraxon.assistant.attention.AttentionRuntime.onForeground(getApplicationContext(), pkg);
+                    ai.zyraxon.assistant.continuity.LifeRuntime.touch(getApplicationContext());
+                } catch (Throwable ignored) {}
                 // A new screen is the moment worth capturing, even if the
                 // ticker is off — the user asked to always know where they are.
                 if (!watching && Build.VERSION.SDK_INT >= 30) screenShotBg(true);

@@ -134,6 +134,7 @@ object Brief {
             append("You can look at what the phone knows — `radar_list` (what is coming up, owed or promised, with the inbox of messages waiting for you to read), the money ledger, the brain, recent notifications and messages, the calendar-like items you have, and the web for things like weather or news — and use whatever helps. ")
             if (plan.speak) append("`brief_say` plays your words aloud through the phone's voice; call it with the text for each part you want heard. ")
             else append("Speaking is off for this brief, so `brief_say` shows your words as a notification instead of playing them. ")
+            append("Part of the morning is a short review of yesterday and today: `evidence_day` for what happened and what the record holds, `life_status` for the safety net, `attention_status` for how the phone was used, `health_summary` when they track their health, and `deal_list` for negotiations that need a follow-up; mention what matters and keep what is missing. ")
             append("When messages in the radar inbox name something with a time, an amount or a promise, read them in whatever language they are in and add what matters with `radar_add`. ")
             if (plan.style.isNotBlank()) append("What the person asked you to favour: ").append(plan.style.trim()).append(". ")
         }

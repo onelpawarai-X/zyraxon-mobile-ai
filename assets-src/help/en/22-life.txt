@@ -1,0 +1,29 @@
+For your life: nine systems
+Nine things ZYRAXON does for you in the background, in any country and any language. Most work by themselves; you can also just ask for them in chat. The hub's Radar, Brief and Life tabs hold the buttons.
+
+## Today's radar
+It reads your notifications and SMS and collects bills, meetings, deadlines, deliveries, trips and promises with their dates and amounts. One-time codes are never kept. It reminds you before the time, even with the app closed. Say "what is coming up" to see the list.
+
+## Morning brief
+At the time you choose, ZYRAXON wakes by itself and tells you about your day by voice. It decides what is worth saying. Set the time, the days and voice or notification in the Brief tab, or ask in chat. It runs with the app closed and is given again after a restart.
+
+## Skills it learns
+After ZYRAXON finishes a task on the phone, say "remember this". The steps become a skill it can repeat later with other values, and it repairs itself if an app changes.
+
+## Scam shield
+Every SMS and notification is read as it arrives. A message that pushes you to hurry, asks for a code or money, wants an app installed or hides where its link goes gets a warning. Show it anything suspicious and ask "is this a scam?".
+
+## Evidence keeper
+A dated record of what was said, promised, paid and disputed, kept on your phone. Each entry is chained by hash to the one before, so any change shows. Ask "what happened today?", group entries into cases, and ask for a report to share.
+
+## Emergency mode
+Choose trusted people and how long a silence is unusual for you. If the phone shows no sign of you for that long, it first asks "Are you OK?"; with no answer, your trusted people are messaged. The life map records where things are and who to call, for your family. Allow SMS for this.
+
+## Attention guard
+Tell ZYRAXON your own promise about an app: a daily limit or off-limit hours. It nudges you gently, or sends you to the home screen if you chose firm. Ask "how was my phone use today?" for an honest answer.
+
+## Health timeline
+Record symptoms, doses, sleep, measurements, visits and costs by just saying them. Medicine reminders come at the times you set. Before a doctor's visit ask for the summary: what changed, what stayed. It organises; the doctor diagnoses.
+
+## Negotiator
+Ask ZYRAXON to lower a bill, win a refund or beat a price. It gathers your bill history, looks for better offers, contacts the provider, logs every offer, puts follow-ups on the radar and tells you what you saved.

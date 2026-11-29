@@ -357,6 +357,8 @@ class MainActivity : ComponentActivity() {
      */
     override fun onResume() {
         super.onResume()
+        // The person opened the app: a sign that they are there, for the continuity check-in.
+        ai.zyraxon.assistant.continuity.LifeRuntime.touch(this)
         // Back from the overlay-permission screen: start the eye now.
         if (viewModel.overlayEnabled.value && android.provider.Settings.canDrawOverlays(this)) {
             OverlayChatService.start(this)

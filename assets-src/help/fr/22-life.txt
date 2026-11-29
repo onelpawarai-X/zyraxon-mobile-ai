@@ -1,0 +1,29 @@
+Pour votre vie : neuf systèmes
+Neuf choses que ZYRAXON fait pour vous en arrière-plan, dans tous les pays et toutes les langues. La plupart fonctionnent seules ; vous pouvez aussi les demander dans le chat. Les boutons sont dans les onglets Radar, Brief et Vie du hub.
+
+## Radar du jour
+Il lit vos notifications et SMS et rassemble factures, réunions, échéances, livraisons, voyages et promesses avec leurs dates et montants. Il ne garde jamais les codes à usage unique. Il vous prévient avant l'heure, même application fermée. Dites « qu'est-ce qui arrive » pour voir la liste.
+
+## Brief du matin
+À l'heure choisie, ZYRAXON se réveille seul et vous raconte votre journée à voix haute. Il décide de ce qui mérite d'être dit. Réglez l'heure, les jours et voix ou notification dans l'onglet Brief ou par chat. Il fonctionne application fermée et reprend après un redémarrage.
+
+## Compétences apprises
+Quand ZYRAXON termine une tâche sur le téléphone, dites « retiens ça ». Les étapes deviennent une compétence qu'il peut répéter avec d'autres valeurs et qui se répare seule si l'application change.
+
+## Bouclier anti-arnaque
+Chaque SMS et notification est lu dès son arrivée. Un message qui vous presse, réclame un code ou de l'argent, veut installer une application ou cache la destination de son lien reçoit un avertissement. Montrez-lui tout ce qui est suspect et demandez « est-ce une arnaque ? ».
+
+## Gardien des preuves
+Un registre daté de ce qui a été dit, promis, payé et contesté, conservé sur votre téléphone. Chaque entrée est chaînée par hash à la précédente : toute modification se voit. Demandez « que s'est-il passé aujourd'hui ? », regroupez en dossiers et demandez un rapport à partager.
+
+## Mode urgence
+Choisissez des proches de confiance et la durée de silence inhabituelle pour vous. Si le téléphone ne montre aucun signe de vous pendant ce temps, il demande d'abord « ça va ? » ; sans réponse, vos proches sont prévenus par message. La carte de vie note où sont les choses et qui appeler. Autorisez les SMS pour cela.
+
+## Gardien de l'attention
+Dites à ZYRAXON votre propre promesse sur une application : une limite quotidienne ou des heures interdites. Il vous le rappelle doucement, ou vous renvoie à l'écran d'accueil si vous avez choisi le mode ferme. Demandez « comment ai-je utilisé mon téléphone ? » pour une réponse honnête.
+
+## Fil de santé
+Notez symptômes, prises, sommeil, mesures, consultations et coûts en les disant simplement. Les rappels de médicaments arrivent aux heures fixées. Avant une consultation, demandez le résumé : ce qui a changé, ce qui est resté. Il organise ; le diagnostic revient au médecin.
+
+## Négociateur
+Demandez à ZYRAXON de baisser une facture, d'obtenir un remboursement ou de battre un prix. Il rassemble votre historique, cherche de meilleures offres, contacte le fournisseur, note chaque offre, met les relances dans le radar et vous dit ce que vous avez économisé.

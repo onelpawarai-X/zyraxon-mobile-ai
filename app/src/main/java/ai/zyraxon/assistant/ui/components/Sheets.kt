@@ -2596,7 +2596,7 @@ fun SettingsSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "ZYRAXON Native Engine v3.2.0 (Zero Lag) ",
+                    text = "ZYRAXON Native Engine v3.3.0 (Zero Lag) ",
                     color = Glass.textSecondary,
                     fontSize = 11.sp
                 )

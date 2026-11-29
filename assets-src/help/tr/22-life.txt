@@ -1,0 +1,29 @@
+Hayatınız için: dokuz sistem
+ZYRAXON'un sizin için arka planda yaptığı dokuz şey, her ülkede ve her dilde. Çoğu kendiliğinden çalışır; sohbette isteyebilirsiniz de. Düğmeler merkezdeki Radar, Özet ve Hayat sekmelerinde.
+
+## Bugünün radarı
+Bildirimlerinizi ve SMS'lerinizi okuyup faturaları, toplantıları, son tarihleri, teslimatları, seyahatleri ve sözleri tarih ve tutarlarıyla toplar. Tek kullanımlık kodları asla saklamaz. Uygulama kapalıyken bile zamanından önce hatırlatır. Listeyi görmek için "sırada ne var" deyin.
+
+## Sabah özeti
+Seçtiğiniz saatte ZYRAXON kendi uyanır ve gününüzü sesle anlatır. Neyin söylenmeye değer olduğuna kendisi karar verir. Saati, günleri ve sesi ya da bildirimi Özet sekmesinden veya sohbetten ayarlayın. Uygulama kapalıyken çalışır, yeniden başlatmadan sonra devam eder.
+
+## Kendi öğrendiği beceriler
+ZYRAXON telefonda bir işi bitirince "bunu hatırla" deyin. Adımlar bir beceriye dönüşür, daha sonra başka değerlerle tekrarlanabilir ve uygulama değişirse kendini onarır.
+
+## Dolandırıcılık kalkanı
+Her SMS ve bildirim gelir gelmez okunur. Acele ettiren, kod ya da para isteyen, uygulama yükletmek isteyen veya bağlantısının nereye gittiğini gizleyen mesajlar uyarı alır. Şüpheli her şeyi gösterip "bu dolandırıcılık mı?" diye sorun.
+
+## Kanıt koruyucu
+Söylenenlerin, verilen sözlerin, yapılan ödemelerin ve anlaşmazlıkların telefonunuzda tutulan tarihli kaydı. Her kayıt öncekine özetle (hash) bağlıdır; herhangi bir değişiklik belli olur. "Bugün ne oldu?" diye sorun, kayıtları dosyalara ayırın, paylaşmak için rapor isteyin.
+
+## Acil durum modu
+Güvendiğiniz kişileri ve sizin için olağandışı sessizlik süresini seçin. Telefon o süre boyunca sizden iz göstermezse önce "İyi misiniz?" diye sorar; cevap gelmezse güvendiğiniz kişilere mesaj gider. Hayat haritası eşyaların nerede olduğunu ve kimin aranacağını yazar. Bunun için SMS iznini verin.
+
+## Dikkat bekçisi
+ZYRAXON'a bir uygulama için kendinize verdiğiniz sözü söyleyin: günlük sınır veya yasak saatler. Sizi nazikçe uyarır; "sert" seçtiyseniz ana ekrana gönderir. Dürüst bir cevap için "bugün telefonu nasıl kullandım?" diye sorun.
+
+## Sağlık zaman çizelgesi
+Belirtileri, ilaç dozlarını, uykuyu, ölçümleri, doktor ziyaretlerini ve masrafları sadece söyleyerek kaydedin. İlaç hatırlatmaları belirlediğiniz saatlerde gelir. Doktora gitmeden önce özeti isteyin: ne değişti, ne aynı kaldı. Düzenler; teşhisi doktor koyar.
+
+## Pazarlıkçı
+ZYRAXON'dan bir faturayı düşürmesini, iade almasını ya da bir fiyatı geçmesini isteyin. Fatura geçmişinizi toplar, daha iyi teklifleri arar, sağlayıcıyla iletişime geçer, her teklifi kaydeder, takipleri radara koyar ve ne kadar tasarruf ettiğinizi söyler.

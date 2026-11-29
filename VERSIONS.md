@@ -92,7 +92,7 @@ The native engine is one part inside the app. When it changes, **only that label
 moves, not `versionName` — the app version still steps by the rules above, and
 this file records that the engine moved with it.
 
-**Current native engine: `v3.2.0` (Zero Lag).**
+**Current native engine: `v3.3.0` (Zero Lag).**
 
 ---
 
@@ -125,6 +125,7 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 | `6.25.9` | `71` | 2026-11-20 | ✅ published | Every prompt leaves the APK: eight sealed files downloaded on first open, the download is a real first screen, and a corrected prompt reaches every phone without a new build |
 | `6.25.10` | `72` | 2026-11-23 | ✅ published | One name, one address; the voice follows the identity, the mic never posts the assistant's own speech, all 60 languages are complete, and the agent runs the Automation hub itself |
 | `6.25.11` | `73` | 2026-11-28 | ✅ published | Today's radar, the spoken morning brief, skills the agent learns by itself; native engine v3.2.0 |
+| `6.25.12` | `74` | 2026-11-29 | ⏳ next | Six life systems: scam shield, evidence keeper, emergency mode, attention guard, health timeline, negotiator; native engine v3.3.0 |
 
 > **What is the next version?** — the row below the last ✅ row, and nothing
 > else. With `6.25.6` published the next is `6.25.7` — the last published number
@@ -140,6 +141,68 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 Every section heading below must stay in the exact form `## vX.Y.Z` — the release
 workflow (`scripts/release-notes.sh`) finds the notes by that heading. The notes
 themselves are written in English, because they are the release body.
+
+## v6.25.12
+
+**Date:** 2026-11-29 · **versionCode:** 74 · **Native engine:** v3.3.0
+
+### Release notes
+
+# ZYRAXON v6.25.12 — Six new systems for your life
+
+**Together with the radar, the morning brief and self-learned skills from v6.25.11, ZYRAXON now runs nine background systems, for any country and any language.**
+
+## 🛡 Scam shield
+
+Every incoming SMS and notification is read as it arrives. Pressure to hurry, a request
+for a code or money, an app to install, a link that hides where it goes, a "relative
+in trouble from a new number", a prize that does not exist — each is weighed, and a risky
+message gets a warning that says why. A genuine one-time-code message is left alone.
+Ask the assistant to check anything else with `shield_check`.
+
+## 📒 Evidence keeper
+
+A dated personal record on the phone of what was said, promised, paid and disputed. Each
+entry is chained by SHA-256 to the one before, so any change or removal is detectable.
+Money messages and promises are kept automatically; one-time codes never. Group entries
+into cases, ask "what happened today?", and export a report to share that ends with the
+chain value.
+
+## 🆘 Emergency mode (continuity)
+
+Choose trusted people and how long a silence is unusual for you. If the phone shows no
+sign of you for that long it first asks "Are you OK?"; only with no answer are your
+trusted people messaged. The life map records where each bill, policy, account and
+document is and who to call, so your family can find it. Alarms survive restarts.
+
+## 🎯 Attention guard
+
+Your own promises about your phone: a daily limit or off-limit hours per app. A gentle
+nudge, or a return to the home screen if you choose firm. Honest daily usage on request.
+
+## ❤️ Health timeline
+
+Symptoms, doses, sleep, measurements, visits and costs, kept by saying them. Medicine
+reminders at the times you set. Before a doctor's visit, a one-page summary of what
+changed against the period before. It organises; it does not diagnose.
+
+## 🤝 Negotiator
+
+Ask the assistant to lower a bill, win a refund or beat a price. It gathers the bill
+history, looks for better offers, contacts the provider, logs every offer, puts follow-ups
+on the radar and reports the saving in your currency.
+
+## 📚 Also
+
+- 21 new tools, all described to the assistant in its system prompt, with a daily review
+  at the start of every day and a keep-it-as-you-go rule for every turn.
+- The phone's full-control (automation level) setting stays the person's alone; none of
+  the new code can read or change it, and a test guards that.
+- A new "Life" hub tab and a new help chapter ("For your life: nine systems") in 14
+  languages; about 175 interface strings added to the English table.
+- Native engine label moves to **v3.3.0 (Zero Lag)**.
+
+---
 
 ## v6.25.11
 

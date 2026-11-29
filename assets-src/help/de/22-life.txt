@@ -1,0 +1,29 @@
+Für Ihr Leben: neun Systeme
+Neun Dinge, die ZYRAXON im Hintergrund für Sie erledigt, in jedem Land und jeder Sprache. Die meisten laufen von selbst; Sie können sie auch im Chat anfordern. Die Schalter finden Sie im Hub unter Radar, Brief und Leben.
+
+## Radar von heute
+Es liest Ihre Benachrichtigungen und SMS und sammelt Rechnungen, Termine, Fristen, Lieferungen, Reisen und Versprechen mit Datum und Betrag. Einmalcodes werden nie gespeichert. Es erinnert vor der Zeit, auch bei geschlossener App. Sagen Sie „was steht an“, um die Liste zu sehen.
+
+## Morgen-Brief
+Zur gewählten Zeit wacht ZYRAXON von selbst auf und erzählt Ihnen per Stimme von Ihrem Tag. Was sagenswert ist, entscheidet es selbst. Zeit, Tage und Stimme oder Benachrichtigung stellen Sie im Brief-Tab oder im Chat ein. Läuft bei geschlossener App und nach einem Neustart wieder.
+
+## Selbst gelernte Fähigkeiten
+Wenn ZYRAXON eine Aufgabe am Telefon beendet hat, sagen Sie „merk dir das“. Die Schritte werden zur Fähigkeit, die es später mit anderen Werten wiederholt und selbst repariert, wenn sich die App ändert.
+
+## Betrugsschild
+Jede SMS und Benachrichtigung wird beim Eintreffen gelesen. Eine Nachricht, die drängt, einen Code oder Geld verlangt, eine App installieren lässt oder das Ziel ihres Links versteckt, löst eine Warnung aus. Zeigen Sie Verdächtiges und fragen Sie „ist das Betrug?“.
+
+## Beweiswächter
+Ein datiertes Protokoll dessen, was gesagt, versprochen, bezahlt und bestritten wurde, auf Ihrem Telefon. Jeder Eintrag ist per Hash an den vorigen gekettet, jede Änderung fällt auf. Fragen Sie „was ist heute passiert?“, ordnen Sie Fälle zu und lassen Sie einen Bericht zum Teilen erstellen.
+
+## Notfallmodus
+Wählen Sie Vertrauenspersonen und wie lange Stille für Sie ungewöhnlich ist. Zeigt das Telefon so lange kein Lebenszeichen, fragt es zuerst „Ist alles in Ordnung?“; bleibt die Antwort aus, werden Ihre Vertrauenspersonen benachrichtigt. Die Lebenskarte hält fest, wo was ist und wen man anruft. Erlauben Sie dafür SMS.
+
+## Aufmerksamkeitswächter
+Sagen Sie ZYRAXON Ihr eigenes Versprechen zu einer App: ein Tageslimit oder Sperrzeiten. Es erinnert sanft oder schickt Sie auf den Startbildschirm, wenn Sie „streng“ gewählt haben. Fragen Sie „wie war meine Handynutzung heute?“ für eine ehrliche Antwort.
+
+## Gesundheits-Zeitleiste
+Halten Sie Symptome, Einnahmen, Schlaf, Messwerte, Arztbesuche und Kosten einfach durch Sprechen fest. Medikamentenerinnerungen kommen zu Ihren Zeiten. Vor dem Arztbesuch fragen Sie die Zusammenfassung ab: was sich änderte, was gleich blieb. Es ordnet; die Diagnose stellt der Arzt.
+
+## Verhandler
+Bitten Sie ZYRAXON, eine Rechnung zu senken, eine Erstattung zu erreichen oder einen Preis zu unterbieten. Es sammelt Ihre Rechnungshistorie, sucht bessere Angebote, kontaktiert den Anbieter, protokolliert jedes Angebot, legt Nachfassen im Radar ab und sagt Ihnen, was Sie gespart haben.

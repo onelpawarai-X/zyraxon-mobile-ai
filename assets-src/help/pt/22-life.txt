@@ -1,0 +1,29 @@
+Para a sua vida: nove sistemas
+Nove coisas que o ZYRAXON faz por você em segundo plano, em qualquer país e idioma. A maioria funciona sozinha; você também pode pedir no chat. Os botões ficam nas abas Radar, Resumo e Vida do hub.
+
+## Radar de hoje
+Lê suas notificações e SMS e reúne contas, reuniões, prazos, entregas, viagens e promessas com datas e valores. Nunca guarda códigos de uso único. Avisa antes da hora, mesmo com o app fechado. Diga "o que vem aí" para ver a lista.
+
+## Resumo da manhã
+No horário que você escolher, o ZYRAXON acorda sozinho e conta o seu dia em voz alta. Ele decide o que vale dizer. Ajuste horário, dias e voz ou notificação na aba Resumo ou no chat. Funciona com o app fechado e volta após reiniciar.
+
+## Habilidades que aprende
+Quando o ZYRAXON terminar uma tarefa no celular, diga "lembre disso". Os passos viram uma habilidade que ele repete depois com outros valores e conserta sozinho se o app mudar.
+
+## Escudo antigolpe
+Cada SMS e notificação é lido ao chegar. Uma mensagem que apressa, pede código ou dinheiro, quer instalar um app ou esconde o destino do link recebe um alerta. Mostre o que for suspeito e pergunte "isso é golpe?".
+
+## Guardião de provas
+Um registro datado do que foi dito, prometido, pago e disputado, guardado no seu celular. Cada entrada é encadeada por hash à anterior, então qualquer mudança aparece. Pergunte "o que aconteceu hoje?", agrupe em casos e peça um relatório para compartilhar.
+
+## Modo de emergência
+Escolha pessoas de confiança e quanto silêncio é incomum para você. Se o celular não mostrar sinal seu por esse tempo, primeiro pergunta "você está bem?"; sem resposta, suas pessoas de confiança recebem uma mensagem. O mapa da vida anota onde estão as coisas e quem chamar. Permita SMS para isso.
+
+## Guardião da atenção
+Diga ao ZYRAXON a sua própria promessa sobre um app: limite diário ou horas proibidas. Ele avisa com gentileza, ou leva você à tela inicial se escolher o modo firme. Pergunte "como foi meu uso do celular hoje?" para uma resposta honesta.
+
+## Linha do tempo de saúde
+Registre sintomas, doses, sono, medições, consultas e custos só falando. Lembretes de remédio chegam nos horários definidos. Antes da consulta peça o resumo: o que mudou e o que ficou igual. Ele organiza; o diagnóstico é do médico.
+
+## Negociador
+Peça ao ZYRAXON para baixar uma conta, conseguir reembolso ou bater um preço. Ele reúne seu histórico, procura ofertas melhores, contata o fornecedor, anota cada oferta, põe os retornos no radar e diz quanto você economizou.

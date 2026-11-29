@@ -272,6 +272,69 @@ object ToolRegistry {
         "brief_schedule" to JSONObject()
             .put("description", "The daily morning brief: action status | set | on | off | run_now. `time` \"07:30\", `days` all | weekdays | weekends | mon,wed,fri, `speak` (aloud or as a notification), `style` (words about what to favour, e.g. \"short, bills first\"). It runs by itself every chosen day, even with the app closed.")
             .put("parameters", S(JSONObject().put("action", str()).put("time", str()).put("days", str()).put("speak", bool()).put("style", str()), listOf("action"))),
+        "shield_check" to JSONObject()
+            .put("description", "Check any text — an SMS, a chat message, a call script, something on the screen — for signs of a scam: pressure to act, a request for a code or money, an app to install, a link that hides where it goes, someone claiming to be a bank or a relative in trouble. Returns risk safe | caution | danger, a score and the reasons. The phone already checks every incoming SMS and notification by itself and warns the person; use this for anything else, or to explain a warning.")
+            .put("parameters", S(JSONObject().put("text", str()).put("sender", str()).put("known_contact", bool()), listOf("text"))),
+        "shield_log" to JSONObject()
+            .put("description", "The warnings the shield has given recently (newest first): when, from whom, risk, reasons, the text.")
+            .put("parameters", S(JSONObject().put("limit", num()), emptyList())),
+        "shield_settings" to JSONObject()
+            .put("description", "The shield's own settings: enabled, warn_from = caution (default, warns on suspicious and dangerous) | danger (only dangerous).")
+            .put("parameters", S(JSONObject().put("enabled", bool()).put("warn_from", str()), emptyList())),
+        "evidence_add" to JSONObject()
+            .put("description", "Keep a dated entry in the person's personal record (the black box): something said, promised, paid, agreed or disputed, a call, a document. kind message | call | payment | promise | dispute | document | photo | meeting | note; who; text; when (\"2026-12-05 17:30\", default now); source; tag = a case name to group entries (\"landlord\", \"refund-phone\"). Entries are chained by hashes so the record can be shown to be untouched.")
+            .put("parameters", S(JSONObject().put("text", str()).put("kind", str()).put("who", str()).put("when", str()).put("source", str()).put("tag", str()), listOf("text"))),
+        "evidence_list" to JSONObject()
+            .put("description", "Search the record: query words, tag (case), kind, days back, limit. Also lists the case names.")
+            .put("parameters", S(JSONObject().put("query", str()).put("tag", str()).put("kind", str()).put("days", num()).put("limit", num()), emptyList())),
+        "evidence_day" to JSONObject()
+            .put("description", "What the record holds for one day (days_ago 0 = today, 1 = yesterday): the answer to \"what happened today?\".")
+            .put("parameters", S(JSONObject().put("days_ago", num()), emptyList())),
+        "evidence_export" to JSONObject()
+            .put("description", "Write a readable report of a case (or everything) to a file the person can share, ending with a chain value that proves nothing was changed. Returns the file path.")
+            .put("parameters", S(JSONObject().put("tag", str()).put("title", str()), emptyList())),
+        "evidence_verify" to JSONObject()
+            .put("description", "Check that the record has not been altered. Returns the number of entries and whether the chain is intact.")
+            .put("parameters", S(JSONObject(), emptyList())),
+        "life_status" to JSONObject()
+            .put("description", "Continuity (the safety net): whether it is on, who the trusted people are, how long the phone has been silent, and which stage it is in (ok | check_in | wait | alert | alerted | paused).")
+            .put("parameters", S(JSONObject(), emptyList())),
+        "life_set" to JSONObject()
+            .put("description", "Set up continuity: if the phone shows no sign of the person for silent_hours, it asks \"are you OK?\"; if that goes unanswered for grace_hours, the trusted people are sent a message. Fields: enabled, name (how the trusted people know the person), silent_hours, grace_hours, message, pause_days (travel or time off the grid), add_name + add_phone, remove_phone. At least one trusted person is needed before enabled works.")
+            .put("parameters", S(JSONObject().put("enabled", bool()).put("name", str()).put("silent_hours", num()).put("grace_hours", num()).put("message", str()).put("pause_days", num()).put("add_name", str()).put("add_phone", str()).put("remove_phone", str()), emptyList())),
+        "life_note" to JSONObject()
+            .put("description", "The life map: what the family would need to find. action add | list | remove. category (bill, insurance, account, device, document, contact, health, instruction, other), title, where (where it is or is kept — a place, a folder, the name of the password manager), who (who to call), detail, share (true = included in the alert message to the trusted people), id.")
+            .put("parameters", S(JSONObject().put("action", str()).put("category", str()).put("title", str()).put("where", str()).put("who", str()).put("detail", str()).put("share", bool()).put("id", str()), emptyList())),
+        "life_checkin" to JSONObject()
+            .put("description", "The person says they are fine: the silence timer starts over.")
+            .put("parameters", S(JSONObject(), emptyList())),
+        "attention_status" to JSONObject()
+            .put("description", "How the phone was used: minutes today and yesterday, the apps with the most time, and the guards the person set.")
+            .put("parameters", S(JSONObject().put("top", num()), emptyList())),
+        "attention_set" to JSONObject()
+            .put("description", "Keep a promise the person made about their phone. app (name or package) with daily_minutes (0 = no limit) and/or quiet_from + quiet_to (hours 0-23, may cross midnight, e.g. 23 to 6); remove=true drops the app's guard. Also enabled, firm (true = the phone also goes to the home screen), goal (their own words, shown in the nudge), nudge_every_min.")
+            .put("parameters", S(JSONObject().put("app", str()).put("daily_minutes", num()).put("quiet_from", num()).put("quiet_to", num()).put("remove", bool()).put("enabled", bool()).put("firm", bool()).put("goal", str()).put("nudge_every_min", num()), emptyList())),
+        "health_add" to JSONObject()
+            .put("description", "Record something about the body or the day: kind symptom | dose | sleep | measure | visit | expense | mood | note, a title (headache, blood pressure, sleep…), value and unit (7.5 h, 128 mmHg), severity 0-10, note, when.")
+            .put("parameters", S(JSONObject().put("title", str()).put("kind", str()).put("value", num()).put("unit", str()).put("severity", num()).put("note", str()).put("when", str()), listOf("title"))),
+        "health_med" to JSONObject()
+            .put("description", "Medicines: action add (name, dose, times \"08:00,20:00\", days = how many days, 0 = ongoing) | list | remove (name) | taken (name: records a dose). Reminders come at the times, even with the app closed.")
+            .put("parameters", S(JSONObject().put("action", str()).put("name", str()).put("dose", str()).put("times", str()).put("days", num()).put("note", str()), emptyList())),
+        "health_list" to JSONObject()
+            .put("description", "Entries from the health timeline: kind, query, days back (default 30), limit.")
+            .put("parameters", S(JSONObject().put("kind", str()).put("query", str()).put("days", num()).put("limit", num()), emptyList())),
+        "health_summary" to JSONObject()
+            .put("description", "What changed in the last N days (default 14) against the N before: symptoms, sleep, measurements, doses taken against the plan, visits, spending, missed doses — plain lines to read out to a doctor. It counts and compares; it does not diagnose.")
+            .put("parameters", S(JSONObject().put("days", num()), emptyList())),
+        "deal_start" to JSONObject()
+            .put("description", "Start a negotiation for the person: goal (lower the internet bill, get a refund, beat a price), provider, baseline (what they pay now), currency, per month | year | week | once, notes, follow_up (when to check back, \"2026-12-05\"; it goes on the radar).")
+            .put("parameters", S(JSONObject().put("goal", str()).put("provider", str()).put("baseline", num()).put("currency", str()).put("per", str()).put("notes", str()).put("follow_up", str()), listOf("goal"))),
+        "deal_log" to JSONObject()
+            .put("description", "Record progress on a deal by id: offer (what was offered) with offer_amount, note, outcome (the new price), status open | won | lost | cancelled, follow_up. A won deal with a lower price counts as a saving.")
+            .put("parameters", S(JSONObject().put("id", str()).put("offer", str()).put("offer_amount", num()).put("note", str()).put("outcome", num()).put("status", str()).put("follow_up", str()), listOf("id"))),
+        "deal_list" to JSONObject()
+            .put("description", "The deals, newest first (status filter), and the total saved per year in each currency.")
+            .put("parameters", S(JSONObject().put("status", str()), emptyList())),
         "autopilot_add" to JSONObject()
             .put("description", "Make a rule that wakes you by itself when something happens on the phone, then do `task` without asking. kind: sms | notification | call | daily | once | interval | battery | app. Fill only what the rule needs: `from` (sender name/number/app title), `any` (words, at least one), `all`, `none`, `time` \"HH:MM\" (daily), `in_minutes` or `at_ms` (once), `every_minutes` (interval), `below` (battery %), `pkg` (app package or name, for app/notification). Turn the user's sentence, in whatever language it is, into these fields yourself, e.g. \"when PayPal texts me, add it to my ledger\" → kind sms, from paypal, any [received, paid, sent]; put the words the real SMS would contain in the sender's language. The result lists permissions still needed.")
             .put("parameters", S(JSONObject().put("task", str()).put("title", str()).put("kind", str()).put("from", str()).put("any", JSONObject().put("type", "array").put("items", str()))
