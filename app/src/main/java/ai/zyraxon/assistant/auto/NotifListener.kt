@@ -17,6 +17,10 @@ class NotifListener : NotificationListenerService() {
             val text = (ex.getCharSequence(Notification.EXTRA_BIG_TEXT) ?: ex.getCharSequence(Notification.EXTRA_TEXT))?.toString().orEmpty()
             if (title.isEmpty() && text.isEmpty()) return
             Thread { runCatching { ai.zyraxon.assistant.radar.RadarRuntime.ingest(applicationContext, (sbn.packageName + ": " + title).take(80), title + ". " + text) } }.start()
+            if (sbn.packageName != packageName) Thread {
+                runCatching { ai.zyraxon.assistant.shield.ShieldRuntime.scan(applicationContext, sbn.packageName, title, text) }
+                runCatching { ai.zyraxon.assistant.evidence.EvidenceRuntime.consider(applicationContext, sbn.packageName, title, title + ". " + text) }
+            }.start()
             Thread { runCatching { AutoRuntime.event(applicationContext, Kind.NOTIFICATION, from = title, text = text, pkg = sbn.packageName) } }.start()
         } catch (_: Exception) {}
     }

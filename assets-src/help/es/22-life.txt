@@ -1,0 +1,29 @@
+Para tu vida: nueve sistemas
+Nueve cosas que ZYRAXON hace por ti en segundo plano, en cualquier país e idioma. La mayoría funcionan solas; también puedes pedirlas en el chat. Los botones están en las pestañas Radar, Resumen y Vida del centro.
+
+## Radar de hoy
+Lee tus notificaciones y SMS y reúne facturas, reuniones, plazos, entregas, viajes y promesas con sus fechas e importes. Nunca guarda códigos de un solo uso. Te avisa antes de la hora, incluso con la app cerrada. Di "qué viene" para ver la lista.
+
+## Resumen de la mañana
+A la hora que elijas, ZYRAXON despierta solo y te cuenta tu día en voz alta. Él decide qué vale la pena decir. Ajusta la hora, los días y voz o notificación en la pestaña Resumen o por chat. Funciona con la app cerrada y vuelve tras reiniciar.
+
+## Habilidades que aprende
+Cuando ZYRAXON termine una tarea en el teléfono, di "recuerda esto". Los pasos se vuelven una habilidad que puede repetir con otros valores y que se repara sola si la app cambia.
+
+## Escudo antiestafas
+Cada SMS y notificación se lee al llegar. Un mensaje que te mete prisa, pide un código o dinero, quiere instalar una app u oculta a dónde lleva su enlace recibe una advertencia. Muéstrale lo sospechoso y pregunta "¿es una estafa?".
+
+## Guardián de pruebas
+Un registro con fecha de lo dicho, prometido, pagado y discutido, guardado en tu teléfono. Cada entrada está encadenada por hash a la anterior, así que cualquier cambio se nota. Pregunta "¿qué pasó hoy?", agrupa en casos y pide un informe para compartir.
+
+## Modo de emergencia
+Elige personas de confianza y cuánto silencio es raro en ti. Si el teléfono no muestra señal tuya durante ese tiempo, primero te pregunta "¿estás bien?"; sin respuesta, avisa a tus personas de confianza. El mapa de vida anota dónde están las cosas y a quién llamar. Permite los SMS para esto.
+
+## Guardián de la atención
+Dile a ZYRAXON tu propia promesa sobre una app: un límite diario u horas prohibidas. Te avisa con suavidad, o te manda a la pantalla de inicio si elegiste el modo firme. Pregunta "¿cómo usé el móvil hoy?" para una respuesta honesta.
+
+## Línea de salud
+Anota síntomas, dosis, sueño, mediciones, visitas y gastos solo con decirlos. Los recordatorios de medicinas llegan a las horas que fijes. Antes de ir al médico pide el resumen: qué cambió y qué siguió igual. Él ordena; el diagnóstico es del médico.
+
+## Negociador
+Pide a ZYRAXON que baje una factura, consiga un reembolso o mejore un precio. Reúne tu historial, busca mejores ofertas, contacta al proveedor, anota cada oferta, pone los seguimientos en el radar y te dice cuánto ahorraste.

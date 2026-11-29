@@ -43,7 +43,10 @@ object AutoTools {
         "timeline_list", "timeline_undo",
         "brain_index", "brain_search",
         "call_agent", "call_log",
-        "skill_learn", "radar_list", "radar_add", "radar_update", "radar_settings", "brief_say", "brief_schedule"
+        "skill_learn", "radar_list", "radar_add", "radar_update", "radar_settings", "brief_say", "brief_schedule",
+        "shield_check", "shield_log", "shield_settings", "evidence_add", "evidence_list", "evidence_day", "evidence_export", "evidence_verify",
+        "life_status", "life_set", "life_note", "life_checkin", "attention_status", "attention_set",
+        "health_add", "health_med", "health_list", "health_summary", "deal_start", "deal_log", "deal_list"
     )
 
     /** Set by the ViewModel: runs an automation task as an agent turn. Until then tasks wait in a queue on disk. */
@@ -397,6 +400,12 @@ object AutoTools {
     suspend fun run(context: Context, name: String, args: JSONObject): JSONObject = withContext(Dispatchers.IO) {
         when {
             name in ai.zyraxon.assistant.radar.RadarRuntime.NAMES -> ai.zyraxon.assistant.radar.RadarRuntime.run(context, name, args)
+            name in ai.zyraxon.assistant.shield.ShieldRuntime.NAMES -> ai.zyraxon.assistant.shield.ShieldRuntime.run(context, name, args)
+            name in ai.zyraxon.assistant.evidence.EvidenceRuntime.NAMES -> ai.zyraxon.assistant.evidence.EvidenceRuntime.run(context, name, args)
+            name in ai.zyraxon.assistant.continuity.LifeRuntime.NAMES -> ai.zyraxon.assistant.continuity.LifeRuntime.run(context, name, args)
+            name in ai.zyraxon.assistant.attention.AttentionRuntime.NAMES -> ai.zyraxon.assistant.attention.AttentionRuntime.run(context, name, args)
+            name in ai.zyraxon.assistant.health.HealthRuntime.NAMES -> ai.zyraxon.assistant.health.HealthRuntime.run(context, name, args)
+            name in ai.zyraxon.assistant.deals.DealsRuntime.NAMES -> ai.zyraxon.assistant.deals.DealsRuntime.run(context, name, args)
             name in ai.zyraxon.assistant.brief.BriefRuntime.NAMES -> ai.zyraxon.assistant.brief.BriefRuntime.run(context, name, args)
             name.startsWith("skill_") -> if (name == "skill_run") skillRun(context, args) else skillTool(context, name, args)
             name.startsWith("autopilot_") -> autopilotTool(context, name, args)
@@ -443,6 +452,8 @@ object AutoRuntime {
         if (changed) AutoTools.saveRules(c, rules)
         runCatching { ai.zyraxon.assistant.radar.RadarRuntime.remind(c) }
         runCatching { ai.zyraxon.assistant.brief.BriefRuntime.catchUp(c) }
+        runCatching { ai.zyraxon.assistant.continuity.LifeRuntime.check(c) }
+        runCatching { ai.zyraxon.assistant.health.HealthRuntime.remind(c) }
     }
 
     fun event(c: Context, kind: Kind, from: String = "", text: String = "", pkg: String = "", battery: Int = -1) =

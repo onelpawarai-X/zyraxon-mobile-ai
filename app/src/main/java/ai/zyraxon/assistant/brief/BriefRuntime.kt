@@ -148,7 +148,7 @@ class BootReceiver : BroadcastReceiver() {
         val app = context.applicationContext
         val pending = goAsync()
         Thread {
-            try { RadarRuntime.remind(app); BriefRuntime.catchUp(app) } catch (_: Exception) {} finally { pending.finish() }
+            try { RadarRuntime.remind(app); BriefRuntime.catchUp(app); ai.zyraxon.assistant.continuity.LifeAlarm.schedule(app); ai.zyraxon.assistant.health.HealthAlarm.schedule(app) } catch (_: Exception) {} finally { pending.finish() }
         }.start()
     }
 }

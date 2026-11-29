@@ -24,6 +24,7 @@
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
@@ -203,6 +204,9 @@
         <!-- Today's radar reminders and the morning brief: both live in AlarmManager, so they fire with the app closed. -->
         <receiver android:name="ai.zyraxon.assistant.radar.RadarReceiver" android:exported="false" />
         <receiver android:name="ai.zyraxon.assistant.brief.BriefReceiver" android:exported="false" />
+        <!-- Continuity check-in and dose reminders: alarms, so they fire with the app closed. -->
+        <receiver android:name="ai.zyraxon.assistant.continuity.LifeReceiver" android:exported="false" />
+        <receiver android:name="ai.zyraxon.assistant.health.HealthReceiver" android:exported="false" />
         <receiver android:name="ai.zyraxon.assistant.brief.BootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

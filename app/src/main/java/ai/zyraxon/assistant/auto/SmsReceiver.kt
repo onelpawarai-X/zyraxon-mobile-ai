@@ -33,6 +33,8 @@ class SmsReceiver : BroadcastReceiver() {
                         }
                     }
                     ai.zyraxon.assistant.radar.RadarRuntime.ingest(context, "sms:" + sender, text)
+                    ai.zyraxon.assistant.shield.ShieldRuntime.scan(context, "sms", sender, text)
+                    ai.zyraxon.assistant.evidence.EvidenceRuntime.consider(context, "sms", sender, text)
                     AutoRuntime.event(context, Kind.SMS, from = sender, text = text)
                 }
             } catch (_: Exception) {

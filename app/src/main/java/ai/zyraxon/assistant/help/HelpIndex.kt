@@ -26,6 +26,7 @@ object HelpIndex {
         HelpChapter("updates", "⬇", "18-updates.txt"),
         HelpChapter("tips", "💡", "19-tips.txt"),
         HelpChapter("trouble", "🩺", "20-trouble.txt"),
-        HelpChapter("hub", "🤖", "21-hub.txt")
+        HelpChapter("hub", "🤖", "21-hub.txt"),
+        HelpChapter("life", "🛰", "22-life.txt")
     )
 }

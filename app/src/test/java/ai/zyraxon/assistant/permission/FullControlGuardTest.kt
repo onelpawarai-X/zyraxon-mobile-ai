@@ -21,7 +21,7 @@ class FullControlGuardTest {
     }
 
     @Test fun theNewFeaturesNeverTouchTheLevel() {
-        val files = sources("radar", "brief", "skills/SkillLearner.kt", "hub/HubRadarTab.kt", "hub/HubBriefTab.kt")
+        val files = sources("radar", "brief", "shield", "continuity", "evidence", "attention", "health", "deals", "life", "skills/SkillLearner.kt", "hub/HubRadarTab.kt", "hub/HubBriefTab.kt", "hub/HubLifeTab.kt")
         assertTrue(files.isNotEmpty())
         for (f in files) {
             val s = f.readText()
@@ -43,6 +43,9 @@ class FullControlGuardTest {
         assertTrue(AutomationPolicy.isSafe("radar_add")); assertTrue(AutomationPolicy.isSafe("radar_update"))
         assertTrue(AutomationPolicy.isPersonal("brief_schedule")); assertTrue(AutomationPolicy.isPersonal("skill_learn"))
         assertTrue(AutomationPolicy.isPersonal("radar_settings"))
-        for (n in listOf("brief_say", "brief_schedule", "radar_list", "radar_add", "radar_update", "radar_settings", "skill_learn")) assertFalse(n, AutomationPolicy.isSystem(n))
+        for (n in listOf("shield_check", "shield_log", "evidence_add", "evidence_list", "evidence_day", "evidence_verify", "life_status", "life_checkin", "attention_status",
+            "health_add", "health_med", "health_list", "health_summary", "deal_start", "deal_log", "deal_list")) assertTrue(n, AutomationPolicy.isSafe(n))
+        for (n in listOf("shield_settings", "life_set", "life_note", "attention_set", "evidence_export")) assertTrue(n, AutomationPolicy.isPersonal(n))
+        for (n in listOf("brief_say", "brief_schedule", "radar_list", "radar_add", "radar_update", "radar_settings", "skill_learn", "shield_settings", "life_set", "life_note", "attention_set", "evidence_export")) assertFalse(n, AutomationPolicy.isSystem(n))
     }
 }
