@@ -1,0 +1,29 @@
+Per la tua vita: nove sistemi
+Nove cose che ZYRAXON fa per te in background, in qualsiasi paese e lingua. La maggior parte funziona da sola; puoi anche chiederle in chat. I tasti sono nelle schede Radar, Riepilogo e Vita dell'hub.
+
+## Radar di oggi
+Legge notifiche e SMS e raccoglie fatture, riunioni, scadenze, consegne, viaggi e promesse con date e importi. I codici monouso non vengono mai conservati. Ti avvisa prima dell'ora, anche con l'app chiusa. Di' «cosa c'è in arrivo» per vedere l'elenco.
+
+## Riepilogo del mattino
+All'ora che scegli, ZYRAXON si sveglia da solo e ti racconta la giornata a voce. Decide lui cosa vale la pena dire. Imposta ora, giorni e voce o notifica nella scheda Riepilogo o in chat. Funziona con l'app chiusa e riparte dopo un riavvio.
+
+## Abilità che impara
+Quando ZYRAXON finisce un'attività sul telefono, di' «ricorda questo». I passaggi diventano un'abilità che può ripetere con altri valori e che si ripara da sola se l'app cambia.
+
+## Scudo anti-truffa
+Ogni SMS e notifica viene letto all'arrivo. Un messaggio che ti mette fretta, chiede un codice o denaro, vuole installare un'app o nasconde dove porta il suo link riceve un avviso. Mostragli qualsiasi cosa sospetta e chiedi «è una truffa?».
+
+## Custode delle prove
+Un registro datato di ciò che è stato detto, promesso, pagato e contestato, conservato sul tuo telefono. Ogni voce è concatenata con hash alla precedente, quindi ogni modifica si nota. Chiedi «cosa è successo oggi?», raggruppa le voci in casi e chiedi un rapporto da condividere.
+
+## Modalità emergenza
+Scegli le persone di fiducia e quanto silenzio è insolito per te. Se il telefono non mostra tuoi segni per quel tempo, prima ti chiede «stai bene?»; senza risposta, avvisa le tue persone di fiducia. La mappa della vita annota dove sono le cose e chi chiamare, per la tua famiglia. Consenti gli SMS per questo.
+
+## Guardiano dell'attenzione
+Di' a ZYRAXON la tua promessa su un'app: un limite giornaliero o ore vietate. Ti richiama con gentilezza, o ti porta alla schermata iniziale se hai scelto la modalità ferma. Chiedi «com'è andato oggi l'uso del telefono?» per una risposta onesta.
+
+## Cronologia della salute
+Registra sintomi, dosi, sonno, misurazioni, visite e costi semplicemente dicendoli. I promemoria delle medicine arrivano agli orari che imposti. Prima di una visita chiedi il riepilogo: cosa è cambiato, cosa è rimasto. Lui organizza; il medico diagnostica.
+
+## Negoziatore
+Chiedi a ZYRAXON di abbassare una bolletta, ottenere un rimborso o battere un prezzo. Raccoglie lo storico delle bollette, cerca offerte migliori, contatta il fornitore, registra ogni offerta, mette i follow-up nel radar e ti dice quanto hai risparmiato.
