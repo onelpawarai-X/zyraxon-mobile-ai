@@ -1,0 +1,29 @@
+Pre váš život: deväť systémov
+Deväť vecí, ktoré ZYRAXON robí pre vás na pozadí, v ktorejkoľvek krajine a jazyku. Väčšina funguje sama; môžete o ne aj jednoducho požiadať v chate. Tlačidlá sú na kartách Radar, Prehľad a Život v centre.
+
+## Dnešný radar
+Číta vaše oznámenia a SMS a zbiera faktúry, schôdzky, termíny, doručenia, cesty a sľuby s dátumami a sumami. Jednorazové kódy sa nikdy neukladajú. Pripomenie vám ich vopred, aj keď je aplikácia zatvorená. Povedzte „čo sa blíži“ a uvidíte zoznam.
+
+## Ranný prehľad
+V čase, ktorý zvolíte, sa ZYRAXON sám zobudí a nahlas vám porozpráva o vašom dni. Sám rozhodne, čo stojí za reč. Čas, dni a hlas alebo oznámenie nastavíte na karte Prehľad alebo v chate. Funguje so zatvorenou aplikáciou a po reštarte sa nastaví znova.
+
+## Zručnosti, ktoré sa učí
+Keď ZYRAXON dokončí úlohu v telefóne, povedzte „zapamätaj si to“. Kroky sa stanú zručnosťou, ktorú môže neskôr zopakovať s inými hodnotami a ktorá sa sama opraví, ak sa aplikácia zmení.
+
+## Štít proti podvodom
+Každá SMS a oznámenie sa prečíta, hneď ako príde. Správa, ktorá vás poháňa, žiada kód alebo peniaze, chce nainštalovať aplikáciu alebo skrýva, kam vedie jej odkaz, dostane varovanie. Ukážte mu čokoľvek podozrivé a opýtajte sa „je to podvod?“.
+
+## Strážca dôkazov
+Datovaný záznam o tom, čo bolo povedané, sľúbené, zaplatené a sporné, uložený vo vašom telefóne. Každý záznam je hashom viazaný na predchádzajúci, takže každá zmena je vidieť. Opýtajte sa „čo sa dnes stalo?“, zoskupte záznamy do prípadov a požiadajte o správu na zdieľanie.
+
+## Núdzový režim
+Vyberte dôveryhodné osoby a aké dlhé ticho je pre vás nezvyčajné. Ak telefón po takú dlhú dobu neukazuje žiadny váš prejav, najprv sa opýta „ste v poriadku?“; bez odpovede napíše vašim dôveryhodným osobám. Mapa života zaznamenáva, kde čo je a komu zavolať, pre vašu rodinu. Na to povoľte SMS.
+
+## Strážca pozornosti
+Povedzte ZYRAXON svoj vlastný sľub o aplikácii: denný limit alebo zakázané hodiny. Jemne vás upozorní, alebo vás pošle na domovskú obrazovku, ak zvolíte prísny režim. Opýtajte sa „aké bolo dnes moje používanie telefónu?“ a dostanete úprimnú odpoveď.
+
+## Časová os zdravia
+Zaznamenávajte príznaky, dávky, spánok, merania, návštevy a náklady tým, že ich jednoducho poviete. Pripomienky liekov prichádzajú v časoch, ktoré nastavíte. Pred návštevou lekára požiadajte o zhrnutie: čo sa zmenilo, čo zostalo. Triedi; diagnózu stanoví lekár.
+
+## Vyjednávač
+Požiadajte ZYRAXON, aby znížil účet, vymohol vrátenie peňazí alebo zbil cenu. Zhromaždí históriu vašich účtov, hľadá lepšie ponuky, kontaktuje poskytovateľa, zaznamenáva každú ponuku, dáva nadväzujúce kroky na radar a povie vám, koľko ste ušetrili.
