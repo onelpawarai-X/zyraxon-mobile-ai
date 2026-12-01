@@ -1,0 +1,29 @@
+Dla Twojego życia: dziewięć systemów
+Dziewięć rzeczy, które ZYRAXON robi dla Ciebie w tle, w każdym kraju i języku. Większość działa sama; możesz też po prostu poprosić o nie na czacie. Przyciski są na kartach Radar, Przegląd i Życie w centrum.
+
+## Dzisiejszy radar
+Czyta Twoje powiadomienia i SMS-y i zbiera rachunki, spotkania, terminy, dostawy, podróże i obietnice z datami i kwotami. Kody jednorazowe nigdy nie są zapisywane. Przypomina przed czasem, nawet przy zamkniętej aplikacji. Powiedz „co nadchodzi”, aby zobaczyć listę.
+
+## Poranny przegląd
+O wybranej godzinie ZYRAXON sam się budzi i opowiada Ci o Twoim dniu na głos. Sam decyduje, co warto powiedzieć. Ustaw godzinę, dni oraz głos lub powiadomienie na karcie Przegląd albo na czacie. Działa przy zamkniętej aplikacji i wraca po ponownym uruchomieniu.
+
+## Umiejętności, których się uczy
+Gdy ZYRAXON skończy zadanie na telefonie, powiedz „zapamiętaj to”. Kroki stają się umiejętnością, którą może później powtórzyć z innymi wartościami i która sama się naprawia, jeśli aplikacja się zmieni.
+
+## Tarcza antyoszustwa
+Każdy SMS i powiadomienie jest czytane w chwili nadejścia. Wiadomość, która pogania, prosi o kod lub pieniądze, chce zainstalować aplikację lub ukrywa, dokąd prowadzi jej link, dostaje ostrzeżenie. Pokaż mu wszystko, co podejrzane, i zapytaj „czy to oszustwo?”.
+
+## Strażnik dowodów
+Datowany zapis tego, co powiedziano, obiecano, zapłacono i o co się spierano, przechowywany na Twoim telefonie. Każdy wpis jest połączony skrótem z poprzednim, więc każda zmiana jest widoczna. Zapytaj „co się dziś stało?”, pogrupuj wpisy w sprawy i poproś o raport do udostępnienia.
+
+## Tryb awaryjny
+Wybierz zaufane osoby i to, jak długa cisza jest u Ciebie niezwykła. Jeśli telefon przez tyle czasu nie wykazuje śladów Twojej obecności, najpierw pyta „czy wszystko w porządku?”; bez odpowiedzi wysyła wiadomość do Twoich zaufanych osób. Mapa życia zapisuje, gdzie co jest i do kogo dzwonić, dla Twojej rodziny. Zezwól na SMS-y w tym celu.
+
+## Strażnik uwagi
+Powiedz ZYRAXON własną obietnicę dotyczącą aplikacji: dzienny limit lub godziny zakazane. Delikatnie Cię upomni albo przeniesie na ekran główny, jeśli wybierzesz tryb stanowczy. Zapytaj „jak wyglądało dziś moje używanie telefonu?”, aby dostać szczerą odpowiedź.
+
+## Oś czasu zdrowia
+Zapisuj objawy, dawki, sen, pomiary, wizyty i koszty, po prostu mówiąc o nich. Przypomnienia o lekach przychodzą o ustawionych godzinach. Przed wizytą u lekarza poproś o podsumowanie: co się zmieniło, co zostało. Ono porządkuje; diagnozę stawia lekarz.
+
+## Negocjator
+Poproś ZYRAXON, by obniżył rachunek, wywalczył zwrot lub wynegocjował cenę. Zbiera historię rachunków, szuka lepszych ofert, kontaktuje się z dostawcą, zapisuje każdą ofertę, dodaje działania następcze do radaru i mówi, ile zaoszczędziłeś.

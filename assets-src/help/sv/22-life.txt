@@ -1,0 +1,29 @@
+För ditt liv: nio system
+Nio saker som ZYRAXON gör åt dig i bakgrunden, i vilket land och på vilket språk som helst. De flesta fungerar av sig själva; du kan också bara be om dem i chatten. Knapparna finns på flikarna Radar, Brief och Liv i navet.
+
+## Dagens radar
+Läser dina aviseringar och sms och samlar fakturor, möten, deadlines, leveranser, resor och löften med datum och belopp. Engångskoder sparas aldrig. Påminner före tiden, även med appen stängd. Säg «vad kommer härnäst» för att se listan.
+
+## Morgonbrief
+Vid den tid du väljer vaknar ZYRAXON av sig själv och berättar om din dag med rösten. Den bestämmer själv vad som är värt att säga. Ställ in tid, dagar och röst eller avisering på fliken Brief eller via chatten. Fungerar med appen stängd och sätts upp igen efter en omstart.
+
+## Färdigheter den lär sig
+När ZYRAXON har slutfört en uppgift i telefonen, säg «kom ihåg det här». Stegen blir en färdighet som den kan upprepa senare med andra värden och som lagar sig själv om en app ändras.
+
+## Bedrägerisköld
+Varje sms och varje avisering läses så fort de kommer. Ett meddelande som jagar dig, ber om en kod eller pengar, vill att du installerar en app eller döljer vart länken leder får en varning. Visa den allt misstänkt och fråga «är det här ett bedrägeri?».
+
+## Bevisväktare
+En daterad logg över vad som sagts, lovats, betalats och tvistats om, sparad i din telefon. Varje post är hash-länkad till den förra, så varje ändring syns. Fråga «vad hände idag?», gruppera poster i ärenden och be om en rapport att dela.
+
+## Nödläge
+Välj betrodda personer och hur lång tystnad som är ovanlig för dig. Om telefonen inte visar något tecken på dig så länge frågar den först «mår du bra?»; utan svar skickas ett meddelande till dina betrodda personer. Livskartan noterar var saker finns och vem man ska ringa, för din familj. Tillåt sms för detta.
+
+## Uppmärksamhetsvakt
+Berätta för ZYRAXON ditt eget löfte om en app: en daglig gräns eller förbjudna timmar. Den puffar dig vänligt, eller skickar dig till startskärmen om du valde strikt. Fråga «hur var min telefonanvändning idag?» för ett ärligt svar.
+
+## Hälsotidslinje
+Anteckna symtom, doser, sömn, mätvärden, besök och kostnader genom att bara säga dem. Medicinpåminnelser kommer vid de tider du ställer in. Be om sammanfattningen före ett läkarbesök: vad som ändrats, vad som varit detsamma. Den ordnar; läkaren diagnostiserar.
+
+## Förhandlare
+Be ZYRAXON sänka en faktura, få en återbetalning eller slå ett pris. Den samlar din fakturahistorik, letar efter bättre erbjudanden, kontaktar leverantören, loggar varje erbjudande, lägger uppföljningar på radarn och berättar vad du sparat.

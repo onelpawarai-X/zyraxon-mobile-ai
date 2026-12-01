@@ -1,0 +1,29 @@
+Para sa buhay mo: siyam na sistema
+Siyam na bagay na ginagawa ng ZYRAXON para sa iyo sa background, sa anumang bansa at wika. Karamihan ay kusang gumagana; maaari mo ring hilingin lang ang mga ito sa chat. Nasa mga tab na Radar, Brief at Buhay ng hub ang mga button.
+
+## Radar ngayon
+Binabasa ang mga notification at SMS mo at kinokolekta ang mga bill, pulong, deadline, paghahatid, biyahe at pangako kasama ang mga petsa at halaga. Hindi kailanman iniingatan ang mga isang-gamit na code. Pinapaalalahanan ka bago ang oras, kahit sarado ang app. Sabihin ang «ano ang paparating» para makita ang listahan.
+
+## Morning brief
+Sa oras na pipiliin mo, kusang gigising ang ZYRAXON at ikukuwento nang malakas ang araw mo. Siya ang magpapasya kung ano ang sulit sabihin. Itakda ang oras, mga araw at boses o notification sa tab na Brief o sa chat. Gumagana kahit sarado ang app at muling naitatakda pagkatapos mag-restart.
+
+## Mga kasanayang natututunan niya
+Pagkatapos matapos ng ZYRAXON ang isang gawain sa telepono, sabihin ang «tandaan mo ito». Ang mga hakbang ay nagiging kasanayang maaari niyang ulitin mamaya sa ibang mga halaga at kusang nag-aayos kung magbago ang app.
+
+## Kalasag laban sa panloloko
+Binabasa ang bawat SMS at notification pagdating nito. Ang mensaheng nagmamadali sa iyo, humihingi ng code o pera, gustong mag-install ka ng app o nagtatago kung saan papunta ang link ay bibigyan ng babala. Ipakita sa kanya ang anumang kahina-hinala at itanong ang «panloloko ba ito?».
+
+## Tagabantay ng ebidensya
+Isang may petsang talaan ng sinabi, ipinangako, binayaran at pinagtalunan, na iniingatan sa telepono mo. Ang bawat entry ay nakakadena gamit ang hash sa nauna, kaya kita ang anumang pagbabago. Itanong ang «ano ang nangyari ngayon?», pangkatin ang mga entry sa mga kaso at humingi ng ulat na maibabahagi.
+
+## Emergency mode
+Pumili ng mga pinagkakatiwalaan at kung gaano katagal ang katahimikang hindi karaniwan sa iyo. Kung ganoon katagal na walang senyales mo ang telepono, itatanong muna nito ang «okay ka lang ba?»; kung walang sagot, magme-message ito sa mga pinagkakatiwalaan mo. Itinatala ng mapa ng buhay kung nasaan ang mga bagay at sino ang tatawagan, para sa pamilya mo. Payagan ang SMS para dito.
+
+## Tagabantay ng atensyon
+Sabihin sa ZYRAXON ang sarili mong pangako tungkol sa isang app: pang-araw-araw na limitasyon o mga oras na bawal. Dahan-dahan ka niyang paaalalahanan, o ipapadala ka sa home screen kung pinili mo ang mahigpit. Itanong ang «kumusta ang paggamit ko ng telepono ngayon?» para sa tapat na sagot.
+
+## Timeline ng kalusugan
+Itala ang mga sintomas, dosis, tulog, sukat, pagbisita at gastos sa pamamagitan lang ng pagsasabi nito. Dumarating ang mga paalala sa gamot sa mga oras na itinakda mo. Bago bumisita sa doktor, humingi ng buod: ano ang nagbago, ano ang nanatili. Siya ang nag-aayos; ang doktor ang nagdidiyagnos.
+
+## Tagapagnegosasyon
+Hilingin sa ZYRAXON na ibaba ang isang bill, makakuha ng refund o tawaran ang presyo. Kinokolekta niya ang kasaysayan ng mga bill mo, naghahanap ng mas magagandang alok, kinokontak ang provider, itinatala ang bawat alok, inilalagay sa radar ang mga follow-up at sinasabi sa iyo kung magkano ang natipid mo.
