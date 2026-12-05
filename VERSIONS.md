@@ -125,7 +125,7 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 | `6.25.9` | `71` | 2026-11-20 | ✅ published | Every prompt leaves the APK: eight sealed files downloaded on first open, the download is a real first screen, and a corrected prompt reaches every phone without a new build |
 | `6.25.10` | `72` | 2026-11-23 | ✅ published | One name, one address; the voice follows the identity, the mic never posts the assistant's own speech, all 60 languages are complete, and the agent runs the Automation hub itself |
 | `6.25.11` | `73` | 2026-11-28 | ✅ published | Today's radar, the spoken morning brief, skills the agent learns by itself; native engine v3.2.0 |
-| `6.25.12` | `74` | 2026-11-29 | ⏳ next | Six life systems: scam shield, evidence keeper, emergency mode, attention guard, health timeline, negotiator; native engine v3.3.0 |
+| `6.25.12` | `74` | 2026-11-29 | ✅ published | Six life systems: scam shield, evidence keeper, emergency mode, attention guard, health timeline, negotiator; native engine v3.3.0 |
 
 > **What is the next version?** — the row below the last ✅ row, and nothing
 > else. With `6.25.6` published the next is `6.25.7` — the last published number
