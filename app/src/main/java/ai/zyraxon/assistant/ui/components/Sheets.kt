@@ -1768,23 +1768,17 @@ fun SettingsSheet(
                         val currentLang by viewModel.voiceLanguage.collectAsState()
                         Text(t("মাইকে কথা বলার ভাষা (Speech Recognition Language):"), color = Glass.cyanFill, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
                         Spacer(modifier = Modifier.height(6.dp))
-                        val micLanguages = listOf(
-                            "bn-BD" to t("বাংলা"), "en-US" to "English", "hi-IN" to "हिन्दी", "ur-PK" to "اردو",
-                            "ar-SA" to "العربية", "es-ES" to "Español", "fr-FR" to "Français", "de-DE" to "Deutsch",
-                            "pt-BR" to "Português", "ru-RU" to "Русский", "tr-TR" to "Türkçe", "id-ID" to "Indonesia",
-                            "ms-MY" to "Melayu", "zh-CN" to "中文", "ja-JP" to "日本語", "ko-KR" to "한국어",
-                            "it-IT" to "Italiano", "nl-NL" to "Nederlands", "pl-PL" to "Polski", "uk-UA" to "Українська",
-                            "vi-VN" to "Tiếng Việt", "th-TH" to "ไทย", "fa-IR" to "فارسی", "ta-IN" to "தமிழ்",
-                            "te-IN" to "తెలుగు", "mr-IN" to "मराठी", "gu-IN" to "ગુજરાતી", "pa-IN" to "ਪੰਜਾਬੀ",
-                            "ne-NP" to "नेपाली", "sw-KE" to "Kiswahili", "fil-PH" to "Filipino", "he-IL" to "עברית"
-                        )
+                        // The official speech-recognition list: 34 languages, one locale each.
+                        val micLanguages = remember {
+                            ai.zyraxon.assistant.voice.SpeechLanguages.stt.map { it.locale to it.native }
+                        }
                         micLanguages.chunked(3).forEach { rowItems ->
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 rowItems.forEach { (tag, label) ->
-                                    val active = currentLang == tag
+                                    val active = ai.zyraxon.assistant.voice.SpeechLanguages.sttLocaleFor(currentLang) == tag
                                     Box(
                                         modifier = Modifier
                                             .weight(1f)
