@@ -1080,7 +1080,6 @@ fun ZyraxonAura(
             onClick = onClick,
             modifier = modifier
                 .graphicsLayer { scaleX = sz; scaleY = sz }
-                .hueShift(effectiveHue(hue) - 352f)
         )
         return
     }

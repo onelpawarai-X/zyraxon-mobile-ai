@@ -68,8 +68,8 @@ fun Composer(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
         if (uri != null) vm.attachMedia(uri, ctx.contentResolver.getType(uri) ?: "video/*")
     }
     Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Glass.sheetFill(0.5f))
-            .border(1.dp, Glass.border.copy(alpha = 0.6f), RoundedCornerShape(24.dp)).padding(horizontal = 10.dp, vertical = 8.dp)
+        modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Glass.sheetFill(0.4f))
+            .border(1.dp, Glass.border.copy(alpha = 0.55f), RoundedCornerShape(28.dp)).padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
         if (images.isNotEmpty() || audios.isNotEmpty() || videos.isNotEmpty()) {
             Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -114,7 +114,12 @@ fun Composer(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
             }
         )
         Spacer(Modifier.height(6.dp))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          // The buttons scroll sideways on a narrow screen instead of being squeezed; send stays fixed.
+          Row(
+            Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
+          ) {
             IconPill(AppIcons.attach, t("সংযুক্তি"), onClick = { attach = !attach }, tag = "attach_button")
             Box {
                 IconPill(AppIcons.of(mode.icon), mode.title, chevron = true, onClick = { modeMenu = true }, tag = "mode_button")
@@ -131,16 +136,15 @@ fun Composer(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
                 }
             }
             ComposerMicButton(isListening = micOn, onMicToggle = { vm.toggleListening() })
-            Spacer(Modifier.width(6.dp))
-            IconPill(AppIcons.psychology, model.name.take(16), chevron = true, onClick = { modelSheet = true }, modifier = Modifier.weight(1f, fill = false), tag = "model_button")
-            Spacer(Modifier.weight(1f))
+            IconPill(AppIcons.psychology, model.name.take(24), chevron = true, onClick = { modelSheet = true }, tag = "model_button")
+          }
             if (generating && text.isBlank()) {
-                Box(Modifier.size(40.dp).clip(CircleShape).background(Glass.red).clickable { vm.stopTurn() }.testTag("stop_button"), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(44.dp).clip(CircleShape).background(Glass.red).clickable { vm.stopTurn() }.testTag("stop_button"), contentAlignment = Alignment.Center) {
                     AppIcon(AppIcons.stop, t("থামাও"), size = 20.dp, tint = Color.White)
                 }
             } else {
                 Box(
-                    Modifier.size(40.dp).clip(CircleShape).background(if (text.isBlank() && images.isEmpty() && audios.isEmpty() && videos.isEmpty()) Glass.rowFill(0.5f) else Glass.pinkFill)
+                    Modifier.size(44.dp).clip(CircleShape).background(if (text.isBlank() && images.isEmpty() && audios.isEmpty() && videos.isEmpty()) Glass.rowFill(0.5f) else Glass.pinkFill)
                         .clickable { if (text.isNotBlank() || images.isNotEmpty() || audios.isNotEmpty() || videos.isNotEmpty()) vm.sendMessage() }.testTag("send_button"),
                     contentAlignment = Alignment.Center
                 ) { AppIcon(AppIcons.send, t("পাঠাও"), size = 19.dp, tint = Color.White) }
@@ -194,14 +198,14 @@ private fun IconPill(
     tag: String = ""
 ) {
     Row(
-        modifier.clip(RoundedCornerShape(18.dp)).background(Glass.rowFill(0.35f))
-            .border(1.dp, Glass.borderSoft, RoundedCornerShape(18.dp)).clickable { onClick() }
-            .padding(horizontal = 11.dp, vertical = 8.dp).testTag(tag),
+        modifier.heightIn(min = 38.dp).clip(RoundedCornerShape(20.dp)).background(Glass.rowFill(0.35f))
+            .border(1.dp, Glass.borderSoft, RoundedCornerShape(20.dp)).clickable { onClick() }
+            .padding(horizontal = 13.dp, vertical = 8.dp).testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         AppIcon(icon, null, size = 16.dp, tint = Glass.textPrimary)
-        Text(label, color = Glass.textPrimary, fontSize = 12.sp, maxLines = 1, fontWeight = FontWeight.Medium)
+        Text(label, color = Glass.textPrimary, fontSize = 12.sp, maxLines = 1, softWrap = false, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, fontWeight = FontWeight.Medium)
         if (chevron) AppIcon(AppIcons.chevronDown, null, size = 14.dp, tint = Glass.textMuted)
     }
 }

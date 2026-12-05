@@ -16,6 +16,7 @@ import android.widget.FrameLayout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -114,9 +115,9 @@ fun PreviewPanel(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
                 }
             }
             if (progress < 100) LinearProgressIndicator(progress = { progress / 100f }, modifier = Modifier.fillMaxWidth().height(2.dp), color = Glass.pink, trackColor = Color.Transparent)
-            // Row 2: page title on the left, tools on the right.
-            Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 3.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(title.ifBlank { t("প্রিভিউ") }, color = Glass.textMuted, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
+            // Row 2: the page title has its own line; the tools scroll sideways rather than being squeezed.
+            Text(title.ifBlank { t("প্রিভিউ") }, color = Glass.textMuted, fontSize = 11.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp))
+            Row(Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Pill(t("ফাইল খোলো"), false, icon = AppIcons.folderOpen) { pickDoc.launch(arrayOf("*/*")) }
                 Pill(t("সাইজ"), false, icon = if (full) AppIcons.compress else AppIcons.fullscreen) { full = !full }
                 Pill(t("ছোট করো"), false, icon = AppIcons.remove) { mini = true }
@@ -178,19 +179,19 @@ fun PreviewPanel(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
 @Composable
 private fun Pill(label: String, active: Boolean, tint: Color = Glass.pink, icon: ImageVector? = null, onClick: () -> Unit) {
     Row(
-        Modifier.clip(RoundedCornerShape(14.dp)).background(if (active) tint else Glass.rowFill(0.4f))
-            .border(1.dp, if (active) tint else Glass.borderSoft, RoundedCornerShape(14.dp)).clickable { onClick() }
-            .padding(horizontal = 10.dp, vertical = 6.dp),
+        Modifier.heightIn(min = 34.dp).clip(RoundedCornerShape(18.dp)).background(if (active) tint else Glass.rowFill(0.4f))
+            .border(1.dp, if (active) tint else Glass.borderSoft, RoundedCornerShape(18.dp)).clickable { onClick() }
+            .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)
     ) {
         AppIcon(icon, null, size = 14.dp, tint = if (active) Color.White else Glass.textSecondary)
-        Text(label, color = if (active) Color.White else Glass.textSecondary, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(label, color = if (active) Color.White else Glass.textSecondary, fontSize = 11.5.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
     }
 }
 
 @Composable
 private fun Ic(icon: ImageVector?, desc: String, enabled: Boolean, onClick: () -> Unit) {
-    Box(Modifier.size(34.dp).clip(CircleShape).background(Glass.rowFill(0.4f)).clickable(enabled = enabled) { onClick() }, contentAlignment = Alignment.Center) {
+    Box(Modifier.size(38.dp).clip(CircleShape).background(Glass.rowFill(0.4f)).clickable(enabled = enabled) { onClick() }, contentAlignment = Alignment.Center) {
         AppIcon(icon, desc, size = 17.dp, tint = if (enabled) Glass.textPrimary else Glass.textDisabled)
     }
 }
