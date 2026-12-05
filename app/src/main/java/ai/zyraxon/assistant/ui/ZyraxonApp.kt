@@ -22,6 +22,8 @@ import ai.zyraxon.assistant.ui.shell.Composer
 import ai.zyraxon.assistant.ui.shell.PreviewPanel
 import ai.zyraxon.assistant.ui.shell.Sidebar
 import ai.zyraxon.assistant.ui.theme.Glass
+import ai.zyraxon.assistant.ui.theme.puffy
+import ai.zyraxon.assistant.ui.theme.puffyPane
 import ai.zyraxon.assistant.update.UpdateState
 import ai.zyraxon.assistant.viewmodel.ZyraxonViewModel
 import androidx.compose.foundation.background
@@ -251,7 +253,7 @@ private fun TopBar(title: String, modeLabel: String, busy: Boolean, onMenu: () -
 @Composable
 private fun RoundBtn(icon: ImageVector?, desc: String, tag: String, onClick: () -> Unit) {
     Box(
-        Modifier.size(42.dp).clip(CircleShape).background(Glass.rowFill(0.4f)).border(1.dp, Glass.borderSoft, CircleShape)
+        Modifier.size(42.dp).puffy(CircleShape, Glass.rowFill(0.4f), 4.dp)
             .clickable { onClick() }.testTag(tag),
         contentAlignment = Alignment.Center
     ) { AppIcon(icon, desc, size = 19.dp, tint = Glass.textPrimary) }
@@ -275,8 +277,7 @@ private fun BottomNav(active: AppTab, onSelect: (AppTab) -> Unit) {
         Triple(AppTab.PREVIEW, AppIcons.publicGlobe, t("প্রিভিউ")), Triple(AppTab.MCP, AppIcons.hub, "MCP")
     )
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp).clip(RoundedCornerShape(26.dp))
-            .background(Glass.sheetFill(0.4f)).border(1.dp, Glass.borderSoft, RoundedCornerShape(22.dp)).padding(5.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).puffyPane(RoundedCornerShape(28.dp), Glass.sheetFill(0.4f)).padding(5.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         items.forEach { (tab, icon, label) ->

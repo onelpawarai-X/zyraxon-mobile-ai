@@ -9,6 +9,8 @@ import ai.zyraxon.assistant.model.AgentMode
 import ai.zyraxon.assistant.ui.icons.AppIcon
 import ai.zyraxon.assistant.ui.icons.AppIcons
 import ai.zyraxon.assistant.ui.theme.Glass
+import ai.zyraxon.assistant.ui.theme.puffy
+import ai.zyraxon.assistant.ui.theme.puffyPane
 import ai.zyraxon.assistant.viewmodel.ZyraxonViewModel
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -68,8 +70,7 @@ fun Composer(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
         if (uri != null) vm.attachMedia(uri, ctx.contentResolver.getType(uri) ?: "video/*")
     }
     Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Glass.sheetFill(0.4f))
-            .border(1.dp, Glass.border.copy(alpha = 0.55f), RoundedCornerShape(28.dp)).padding(horizontal = 12.dp, vertical = 10.dp)
+        modifier.fillMaxWidth().puffyPane(RoundedCornerShape(30.dp), Glass.sheetFill(0.4f)).padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
         if (images.isNotEmpty() || audios.isNotEmpty() || videos.isNotEmpty()) {
             Row(Modifier.padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -117,7 +118,7 @@ fun Composer(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
           // The buttons scroll sideways on a narrow screen instead of being squeezed; send stays fixed.
           Row(
-            Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+            Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(vertical = 8.dp, horizontal = 4.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
           ) {
             IconPill(AppIcons.attach, t("সংযুক্তি"), onClick = { attach = !attach }, tag = "attach_button")
@@ -139,12 +140,12 @@ fun Composer(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
             IconPill(AppIcons.psychology, model.name.take(24), chevron = true, onClick = { modelSheet = true }, tag = "model_button")
           }
             if (generating && text.isBlank()) {
-                Box(Modifier.size(44.dp).clip(CircleShape).background(Glass.red).clickable { vm.stopTurn() }.testTag("stop_button"), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(44.dp).puffy(CircleShape, Glass.red, 5.dp).clickable { vm.stopTurn() }.testTag("stop_button"), contentAlignment = Alignment.Center) {
                     AppIcon(AppIcons.stop, t("থামাও"), size = 20.dp, tint = Color.White)
                 }
             } else {
                 Box(
-                    Modifier.size(44.dp).clip(CircleShape).background(if (text.isBlank() && images.isEmpty() && audios.isEmpty() && videos.isEmpty()) Glass.rowFill(0.5f) else Glass.pinkFill)
+                    Modifier.size(44.dp).puffy(CircleShape, if (text.isBlank() && images.isEmpty() && audios.isEmpty() && videos.isEmpty()) Glass.rowFill(0.5f) else Glass.pinkFill, 5.dp)
                         .clickable { if (text.isNotBlank() || images.isNotEmpty() || audios.isNotEmpty() || videos.isNotEmpty()) vm.sendMessage() }.testTag("send_button"),
                     contentAlignment = Alignment.Center
                 ) { AppIcon(AppIcons.send, t("পাঠাও"), size = 19.dp, tint = Color.White) }
@@ -178,8 +179,7 @@ fun Composer(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
 @Composable
 fun ComposerMicButton(isListening: Boolean, onMicToggle: () -> Unit, modifier: Modifier = Modifier) {
     Box(
-        modifier.size(40.dp).clip(CircleShape)
-            .background(if (isListening) Glass.pinkFill else Glass.rowFill(0.5f))
+        modifier.size(40.dp).puffy(CircleShape, if (isListening) Glass.pinkFill else Glass.rowFill(0.5f), 4.dp)
             .clickable { onMicToggle() }.testTag("mic_button"),
         contentAlignment = Alignment.Center
     ) {
@@ -198,8 +198,7 @@ private fun IconPill(
     tag: String = ""
 ) {
     Row(
-        modifier.heightIn(min = 38.dp).clip(RoundedCornerShape(20.dp)).background(Glass.rowFill(0.35f))
-            .border(1.dp, Glass.borderSoft, RoundedCornerShape(20.dp)).clickable { onClick() }
+        modifier.heightIn(min = 38.dp).puffy(RoundedCornerShape(20.dp), Glass.rowFill(0.35f), 4.dp).clickable { onClick() }
             .padding(horizontal = 13.dp, vertical = 8.dp).testTag(tag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
