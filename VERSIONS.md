@@ -126,6 +126,7 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 | `6.25.10` | `72` | 2026-11-23 | ✅ published | One name, one address; the voice follows the identity, the mic never posts the assistant's own speech, all 60 languages are complete, and the agent runs the Automation hub itself |
 | `6.25.11` | `73` | 2026-11-28 | ✅ published | Today's radar, the spoken morning brief, skills the agent learns by itself; native engine v3.2.0 |
 | `6.25.12` | `74` | 2026-11-29 | ✅ published | Six life systems: scam shield, evidence keeper, emergency mode, attention guard, health timeline, negotiator; native engine v3.3.0 |
+| `6.25.13` | `75` | 2026-12-05 | ⏳ next | A soft glass look for all three themes, a new aura that changes colour with the theme and rides the microphone like waves, cotton-soft raised buttons, and no more squeezed buttons |
 
 > **What is the next version?** — the row below the last ✅ row, and nothing
 > else. With `6.25.6` published the next is `6.25.7` — the last published number
@@ -141,6 +142,43 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 Every section heading below must stay in the exact form `## vX.Y.Z` — the release
 workflow (`scripts/release-notes.sh`) finds the notes by that heading. The notes
 themselves are written in English, because they are the release body.
+
+## v6.25.13
+
+**Date:** 2026-12-05 · **versionCode:** 75 · **Native engine:** v3.3.0
+
+### Release notes
+
+# ZYRAXON v6.25.13 — A softer, glassier look
+
+**Every theme now looks like soft glass, and the aura in the middle changes with it.**
+
+## ✨ The new aura
+
+One orb, three moods. A soft white pearl in the light theme, deep indigo with a teal
+rim in the dark theme, charcoal smoke with a faint blood-dark edge in the horror theme —
+and it glides from one to the next when you change the theme. Its body is a turning
+sphere of fine dots. When the microphone is open, or the assistant is speaking, rings of
+swell move out from it like waves on the sea, taller the louder the voice.
+
+## 🌸 Three soft themes
+
+- **Light** — blush-pink and pale-blue glass on cream, with slow clouds of colour behind.
+- **Dark** — indigo and violet glass with a drifting violet fog.
+- **Horror** — dense dark-ash smoke over the scene; no extra fire.
+
+## ☁️ Cotton-soft buttons
+
+Buttons, the composer, the top bar and the bottom bar are raised and rounded: a wide
+soft shadow, a lighter top, a bright edge where the light lands. The horror theme keeps
+its flat, heavy glass.
+
+## 🔧 Buttons that are no longer squeezed
+
+The composer's row (attach, mode, microphone, model) and the preview tools now scroll
+sideways on a narrow screen instead of being crushed, with the send button fixed on the
+right. The page title in the preview has its own line, and the top and bottom bars have
+larger touch targets.
 
 ## v6.25.12
 
