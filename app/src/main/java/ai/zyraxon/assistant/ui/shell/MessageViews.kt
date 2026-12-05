@@ -176,7 +176,7 @@ private fun MessageActions(
         ActionChip(AppIcons.copy, t("কপি"), onCopy)
         if (message.role == MessageRole.ASSISTANT) {
             ActionChip(
-                icon = if (isSpeaking) AppIcons.stop else AppIcons.mic,
+                icon = if (isSpeaking) AppIcons.stop else AppIcons.volumeUp,
                 label = if (isSpeaking) t("থামাও") else t("শোনো"),
                 onClick = onSpeak,
                 highlight = isSpeaking

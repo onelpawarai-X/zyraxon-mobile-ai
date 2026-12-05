@@ -54,11 +54,22 @@ fun ThemePane(vm: ZyraxonViewModel) {
 /** The voice changer. Every voice, gender, age and language comes from the website's endpoint. */
 @Composable
 fun VoiceLab(vm: ZyraxonViewModel) {
-    val voices by vm.voices.collectAsState()
+    val served by vm.voices.collectAsState()
+    // The official list (75 languages, 315 neural voices) is always there: the
+    // website's catalogue is used when it answers, and this list when it cannot.
+    val voices = remember(served) {
+        if (served.isNotEmpty()) served
+        else ai.zyraxon.assistant.voice.SpeechLanguages.allVoices.map { (_, v) ->
+            ZyraxonViewModel.VoiceInfo(
+                id = v.id, name = v.label, gender = if (v.female) "female" else "male",
+                age = "", locale = v.locale, label = v.id
+            )
+        }
+    }
     val state by vm.voicesState.collectAsState()
     val picked by vm.voiceId.collectAsState()
     val age by vm.voiceAge.collectAsState()
-    LaunchedEffect(Unit) { if (voices.isEmpty()) vm.loadVoices() }
+    LaunchedEffect(Unit) { if (served.isEmpty()) vm.loadVoices() }
     var gender by remember { mutableStateOf("") }
     var lang by remember { mutableStateOf("") }
     var ageF by remember { mutableStateOf("") }
@@ -67,7 +78,7 @@ fun VoiceLab(vm: ZyraxonViewModel) {
     val shown = voices.filter {
         (gender.isBlank() || it.gender.startsWith(gender)) &&
             (lang.isBlank() || it.locale.lowercase().startsWith(lang)) && (ageF.isBlank() || it.age == ageF)
-    }.take(120)
+    }.let { if (lang.isBlank() && gender.isBlank() && ageF.isBlank()) it.take(120) else it }
     val current = voices.firstOrNull { it.id == picked }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -113,7 +124,10 @@ fun VoiceLab(vm: ZyraxonViewModel) {
     }
 }
 
-private fun langName(c: String) = when (c) {
+private fun langName(c: String): String =
+    ai.zyraxon.assistant.voice.SpeechLanguages.tts.firstOrNull { it.code == c }?.name ?: langNameBn(c)
+
+private fun langNameBn(c: String) = when (c) {
     "bn" -> t("বাংলা"); "hi" -> t("হিন্দি"); "en" -> t("ইংরেজি"); "ur" -> t("উর্দু"); "ar" -> t("আরবি"); "ta" -> t("তামিল"); "ne" -> t("নেপালি")
     "es" -> t("স্প্যানিশ"); "fr" -> t("ফরাসি"); "de" -> t("জার্মান"); "ja" -> t("জাপানি"); "ko" -> t("কোরিয়ান"); "zh" -> t("চীনা"); "ru" -> t("রুশ"); "tr" -> t("তুর্কি")
     else -> c
