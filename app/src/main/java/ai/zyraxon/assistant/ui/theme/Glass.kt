@@ -30,27 +30,27 @@ private class Pal(
 )
 
 private val HorrorPal = Pal(
-    base = Color(0xFF0E0104), sheet = Color(0xFF100206), row = Color(0xFF2E050C),
-    border = Color(0xAAFF1E44), borderSoft = Color(0x55FF1E44), borderGlow = Color(0xAAFF1744),
-    tp = Color(0xFFFFF0F2), ts = Color(0xFFE8B5BD), tm = Color(0xFFA66F7B), td = Color(0xFF6E434B),
-    accent = Color(0xFFFF1E44), accent2 = Color(0xFFFF6B4A), accent3 = Color(0xFFD946EF), accentFill = Color(0xFFE50914),
-    screen = Color(0xFF080103), screen2 = Color(0xFF1A0408), light = false
+    base = Color(0xFF141112), sheet = Color(0xFF171314), row = Color(0xFF241E20),
+    border = Color(0x66C9B8BC), borderSoft = Color(0x33C9B8BC), borderGlow = Color(0x88B3263A),
+    tp = Color(0xFFF4ECEE), ts = Color(0xFFCDBFC3), tm = Color(0xFF93868A), td = Color(0xFF605558),
+    accent = Color(0xFFE0243F), accent2 = Color(0xFFD9654A), accent3 = Color(0xFFB45BC9), accentFill = Color(0xFFB81D32),
+    screen = Color(0xFF0C0A0B), screen2 = Color(0xFF1C1719), light = false
 )
 
 private val DarkPal = Pal(
-    base = Color(0xFF12151D), sheet = Color(0xFF151923), row = Color(0xFF1E2330),
-    border = Color(0x55FFFFFF), borderSoft = Color(0x26FFFFFF), borderGlow = Color(0x668B7BFF),
-    tp = Color(0xFFF2F4FA), ts = Color(0xFFB9C0D4), tm = Color(0xFF7D869D), td = Color(0xFF515873),
-    accent = Color(0xFF8B7BFF), accent2 = Color(0xFF37D6C5), accent3 = Color(0xFFE879F9), accentFill = Color(0xFF6D5BF0),
-    screen = Color(0xFF0A0C12), screen2 = Color(0xFF151A26), light = false
+    base = Color(0xFF14172B), sheet = Color(0xFF191C34), row = Color(0xFF232748),
+    border = Color(0x44D5D8FF), borderSoft = Color(0x26D5D8FF), borderGlow = Color(0x778B7BFF),
+    tp = Color(0xFFF2F4FF), ts = Color(0xFFBDC3E6), tm = Color(0xFF8189B3), td = Color(0xFF555C85),
+    accent = Color(0xFF9A8CFF), accent2 = Color(0xFF3FDCCB), accent3 = Color(0xFFEA86F8), accentFill = Color(0xFF6D5BF0),
+    screen = Color(0xFF0B0D1E), screen2 = Color(0xFF1A1E3D), light = false
 )
 
 private val LightPal = Pal(
-    base = Color(0xFFFFFFFF), sheet = Color(0xFFFFFFFF), row = Color(0xFFEEF0F6),
-    border = Color(0x33000000), borderSoft = Color(0x1F000000), borderGlow = Color(0x665B3DF5),
-    tp = Color(0xFF14161C), ts = Color(0xFF3F4558), tm = Color(0xFF6B7287), td = Color(0xFF9AA0B2),
-    accent = Color(0xFF5B3DF5), accent2 = Color(0xFF0E9F8E), accent3 = Color(0xFFC026D3), accentFill = Color(0xFF5B3DF5),
-    screen = Color(0xFFF3F4F9), screen2 = Color(0xFFE6E9F3), light = true
+    base = Color(0xFFFFFBFE), sheet = Color(0xFFFFFAFD), row = Color(0xFFF6EEF8),
+    border = Color(0x33A58BC9), borderSoft = Color(0x22A58BC9), borderGlow = Color(0x669F7BF5),
+    tp = Color(0xFF1F1B2E), ts = Color(0xFF4A4562), tm = Color(0xFF766F92), td = Color(0xFFA7A1C0),
+    accent = Color(0xFF7A5CF5), accent2 = Color(0xFF2BA3C9), accent3 = Color(0xFFE05AA8), accentFill = Color(0xFF7A5CF5),
+    screen = Color(0xFFFDF2F8), screen2 = Color(0xFFE9EEFF), light = true
 )
 
 /**
@@ -81,7 +81,7 @@ object Glass {
 
     /** A glass pane. */
     fun fill(alpha: Float): Color =
-        if (p.light) p.base.copy(alpha = alpha.coerceIn(0.62f, 0.97f))
+        if (p.light) p.base.copy(alpha = alpha.coerceIn(0.52f, 0.9f))
         else p.base.copy(alpha = alpha.coerceIn(0.30f, 0.94f))
 
     /** A richer pane for sheets that carry a lot of text. */

@@ -8,6 +8,7 @@ import ai.zyraxon.assistant.i18n.t
 import ai.zyraxon.assistant.mcp.McpAuth
 import ai.zyraxon.assistant.model.AppTab
 import ai.zyraxon.assistant.ui.components.AnimatedBackground
+import ai.zyraxon.assistant.ui.components.SoftBackdrop
 import ai.zyraxon.assistant.ui.components.BloodVeins
 import ai.zyraxon.assistant.ui.components.HorrorVignette
 import ai.zyraxon.assistant.ui.components.McpScreen
@@ -112,6 +113,8 @@ fun ZyraxonApp(viewModel: ZyraxonViewModel) {
         if (Glass.isHorror) {
             AnimatedBackground(mode = bgMode, audioLevel = audioLevel, isSpeaking = isSpeaking, modifier = Modifier.fillMaxSize())
         }
+        // Soft clouds of colour: pastel (light), indigo fog (dark), dark-ash smoke (horror).
+        SoftBackdrop()
 
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
             TopBar(
@@ -234,11 +237,11 @@ private fun TopBar(title: String, modeLabel: String, busy: Boolean, onMenu: () -
     Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         RoundBtn(AppIcons.menu, t("মেনু"), "menu_button") { Glass.vibrate(ctx, 12); onMenu() }
         Spacer(Modifier.width(10.dp))
-        Text(title, color = Glass.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
+        Text(title, color = Glass.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Black, letterSpacing = 2.sp, maxLines = 1, softWrap = false)
         Spacer(Modifier.width(8.dp))
         Text(
-            modeLabel, color = Glass.pink, fontSize = 10.5.sp, fontWeight = FontWeight.Bold,
-            modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(Glass.pinkFill.copy(alpha = 0.18f)).padding(horizontal = 7.dp, vertical = 3.dp)
+            modeLabel, color = Glass.pink, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false,
+            modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Glass.pinkFill.copy(alpha = 0.18f)).padding(horizontal = 9.dp, vertical = 4.dp)
         )
         Spacer(Modifier.weight(1f))
         RoundBtn(AppIcons.settings, t("সেটিংস"), "settings_button") { Glass.vibrate(ctx, 14); onSettings() }
@@ -248,7 +251,7 @@ private fun TopBar(title: String, modeLabel: String, busy: Boolean, onMenu: () -
 @Composable
 private fun RoundBtn(icon: ImageVector?, desc: String, tag: String, onClick: () -> Unit) {
     Box(
-        Modifier.size(36.dp).clip(CircleShape).background(Glass.rowFill(0.4f)).border(1.dp, Glass.borderSoft, CircleShape)
+        Modifier.size(42.dp).clip(CircleShape).background(Glass.rowFill(0.4f)).border(1.dp, Glass.borderSoft, CircleShape)
             .clickable { onClick() }.testTag(tag),
         contentAlignment = Alignment.Center
     ) { AppIcon(icon, desc, size = 19.dp, tint = Glass.textPrimary) }
@@ -272,7 +275,7 @@ private fun BottomNav(active: AppTab, onSelect: (AppTab) -> Unit) {
         Triple(AppTab.PREVIEW, AppIcons.publicGlobe, t("প্রিভিউ")), Triple(AppTab.MCP, AppIcons.hub, "MCP")
     )
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp).clip(RoundedCornerShape(22.dp))
+        Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp).clip(RoundedCornerShape(26.dp))
             .background(Glass.sheetFill(0.4f)).border(1.dp, Glass.borderSoft, RoundedCornerShape(22.dp)).padding(5.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
@@ -286,7 +289,7 @@ private fun BottomNav(active: AppTab, onSelect: (AppTab) -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 AppIcon(icon, label, size = 19.dp, tint = if (sel) Glass.textPrimary else Glass.textMuted)
-                Text(label, fontSize = 10.sp, color = if (sel) Glass.textPrimary else Glass.textMuted, fontWeight = if (sel) FontWeight.Bold else FontWeight.Normal)
+                Text(label, maxLines = 1, softWrap = false, fontSize = 10.sp, color = if (sel) Glass.textPrimary else Glass.textMuted, fontWeight = if (sel) FontWeight.Bold else FontWeight.Normal)
             }
         }
     }
