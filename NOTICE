@@ -1,5 +1,9 @@
 # NOTICE
 
+ZYRAXON — Mobile
+Version: 6.25.0 (versionCode 62)
+Last reviewed: 2026-12-14
+
 ## Ownership
 
 **ZYRAXON AI is the original work of onelpawarai.**
@@ -36,6 +40,8 @@ Keeping them is what makes ZYRAXON compliant; removing them would not.
 | ML Kit text recognition (Latin, Devanagari) | Google APIs Terms of Service |
 | MediaPipe Tasks GenAI | Apache-2.0 |
 | LiteRT-LM | Apache-2.0 |
+| Firebase (Crashlytics, Messaging) | Google APIs Terms of Service |
+| Google Play services | Google APIs Terms of Service |
 | Bundled userland packages for the ZYRAXON OS path | per-package licenses |
 
 The ZYRAXON OS environment the app can run ships third-party binaries. Their
@@ -43,6 +49,46 @@ licenses travel with them, inside the app bundle, unchanged — every copyright
 and license file the packages ship is kept exactly as its authors wrote it.
 ZYRAXON adds its own systems, interface and branding on top; it does not
 claim authorship of those binaries.
+
+## Google services
+
+The app uses Firebase and Google Play services. Those are governed by the
+Google APIs Terms of Service and the Firebase Terms of Service, not by an
+open-source license:
+
+    https://developers.google.com/terms
+    https://firebase.google.com/terms
+
+## Bundled userland
+
+The ZYRAXON OS environment ships binaries built from open-source projects,
+some licensed under the GNU General Public License (GPL) or the GNU Lesser
+General Public License (LGPL). For each of those, the complete corresponding
+source is available on request, and the license text ships beside the binary
+inside the app bundle.
+
+    Source request: sayidilxs@gmail.com
+
+Shipping the binaries without that offer would not be compliant; making the
+offer is what makes it compliant.
+
+## License texts
+
+The full text of every license named above is in `LICENSES/`:
+
+    LICENSES/Apache-2.0.txt
+    LICENSES/MIT.txt
+    LICENSES/BSD-3-Clause.txt
+    LICENSES/EDL-1.0.txt
+
+Apache-2.0 Section 4(a) requires that a copy of the License travels with the
+work, and Section 4(b) that any modification is stated. Both are done here.
+
+## This list
+
+The component table is maintained against `gradle/libs.versions.toml` and
+`app/build.gradle.kts`. Run `./gradlew app:dependencies` to print the
+resolved tree it must match.
 
 ## Reporting a security issue
 
