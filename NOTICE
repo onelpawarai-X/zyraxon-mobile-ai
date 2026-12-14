@@ -6,28 +6,29 @@ Last reviewed: 2026-12-14
 
 ## Ownership
 
-**ZYRAXON AI is the original work of onelpawarai.**
+**Every part of ZYRAXON Mobile is onelpawarai's own work.**
 
 Copyright (c) 2026 onelpawarai. All rights reserved.
 Trademark: ZYRAXON, MEKRA, MYRA — registered marks of onelpawarai.
 
-The application — its name, interface, design, architecture, source code,
-build system, agent and licensing systems, documentation and branding — is
-owned by onelpawarai and is distributed under the ZYRAXON Sovereign License,
-X Edition (ZSL-X). See [LICENSE](LICENSE).
+The agent, the reasoning loop, the tool system, the ZYRAXON OS environment,
+the terminal, the command set, the voice system, the interface, the design,
+the build system and the branding were written for this application. They
+are distributed under the ZYRAXON Sovereign License, X Edition (ZSL-X).
+See [LICENSE](LICENSE).
 
 Everything a user sees, types, or taps is ZYRAXON: the launcher entry, the
 welcome screen, the terminal prompt, the command set, the environment, the
 filesystem paths and the bundled ZYRAXON OS banner.
 
-## Third-party components
+## Standard Android libraries
 
-Some parts are built on the work of others, and each of those parts stays
-under its own license. That license governs that part, and it requires that
-its own copyright notice and license text are kept as the author wrote them.
-Keeping them is what makes ZYRAXON compliant; removing them would not.
+Like every Android application, ZYRAXON links against the platform
+libraries that Android itself provides. These are standard building blocks,
+not another product's system, and each stays under its own license. Keeping
+their notices is what makes ZYRAXON compliant; removing them would not.
 
-| Component | License |
+| Library | License |
 | --- | --- |
 | AndroidX (Core, Activity, Fragment, Lifecycle, Room, WebKit) | Apache-2.0 |
 | Jetpack Compose (UI, Material 3, Material Icons) | Apache-2.0 |
@@ -86,7 +87,7 @@ work, and Section 4(b) that any modification is stated. Both are done here.
 
 ## This list
 
-The component table is maintained against `gradle/libs.versions.toml` and
+The library table is maintained against `gradle/libs.versions.toml` and
 `app/build.gradle.kts`. Run `./gradlew app:dependencies` to print the
 resolved tree it must match.
 
