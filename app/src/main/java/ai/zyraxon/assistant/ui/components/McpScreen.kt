@@ -169,7 +169,7 @@ private fun McpHeader(
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Brush.horizontalGradient(listOf(Glass.violetFill, Glass.pinkFill)))
+                    .background(Glass.pinkFill)
                     .clickable(onClick = onAdd)
                     .padding(horizontal = 12.dp, vertical = 8.dp)
             ) {

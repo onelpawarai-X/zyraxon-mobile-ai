@@ -12,6 +12,8 @@ import ai.zyraxon.assistant.ai.ToolRegistry
 import ai.zyraxon.assistant.model.SubAgentInfo
 import ai.zyraxon.assistant.model.WorkspaceFile
 import ai.zyraxon.assistant.ui.theme.Glass
+import ai.zyraxon.assistant.ui.theme.glassPane
+import ai.zyraxon.assistant.ui.theme.glassPanel
 import ai.zyraxon.assistant.viewmodel.ZyraxonViewModel
 import android.content.Intent
 import android.net.Uri
@@ -56,8 +58,7 @@ fun ChatPanel(vm: ZyraxonViewModel, listState: LazyListState, modifier: Modifier
     val active by vm.activeToolCalls.collectAsState()
     LaunchedEffect(Unit) { vm.refreshWorkspaceFiles() }
     Column(
-        modifier.clip(RoundedCornerShape(22.dp)).background(Glass.fill(0.72f))
-            .border(1.dp, Glass.borderSoft, RoundedCornerShape(22.dp))
+        modifier.glassPanel(RoundedCornerShape(22.dp), Glass.fill(0.72f))
     ) {
         Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             SectionTab(AppIcons.chat, t("চ্যাট"), section == "chat", Modifier.weight(1f)) { vm.setChatSection("chat") }
@@ -79,10 +80,11 @@ fun ChatPanel(vm: ZyraxonViewModel, listState: LazyListState, modifier: Modifier
 @Composable
 private fun SectionTab(icon: ImageVector?, label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Row(
-        modifier.clip(RoundedCornerShape(12.dp))
-            .background(if (selected) Glass.pinkFill.copy(alpha = if (Glass.isLight) 0.16f else 0.3f) else Glass.rowFill(0.2f))
-            .border(1.dp, if (selected) Glass.pink else Glass.borderSoft, RoundedCornerShape(12.dp))
-            .clickable { onClick() }.padding(vertical = 7.dp),
+        modifier.glassPane(
+            RoundedCornerShape(12.dp),
+            if (selected) Glass.pinkFill.copy(alpha = if (Glass.isLight) 0.16f else 0.3f) else Glass.rowFill(0.2f),
+            2.dp
+        ).clickable { onClick() }.padding(vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally)
     ) {
@@ -186,9 +188,7 @@ private fun MessageList(vm: ZyraxonViewModel, state: LazyListState) {
             Box(
                 modifier = Modifier
                     .size(34.dp)
-                    .clip(CircleShape)
-                    .background(Glass.fill(0.85f))
-                    .border(1.dp, Glass.borderSoft, CircleShape)
+                    .glassPane(CircleShape, Glass.fill(0.85f), 4.dp)
                     .clickable {
                         autoScroll = true
                         scope.launch {
@@ -208,8 +208,7 @@ private fun MessageList(vm: ZyraxonViewModel, state: LazyListState) {
 private fun SubAgentStrip(subs: List<SubAgentInfo>, onStop: (String) -> Unit) {
     var open by remember { mutableStateOf(true) }
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Glass.rowFill(0.3f))
-            .border(1.dp, Glass.violet.copy(alpha = 0.5f), RoundedCornerShape(14.dp)).padding(10.dp)
+        Modifier.fillMaxWidth().glassPane(RoundedCornerShape(14.dp), Glass.rowFill(0.3f), 3.dp).padding(10.dp)
     ) {
         Row(Modifier.clickable { open = !open }, verticalAlignment = Alignment.CenterVertically) {
             Text(t("সাব-এজেন্ট ({0}/{1} চলছে)", subs.count { it.state == "running" }, subs.size), color = Glass.textPrimary,
@@ -360,7 +359,7 @@ private fun FilesSection(vm: ZyraxonViewModel) {
 }
 
 internal object Brush2 {
-    @Composable fun accent() = androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Glass.pink.copy(alpha = 0.22f), Glass.violet.copy(alpha = 0.12f)))
+    @Composable fun accent() = androidx.compose.ui.graphics.SolidColor(Glass.pink.copy(alpha = 0.10f))
 }
 
 internal fun openFileManager(ctx: android.content.Context, dir: java.io.File) {
@@ -392,8 +391,8 @@ private fun iconFor(name: String): ImageVector = when (langOf(name)) {
 private fun FileRow(f: WorkspaceFile, vm: ZyraxonViewModel) {
     var del by remember { mutableStateOf(false) }
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Glass.rowFill(0.3f))
-            .border(1.dp, Glass.borderSoft, RoundedCornerShape(14.dp)).clickable { vm.requestOpenInEditor(f.path) }
+        Modifier.fillMaxWidth().glassPane(RoundedCornerShape(14.dp), Glass.rowFill(0.3f), 3.dp)
+            .clickable { vm.requestOpenInEditor(f.path) }
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

@@ -7,14 +7,10 @@ package ai.zyraxon.assistant.ui
 import ai.zyraxon.assistant.i18n.t
 import ai.zyraxon.assistant.mcp.McpAuth
 import ai.zyraxon.assistant.model.AppTab
-import ai.zyraxon.assistant.ui.components.AnimatedBackground
-import ai.zyraxon.assistant.ui.components.SoftBackdrop
-import ai.zyraxon.assistant.ui.components.BloodVeins
-import ai.zyraxon.assistant.ui.components.HorrorVignette
 import ai.zyraxon.assistant.ui.components.McpScreen
-import ai.zyraxon.assistant.ui.components.Scanlines
 import ai.zyraxon.assistant.ui.components.SettingsSheet
 import ai.zyraxon.assistant.ui.components.TerminalScreen
+import ai.zyraxon.assistant.ui.theme.MatteBackground
 import ai.zyraxon.assistant.ui.components.ZyraxonAura
 import ai.zyraxon.assistant.ui.shell.ChatPanel
 import ai.zyraxon.assistant.ui.shell.CodeWorkspace
@@ -22,8 +18,8 @@ import ai.zyraxon.assistant.ui.shell.Composer
 import ai.zyraxon.assistant.ui.shell.PreviewPanel
 import ai.zyraxon.assistant.ui.shell.Sidebar
 import ai.zyraxon.assistant.ui.theme.Glass
-import ai.zyraxon.assistant.ui.theme.puffy
-import ai.zyraxon.assistant.ui.theme.puffyPane
+import ai.zyraxon.assistant.ui.theme.glassPane
+import ai.zyraxon.assistant.ui.theme.glassPanel
 import ai.zyraxon.assistant.update.UpdateState
 import ai.zyraxon.assistant.viewmodel.ZyraxonViewModel
 import androidx.compose.foundation.background
@@ -47,7 +43,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -81,7 +76,6 @@ fun ZyraxonApp(viewModel: ZyraxonViewModel) {
     // The theme is Compose state read by every colour in the app.
     SideEffect { Glass.mode = themeMode }
 
-    val bgMode by viewModel.bgMode.collectAsState()
     val auraStyle by viewModel.auraStyle.collectAsState()
     val isListening by viewModel.isListening.collectAsState()
     val isSpeaking by viewModel.isSpeaking.collectAsState()
@@ -110,13 +104,11 @@ fun ZyraxonApp(viewModel: ZyraxonViewModel) {
         updateState is UpdateState.Available || updateState is UpdateState.Downloading ||
             updateState is UpdateState.Downloaded || updateState is UpdateState.NeedsPermission)
 
-    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Glass.screen, Glass.screen2)))) {
-        // Background: the living ember scene only in the horror look; the other two are clean.
-        if (Glass.isHorror) {
-            AnimatedBackground(mode = bgMode, audioLevel = audioLevel, isSpeaking = isSpeaking, modifier = Modifier.fillMaxSize())
-        }
-        // Soft clouds of colour: pastel (light), indigo fog (dark), dark-ash smoke (horror).
-        SoftBackdrop()
+    Box(Modifier.fillMaxSize().background(Glass.screen)) {
+        // The whole app sits on one matte surface: a flat colour and an ultra-fine
+        // micro-grain. Every pane above it is glass, so the material is continuous
+        // from the screen to the smallest button.
+        MatteBackground()
 
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
             TopBar(
@@ -167,8 +159,8 @@ fun ZyraxonApp(viewModel: ZyraxonViewModel) {
                                 else -> t("মাইক চালু — বন্ধ করতে ট্যাপ করো")
                             },
                             color = Glass.textPrimary, fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp).clip(RoundedCornerShape(14.dp))
-                                .background(Glass.fill(0.6f)).border(1.dp, Glass.borderSoft, RoundedCornerShape(14.dp))
+                            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 4.dp)
+                                .glassPane(RoundedCornerShape(14.dp), Glass.fill(0.66f), 3.dp)
                                 .padding(horizontal = 12.dp, vertical = 5.dp)
                         )
                         Column(
@@ -210,13 +202,6 @@ fun ZyraxonApp(viewModel: ZyraxonViewModel) {
             BottomNav(activeTab) { tab -> viewModel.setTab(tab) }
         }
 
-        // Horror only: a few cheap overlays (the heavy ones were removed for speed).
-        if (Glass.isHorror) {
-            BloodVeins(Modifier.fillMaxSize(), seed = 5)
-            Scanlines(Modifier.fillMaxSize(), lineAlpha = 0.05f)
-            HorrorVignette(Modifier.fillMaxSize(), intensity = 1.0f)
-        }
-
         ai.zyraxon.assistant.present.PresentationOverlay(viewModel)
         if (sidebarOpen) Sidebar(viewModel) { pane -> viewModel.settingsPane = pane; viewModel.setSidebarOpen(false); showSettingsSheet = true }
 
@@ -253,7 +238,7 @@ private fun TopBar(title: String, modeLabel: String, busy: Boolean, onMenu: () -
 @Composable
 private fun RoundBtn(icon: ImageVector?, desc: String, tag: String, onClick: () -> Unit) {
     Box(
-        Modifier.size(42.dp).puffy(CircleShape, Glass.rowFill(0.4f), 4.dp)
+        Modifier.size(42.dp).glassPane(CircleShape, Glass.rowFill(0.4f), 4.dp)
             .clickable { onClick() }.testTag(tag),
         contentAlignment = Alignment.Center
     ) { AppIcon(icon, desc, size = 19.dp, tint = Glass.textPrimary) }
@@ -262,8 +247,7 @@ private fun RoundBtn(icon: ImageVector?, desc: String, tag: String, onClick: () 
 @Composable
 private fun SideBtn(icon: ImageVector?, desc: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Box(
-        modifier.size(46.dp).clip(RoundedCornerShape(23.dp)).background(Glass.fill(0.7f))
-            .border(1.dp, Glass.borderSoft, RoundedCornerShape(23.dp)).clickable(onClick = onClick),
+        modifier.size(46.dp).glassPane(CircleShape, Glass.fill(0.72f), 5.dp).clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) { AppIcon(icon, desc, size = 22.dp, tint = Glass.textPrimary) }
 }
@@ -277,7 +261,7 @@ private fun BottomNav(active: AppTab, onSelect: (AppTab) -> Unit) {
         Triple(AppTab.PREVIEW, AppIcons.publicGlobe, t("প্রিভিউ")), Triple(AppTab.MCP, AppIcons.hub, "MCP")
     )
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).puffyPane(RoundedCornerShape(28.dp), Glass.sheetFill(0.4f)).padding(5.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).glassPanel(RoundedCornerShape(28.dp), Glass.sheetFill(0.4f)).padding(5.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         items.forEach { (tab, icon, label) ->

@@ -13,11 +13,11 @@ import ai.zyraxon.assistant.i18n.t
 import ai.zyraxon.assistant.ai.ZyraxonAiEngine
 import ai.zyraxon.assistant.model.AiModel
 import ai.zyraxon.assistant.model.AppTab
-import ai.zyraxon.assistant.model.BgAnimationMode
 import ai.zyraxon.assistant.model.Persona
 import ai.zyraxon.assistant.shell.ShizukuState
 import ai.zyraxon.assistant.update.UpdateState
 import ai.zyraxon.assistant.ui.theme.Glass
+import ai.zyraxon.assistant.ui.theme.glassPanel
 import ai.zyraxon.assistant.viewmodel.ZyraxonViewModel
 import android.content.Context
 import android.content.Intent
@@ -206,7 +206,7 @@ fun ModelSelectionSheet(
         dragHandle = null
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
-            HorrorSheetBackdrop(Modifier.matchParentSize(), seed = 6)
+            SheetGrain(Modifier.matchParentSize())
             ModelListPane(viewModel = viewModel, onPicked = onDismiss, showClose = true)
         }
     }
@@ -569,7 +569,6 @@ fun SettingsSheet(
     val context = LocalContext.current
     val clipboardManager = LocalClipboardManager.current
 
-    val bgMode by viewModel.bgMode.collectAsState()
     val bgVideoAsset by viewModel.bgVideoAsset.collectAsState()
     val auraHue by viewModel.auraHue.collectAsState()
     val auraSize by viewModel.auraSize.collectAsState()
@@ -583,7 +582,6 @@ fun SettingsSheet(
     val ttsPitch by viewModel.ttsPitch.collectAsState()
     val alwaysListening by viewModel.alwaysListening.collectAsState()
     val autoSend by viewModel.autoSend.collectAsState()
-    val customBgUrl by viewModel.customBgUrl.collectAsState()
     val animSpeed by viewModel.animSpeed.collectAsState()
     val glassBlur by viewModel.glassBlur.collectAsState()
     val githubToken by viewModel.githubToken.collectAsState()
@@ -683,12 +681,12 @@ fun SettingsSheet(
                     .width(64.dp)
                     .height(5.dp)
                     .clip(RoundedCornerShape(3.dp))
-                    .background(Brush.horizontalGradient(listOf(BloodRedDark, BloodRedHot, BloodRedDark)))
+                    .background(Glass.border)
             )
         }
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
-        HorrorSheetBackdrop(Modifier.matchParentSize(), seed = 9)
+        SheetGrain(Modifier.matchParentSize())
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -711,15 +709,13 @@ fun SettingsSheet(
                             text = t("ZYRAXON সেটিংস ও কন্ট্রোল"),
                             fontSize = 17.5.sp,
                             fontWeight = FontWeight.Black,
-                            color = BoneWhite,
-                            style = TextStyle(shadow = BloodGlow)
+                            color = BoneWhite
                         )
                     }
                     Text(
                         text = t("৯টি সুবিন্যস্ত সেকশন — সম্পূর্ণ সিস্টেম নিয়ন্ত্রণ"),
                         fontSize = 11.sp,
-                        color = Glass.pink,
-                        style = TextStyle(shadow = BloodGlow)
+                        color = Glass.pink
                     )
                 }
                 IconButton(onClick = {
@@ -829,7 +825,7 @@ fun SettingsSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(2.dp)
-                    .background(Brush.horizontalGradient(listOf(Color.Transparent, BloodRedHot, Color.Transparent)))
+                    .background(Glass.borderSoft)
             )
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -838,9 +834,7 @@ fun SettingsSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 380.dp, max = 540.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(Brush.verticalGradient(listOf(Color(0x99240309), Color(0xB30A0104))))
-                    .bloodPulseBorder(RoundedCornerShape(16.dp), 1.dp)
+                    .glassPanel(RoundedCornerShape(16.dp), Glass.fill(0.55f))
                     .verticalScroll(rememberScrollState())
                     .padding(12.dp)
             ) {
@@ -1907,7 +1901,6 @@ fun SettingsSheet(
                                             fontSize = 11.sp,
                                             fontWeight = if (picked) FontWeight.Bold else FontWeight.Medium,
                                             maxLines = 1,
-                                            style = if (picked) TextStyle(shadow = BloodGlowSoft) else TextStyle.Default
                                         )
                                     }
                                 }
@@ -2203,60 +2196,6 @@ fun SettingsSheet(
                             )
                         }
                         Spacer(modifier = Modifier.height(12.dp))
-
-                        // The background is the bundled blood-red picture with living smoke and
-                        // embers; the old looping-video list did nothing and has been removed.
-                        Text(t("শেডার মোড"), color = Glass.pink, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
-                        Spacer(modifier = Modifier.height(6.dp))
-
-                        BgAnimationMode.values().forEach { mode ->
-                            val isSelected = mode == bgMode
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 4.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(if (isSelected) Glass.pinkFill.copy(alpha = 0.20f) else Glass.rowFill(0.30f))
-                                    .border(
-                                        1.dp,
-                                        if (isSelected) Glass.pinkFill else Glass.borderSoft,
-                                        RoundedCornerShape(12.dp)
-                                    )
-                                    .clickable { viewModel.setBgMode(mode) }
-                                    .padding(12.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(text = t(mode.displayName), color = Glass.textPrimary, fontSize = 13.5.sp)
-                                    if (isSelected) {
-                                        Icon(Icons.Rounded.Check, contentDescription = "Active", tint = Glass.pinkFill)
-                                    }
-                                }
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Text(t("কাস্টম ব্যাকগ্রাউন্ড URL (mp4 / gif / image):"), color = Glass.textSecondary, fontSize = 12.sp)
-                        Spacer(modifier = Modifier.height(4.dp))
-                        BasicTextField(
-                            value = customBgUrl,
-                            onValueChange = { viewModel.setCustomBgUrl(it) },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(BloodCardBrush, RoundedCornerShape(8.dp))
-                                .padding(10.dp),
-                            textStyle = TextStyle(color = Glass.textPrimary, fontSize = 12.sp),
-                            cursorBrush = SolidColor(Glass.pinkFill),
-                            decorationBox = { inner ->
-                                if (customBgUrl.isEmpty()) {
-                                    Text("https://... (mp4/gif URL)", color = Glass.textMuted, fontSize = 12.sp)
-                                }
-                                inner()
-                            }
-                        )
 
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(t("অ্যানিমেশন স্পিড: {0}x", String.format("%.1f", animSpeed)), color = Glass.textSecondary, fontSize = 12.sp)
@@ -2601,12 +2540,6 @@ fun SettingsSheet(
                 )
             }
         }
-        // Decorative gore laid over the whole sheet; it never takes touches.
-        BloodVeins(Modifier.matchParentSize(), seed = 14)
-        BloodSplatter(Modifier.matchParentSize(), seed = 19)
-        WatchingEyes(Modifier.matchParentSize(), seed = 41, pairs = 3)
-        HorrorVignette(Modifier.matchParentSize(), intensity = 0.8f)
-        BloodDrips(Modifier.align(Alignment.TopStart), seed = 3, count = 6, maxLength = 42.dp)
         }
     }
 }

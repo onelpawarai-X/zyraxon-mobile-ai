@@ -36,6 +36,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
+import ai.zyraxon.assistant.ui.theme.drawGrain
+import ai.zyraxon.assistant.ui.theme.rememberGrain
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -67,12 +70,8 @@ val BloodGlowSoft: Shadow get() =
     else Shadow(color = Color.Transparent, offset = Offset.Zero, blurRadius = 0f)
 
 /** Card fills for the settings panes: clotted blood in horror, plain glass elsewhere. */
-val BloodCardBrush: Brush get() =
-    if (ai.zyraxon.assistant.ui.theme.Glass.isHorror) Brush.verticalGradient(listOf(Color(0xE61F030A), Color(0xE60C0104)))
-    else Brush.verticalGradient(listOf(ai.zyraxon.assistant.ui.theme.Glass.sheetFill(0.9f), ai.zyraxon.assistant.ui.theme.Glass.sheetFill(0.9f)))
-val BloodRowBrush: Brush get() =
-    if (ai.zyraxon.assistant.ui.theme.Glass.isHorror) Brush.verticalGradient(listOf(Color(0xCC34060E), Color(0xCC1A0307)))
-    else Brush.verticalGradient(listOf(ai.zyraxon.assistant.ui.theme.Glass.fill(0.6f), ai.zyraxon.assistant.ui.theme.Glass.fill(0.6f)))
+val BloodCardBrush: Brush get() = SolidColor(ai.zyraxon.assistant.ui.theme.Glass.sheetFill(0.9f))
+val BloodRowBrush: Brush get() = SolidColor(ai.zyraxon.assistant.ui.theme.Glass.fill(0.6f))
 
 val BloodRedHot: Color get() = if (ai.zyraxon.assistant.ui.theme.Glass.isHorror) Color(0xFFFF1E44) else ai.zyraxon.assistant.ui.theme.Glass.pink
 val BloodRedDeep: Color get() = if (ai.zyraxon.assistant.ui.theme.Glass.isHorror) Color(0xFFB00020) else ai.zyraxon.assistant.ui.theme.Glass.pink
@@ -402,12 +401,9 @@ fun Modifier.bloodPulseBorder(
 ): Modifier {
     if (!ai.zyraxon.assistant.ui.theme.Glass.isHorror) return this
     val beat by rememberHeartbeat()
-    val hot = BloodRedHot.copy(alpha = 0.45f + 0.55f * beat)
-    return this.border(
-        width = width,
-        brush = Brush.linearGradient(listOf(hot, BloodRedDark, hot)),
-        shape = shape
-    )
+    // One flat accent, gently breathing. The three-stop gradient this used to
+    // draw read as a light source on the edge, which the matte material forbids.
+    return this.border(width, BloodRedHot.copy(alpha = 0.32f + 0.30f * beat), shape)
 }
 
 /** A faulty-light flicker: steady, then a sudden stutter. */
@@ -561,16 +557,9 @@ fun BloodSplatter(modifier: Modifier = Modifier, seed: Int = 8) {
  * `matchParentSize()`), so text and buttons stay fully readable and tappable.
  */
 @Composable
-fun HorrorSheetBackdrop(modifier: Modifier = Modifier, seed: Int = 3) {
-    if (!ai.zyraxon.assistant.ui.theme.Glass.isHorror) return
-    androidx.compose.foundation.layout.Box(modifier = modifier) {
-        BloodVeins(Modifier.fillMaxSize(), seed = seed)
-        HorrorVignette(Modifier.fillMaxSize(), intensity = 0.9f)
-        BloodDrips(Modifier.align(androidx.compose.ui.Alignment.TopStart), seed = seed + 10, count = 7, maxLength = 54.dp)
-        androidx.compose.foundation.layout.Box(
-            Modifier.fillMaxSize().bloodPulseBorder(RoundedCornerShape(0.dp), 1.5.dp)
-        )
-    }
+fun SheetGrain(modifier: Modifier = Modifier) {
+    val grain = rememberGrain()
+    Canvas(modifier = modifier) { drawGrain(grain, 0.55f) }
 }
 
 
@@ -591,25 +580,21 @@ fun HorrorSectionTitle(
 ) {
     androidx.compose.foundation.layout.Column(modifier = modifier.fillMaxWidth()) {
         androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-            AppIcon(
-                icon, null, size = 15.dp, tint = BloodRedHot,
-                modifier = Modifier.horrorFlicker()
-            )
+            AppIcon(icon, null, size = 15.dp, tint = BloodRedHot)
             androidx.compose.foundation.layout.Spacer(Modifier.width(8.dp))
             androidx.compose.material3.Text(
                 text = text,
                 color = BoneWhite,
                 fontSize = 14.sp,
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Black,
-                style = androidx.compose.ui.text.TextStyle(shadow = BloodGlowSoft)
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Black
             )
         }
         androidx.compose.foundation.layout.Spacer(Modifier.height(5.dp))
         androidx.compose.foundation.layout.Box(
             Modifier
                 .fillMaxWidth()
-                .height(1.5.dp)
-                .background(Brush.horizontalGradient(listOf(BloodRedHot, BloodRedDark, Color.Transparent)))
+                .height(1.dp)
+                .background(ai.zyraxon.assistant.ui.theme.Glass.borderSoft)
         )
     }
 }

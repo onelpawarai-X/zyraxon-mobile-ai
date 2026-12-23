@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import ai.zyraxon.assistant.i18n.t
 import ai.zyraxon.assistant.tools.PreviewBridge
 import ai.zyraxon.assistant.ui.theme.Glass
-import ai.zyraxon.assistant.ui.theme.puffy
+import ai.zyraxon.assistant.ui.theme.glassPane
 import ai.zyraxon.assistant.viewmodel.ZyraxonViewModel
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -180,7 +180,7 @@ fun PreviewPanel(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
 @Composable
 private fun Pill(label: String, active: Boolean, tint: Color = Glass.pink, icon: ImageVector? = null, onClick: () -> Unit) {
     Row(
-        Modifier.heightIn(min = 34.dp).puffy(RoundedCornerShape(18.dp), if (active) tint else Glass.rowFill(0.4f), 3.dp).clickable { onClick() }
+        Modifier.heightIn(min = 34.dp).glassPane(RoundedCornerShape(18.dp), if (active) tint else Glass.rowFill(0.4f), 3.dp).clickable { onClick() }
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)
     ) {
@@ -191,7 +191,7 @@ private fun Pill(label: String, active: Boolean, tint: Color = Glass.pink, icon:
 
 @Composable
 private fun Ic(icon: ImageVector?, desc: String, enabled: Boolean, onClick: () -> Unit) {
-    Box(Modifier.size(38.dp).puffy(CircleShape, Glass.rowFill(0.4f), 3.dp).clickable(enabled = enabled) { onClick() }, contentAlignment = Alignment.Center) {
+    Box(Modifier.size(38.dp).glassPane(CircleShape, Glass.rowFill(0.4f), 3.dp).clickable(enabled = enabled) { onClick() }, contentAlignment = Alignment.Center) {
         AppIcon(icon, desc, size = 17.dp, tint = if (enabled) Glass.textPrimary else Glass.textDisabled)
     }
 }

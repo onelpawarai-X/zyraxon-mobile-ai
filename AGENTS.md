@@ -175,7 +175,41 @@ Add the key in both places, or the emoji fallback path and the vector path disag
 - Language: the user speaks Bangla; replies in the user's language, never English unless the user writes English. Code/identifiers/comments stay English.
 - `zyraxonai.lovable.app` stays (built-in proprietary, to be enabled later).
 - MCP tools keep auto-injecting as schemas; the model inspects them itself with `mcp_list`.
-- **No animation may ever be cut or removed.** Performance work must not delete motion; only the boot intro duration and unit-test-only guards may change.
+- **No animation may ever be cut or removed.** Performance work must not delete motion; only the boot intro duration and unit-test-only guards may change. The one
+  deliberate exception is the **background scene**, removed on the user's own
+  instruction when the matte-grain material replaced it (see *The material*
+  below). That was a change of design, not a performance cut, and it did not
+  touch any UI motion — the aura, the cursor, the tool spinner, the section
+  fades and the lock screens all still animate.
+
+## The material — matte micro-grain and glass (v6.25.14)
+
+The user rejected the soft "cotton" look (translucent clouds of colour, raised
+pillow buttons, fire and stars). Do not bring it back.
+
+- `ui/theme/Grain.kt` is the whole background: **one flat colour plus a tile of
+  single-pixel noise**, drawn at device-pixel scale and repeated. Every pixel of
+  the tile is independent, which is what makes the repeat seamless — there is no
+  low-frequency structure for the eye to line up. `MatteBackground()` paints it.
+- `GrainPaint` holds two noise tiles (a dark speck and a light speck) and the
+  alpha each is drawn at, chosen per look in `GRANULAR`. The strength is
+  deliberately low: the texture is felt, not seen, and must never fight text.
+- `ui/theme/GlassPane.kt` is the only pane recipe: translucent `fill`, the grain
+  at half strength (`drawBehind`), a one-pixel `Glass.border` hairline and the
+  neutral `Glass.shadow`. `glassPane()` for controls, `glassPanel()` for large
+  panes. **No gradient is used for any surface** — a gradient reads as a light
+  source, which is exactly the thing the material forbids.
+- The horror look is a deep blood-black matte, not a scene: no veins, vignette,
+  scan sweep, dripping blood, glowing title or pulsing frame. `SheetGrain()` is
+  what a sheet or the terminal puts behind its content.
+- The chat bubbles were hard-coded blood red in every theme (light mode
+  included). They now use the theme: tinted glass for the user, neutral glass for
+  the reply.
+- Deleted on purpose: `SoftBackdrop.kt`, `FireSmokeFx.kt` and the `AnimatedBackground`
+  scene (only `MatrixRainBackground` is left, for the terminal). `BgAnimationMode`
+  and `customBgUrl` still exist in the view model and prefs so old installs keep
+  loading, but nothing paints them and their controls were removed from Settings.
+  Do not re-add a "shader mode" picker that does nothing.
 
 ## Build & verify (works without GitHub Actions)
 

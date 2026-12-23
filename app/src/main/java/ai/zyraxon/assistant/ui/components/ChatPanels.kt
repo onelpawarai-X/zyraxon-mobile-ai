@@ -12,6 +12,7 @@ import ai.zyraxon.assistant.model.TaskItem
 import ai.zyraxon.assistant.model.ToolExecutionItem
 import ai.zyraxon.assistant.model.WorkspaceFile
 import ai.zyraxon.assistant.ui.theme.Glass
+import ai.zyraxon.assistant.ui.theme.glassPane
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -91,26 +92,25 @@ fun BottomFloatingPanel(
             }
             AppIcon(
                 when (panelType) { "todo" -> AppIcons.checkCircle; "tool" -> AppIcons.build; "files" -> AppIcons.folder; else -> AppIcons.viewModule },
-                null, size = 15.dp, tint = Color(0xFFFF4D6D)
+                null, size = 15.dp, tint = Glass.pink
             )
             Spacer(Modifier.width(6.dp))
             Text(
                 text = title,
-                color = Color(0xFFFF4D6D),
+                color = Glass.pink,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f)
             )
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0x33FF1744))
+                    .glassPane(RoundedCornerShape(8.dp), Glass.pinkFill.copy(alpha = 0.18f), 2.dp)
                     .clickable { onClose() }
                     .padding(horizontal = 10.dp, vertical = 4.dp)
             ) {
                 AppIcon(
                     AppIcons.close, t("বন্ধ করো"),
-                    size = 14.dp, tint = Color(0xFFFF1E44)
+                    size = 14.dp, tint = Glass.pink
                 )
             }
         }
@@ -196,23 +196,21 @@ private fun DockItem(
 ) {
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(14.dp))
-            .background(if (isSelected) Color(0x44FF1E44) else Color.Transparent)
-            .border(
-                width = if (isSelected) 1.dp else 0.dp,
-                color = if (isSelected) Color(0xFFFF1E44) else Color.Transparent,
-                shape = RoundedCornerShape(14.dp)
+            .glassPane(
+                RoundedCornerShape(14.dp),
+                if (isSelected) Glass.pinkFill.copy(alpha = 0.20f) else Color.Transparent,
+                2.dp
             )
             .clickable { onClick() }
             .padding(horizontal = 8.dp, vertical = 6.dp),
         contentAlignment = Alignment.Center
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AppIcon(icon, null, size = 13.dp, tint = if (isSelected) Color(0xFFFF4D6D) else Color(0xFFD0BAC0))
+            AppIcon(icon, null, size = 13.dp, tint = if (isSelected) Glass.pink else Glass.textMuted)
             Spacer(Modifier.width(3.dp))
             Text(
                 text = label,
-                color = if (isSelected) Color(0xFFFF4D6D) else Color(0xFFD0BAC0),
+                color = if (isSelected) Glass.pink else Glass.textMuted,
                 fontSize = 11.sp,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
             )
@@ -221,7 +219,7 @@ private fun DockItem(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFFFF1E44))
+                        .background(Glass.pinkFill)
                         .padding(horizontal = 4.dp, vertical = 1.dp)
                 ) {
                     Text(

@@ -126,7 +126,8 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 | `6.25.10` | `72` | 2026-11-23 | ✅ published | One name, one address; the voice follows the identity, the mic never posts the assistant's own speech, all 60 languages are complete, and the agent runs the Automation hub itself |
 | `6.25.11` | `73` | 2026-11-28 | ✅ published | Today's radar, the spoken morning brief, skills the agent learns by itself; native engine v3.2.0 |
 | `6.25.12` | `74` | 2026-11-29 | ✅ published | Six life systems: scam shield, evidence keeper, emergency mode, attention guard, health timeline, negotiator; native engine v3.3.0 |
-| `6.25.13` | `75` | 2026-12-05 | ⏳ next | A soft glass look for all three themes, a new aura that changes colour with the theme and rides the microphone like waves, cotton-soft raised buttons, and no more squeezed buttons |
+| `6.25.13` | `75` | 2026-12-05 | ✅ published | A soft glass look for all three themes, a new aura that changes colour with the theme and rides the microphone like waves, cotton-soft raised buttons, and no more squeezed buttons |
+| `6.25.14` | `76` | 2026-12-23 | ⏳ next | The cotton look is replaced by one premium matte surface with an ultra-fine, seamless micro-grain in Light, Dark and Horror, and true glass panes, bubbles and buttons on top of it |
 
 > **What is the next version?** — the row below the last ✅ row, and nothing
 > else. With `6.25.6` published the next is `6.25.7` — the last published number
@@ -142,6 +143,65 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 Every section heading below must stay in the exact form `## vX.Y.Z` — the release
 workflow (`scripts/release-notes.sh`) finds the notes by that heading. The notes
 themselves are written in English, because they are the release body.
+
+## v6.25.14
+
+**Date:** 2026-12-23 · **versionCode:** 76 · **Native engine:** v3.3.0
+
+### Release notes
+
+# ZYRAXON v6.25.14 — The matte grain material
+
+**The soft, cotton-wool look is gone. The whole app now sits on one premium matte
+surface with an ultra-fine micro-grain, and everything above it is glass.**
+
+## The three materials
+
+- **Light** — a clean, bright paper-white matte with a soft neutral grain. Fine,
+  even and quiet, like premium matte paper or slow film.
+- **Dark** — a deep, rich graphite matte. The grain is still there, but it never
+  turns into dust or television static: it reads as material, not noise.
+- **Horror** — a deep blood-black matte, the darkest of the three, with the same
+  fine grain and the crimson accent kept. It is now the most cinematic surface in
+  the app instead of the busiest one.
+
+## What the grain is
+
+A single tile of per-pixel noise, drawn at device-pixel scale and repeated. Every
+pixel is independent, so the repeat has no low-frequency structure to line up and
+no seam can be found — at any scroll position the surface looks the same. The
+strength is tuned per theme and is deliberately low: the texture should be felt
+more than seen, and it must never compete with text.
+
+## Glass, from the buttons up
+
+Buttons, the composer, the top and bottom bars, the sidebar, the chat panel, the
+message bubbles, the quick-action chips, the tool rows, the settings sheet and the
+terminal all share one glass recipe: a translucent fill with the grain showing
+through, a one-pixel hairline edge, and a neutral shadow. Nothing glows and
+nothing is lit from a corner.
+
+## What was removed
+
+The drifting clouds of colour, the fire and ember scene, the star field, the
+aurora and portal shaders, the centre glow, the blood veins, the vignette, the
+scan sweep, the dripping blood and the pulsing frame in the settings sheet are all
+gone. Gradients are no longer used for any surface. The background is one colour
+and one grain, which is what makes the material believable.
+
+## Fixed on the way
+
+The chat bubbles were blood-red in **every** theme — light mode included. They now
+follow the theme: tinted glass for the user, neutral glass for the reply. The
+settings screen no longer offers a background shader picker or a background video
+URL, because neither painted anything any more; the only background control left
+is the one that works.
+
+## Readability
+
+Text colours were re-balanced against the new surfaces (neutral graphite text on
+light, warm off-white on dark and horror), and the grain sits under the content,
+never over it, so every label stays crisp.
 
 ## v6.25.13
 

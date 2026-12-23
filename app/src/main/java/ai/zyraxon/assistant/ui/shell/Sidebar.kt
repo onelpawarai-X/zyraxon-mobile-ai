@@ -9,6 +9,8 @@ import ai.zyraxon.assistant.ui.icons.AppIcons
 import androidx.compose.ui.graphics.vector.ImageVector
 import ai.zyraxon.assistant.i18n.t
 import ai.zyraxon.assistant.ui.theme.Glass
+import ai.zyraxon.assistant.ui.theme.glassPane
+import ai.zyraxon.assistant.ui.theme.glassPanel
 import ai.zyraxon.assistant.ui.theme.ZyThemeMode
 import ai.zyraxon.assistant.viewmodel.ZyraxonViewModel
 import androidx.compose.foundation.background
@@ -42,13 +44,13 @@ fun Sidebar(vm: ZyraxonViewModel, onOpenPane: (String) -> Unit = {}) {
         Box(Modifier.fillMaxSize().background(Color(0x66000000)).clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { vm.setSidebarOpen(false) })
         Column(
             Modifier.fillMaxHeight().width(268.dp).statusBarsPadding().navigationBarsPadding().padding(8.dp)
-                .clip(RoundedCornerShape(24.dp)).background(Glass.sheetFill(0.55f)).border(1.dp, Glass.border, RoundedCornerShape(24.dp)).padding(12.dp)
+                .glassPanel(RoundedCornerShape(24.dp), Glass.sheetFill(0.55f)).padding(12.dp)
         ) {
             Text("ZYRAXON", color = Glass.textPrimary, fontWeight = FontWeight.Black, letterSpacing = 2.sp, fontSize = 15.sp)
             Spacer(Modifier.height(10.dp))
             Text(
                 t("＋ নতুন চ্যাট"), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp,
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Glass.pinkFill)
+                modifier = Modifier.fillMaxWidth().glassPane(RoundedCornerShape(14.dp), Glass.pinkFill, 3.dp)
                     .clickable { vm.newChat(); vm.setSidebarOpen(false) }.padding(12.dp).androidTag("new_chat_button")
             )
             Spacer(Modifier.height(10.dp))
@@ -57,10 +59,11 @@ fun Sidebar(vm: ZyraxonViewModel, onOpenPane: (String) -> Unit = {}) {
                 items(chats, key = { it.id }) { c ->
                     val sel = c.id == active
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                            .background(if (sel) Glass.pinkFill.copy(alpha = 0.22f) else Glass.rowFill(0.25f))
-                            .border(1.dp, if (sel) Glass.pink else Glass.borderSoft, RoundedCornerShape(12.dp))
-                            .clickable { vm.switchChat(c.id); vm.setSidebarOpen(false) }.padding(horizontal = 10.dp, vertical = 9.dp),
+                        Modifier.fillMaxWidth().glassPane(
+                            RoundedCornerShape(12.dp),
+                            if (sel) Glass.pinkFill.copy(alpha = 0.22f) else Glass.rowFill(0.25f),
+                            2.dp
+                        ).clickable { vm.switchChat(c.id); vm.setSidebarOpen(false) }.padding(horizontal = 10.dp, vertical = 9.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         AppIcon(AppIcons.of(c.mode.icon), null, size = 15.dp, tint = Glass.textPrimary)

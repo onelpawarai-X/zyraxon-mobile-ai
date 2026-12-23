@@ -26,31 +26,43 @@ private class Pal(
     val border: Color, val borderSoft: Color, val borderGlow: Color,
     val tp: Color, val ts: Color, val tm: Color, val td: Color,
     val accent: Color, val accent2: Color, val accent3: Color, val accentFill: Color,
-    val screen: Color, val screen2: Color, val light: Boolean
+    val screen: Color, val screen2: Color, val light: Boolean,
+    val shadow: Color
 )
 
+// Three matte materials. Each screen is one flat colour; the pane colours sit a
+// step above it so translucent glass reads as a separate sheet, not a tint.
+// No palette here carries a gradient — the depth comes from the pane fill, its
+// hairline and its shadow, the way real glass sits on matte board.
+
+/** Deep blood-black matte. Cinematic, quiet, still unmistakably the horror look. */
 private val HorrorPal = Pal(
-    base = Color(0xFF141112), sheet = Color(0xFF171314), row = Color(0xFF241E20),
-    border = Color(0x66C9B8BC), borderSoft = Color(0x33C9B8BC), borderGlow = Color(0x88B3263A),
-    tp = Color(0xFFF4ECEE), ts = Color(0xFFCDBFC3), tm = Color(0xFF93868A), td = Color(0xFF605558),
+    base = Color(0xFF1B1517), sheet = Color(0xFF1E1719), row = Color(0xFF271E21),
+    border = Color(0x33D8C4C8), borderSoft = Color(0x1FD8C4C8), borderGlow = Color(0x66B3263A),
+    tp = Color(0xFFF6EDEF), ts = Color(0xFFD2C3C7), tm = Color(0xFF94868A), td = Color(0xFF63585B),
     accent = Color(0xFFE0243F), accent2 = Color(0xFFD9654A), accent3 = Color(0xFFB45BC9), accentFill = Color(0xFFB81D32),
-    screen = Color(0xFF0C0A0B), screen2 = Color(0xFF1C1719), light = false
+    screen = Color(0xFF080607), screen2 = Color(0xFF0B0809), light = false,
+    shadow = Color(0x99000000)
 )
 
+/** Rich graphite matte with a cool cast. */
 private val DarkPal = Pal(
-    base = Color(0xFF14172B), sheet = Color(0xFF191C34), row = Color(0xFF232748),
-    border = Color(0x44D5D8FF), borderSoft = Color(0x26D5D8FF), borderGlow = Color(0x778B7BFF),
-    tp = Color(0xFFF2F4FF), ts = Color(0xFFBDC3E6), tm = Color(0xFF8189B3), td = Color(0xFF555C85),
-    accent = Color(0xFF9A8CFF), accent2 = Color(0xFF3FDCCB), accent3 = Color(0xFFEA86F8), accentFill = Color(0xFF6D5BF0),
-    screen = Color(0xFF0B0D1E), screen2 = Color(0xFF1A1E3D), light = false
+    base = Color(0xFF16181D), sheet = Color(0xFF1A1D23), row = Color(0xFF21252D),
+    border = Color(0x24FFFFFF), borderSoft = Color(0x14FFFFFF), borderGlow = Color(0x668B7BFF),
+    tp = Color(0xFFF2F3F7), ts = Color(0xFFB7BCC9), tm = Color(0xFF7C8394), td = Color(0xFF565C6B),
+    accent = Color(0xFF8B7BFF), accent2 = Color(0xFF34D3C0), accent3 = Color(0xFFD96BE8), accentFill = Color(0xFF6D5BF0),
+    screen = Color(0xFF0A0B0E), screen2 = Color(0xFF0C0D11), light = false,
+    shadow = Color(0x8C000000)
 )
 
+/** Soft light matte — bright paper, not pink candy. */
 private val LightPal = Pal(
-    base = Color(0xFFFFFBFE), sheet = Color(0xFFFFFAFD), row = Color(0xFFF6EEF8),
-    border = Color(0x33A58BC9), borderSoft = Color(0x22A58BC9), borderGlow = Color(0x669F7BF5),
-    tp = Color(0xFF1F1B2E), ts = Color(0xFF4A4562), tm = Color(0xFF766F92), td = Color(0xFFA7A1C0),
-    accent = Color(0xFF7A5CF5), accent2 = Color(0xFF2BA3C9), accent3 = Color(0xFFE05AA8), accentFill = Color(0xFF7A5CF5),
-    screen = Color(0xFFFDF2F8), screen2 = Color(0xFFE9EEFF), light = true
+    base = Color(0xFFFFFFFF), sheet = Color(0xFFFEFEFF), row = Color(0xFFEFEFF3),
+    border = Color(0x1414161C), borderSoft = Color(0x0D14161C), borderGlow = Color(0x555B4BE8),
+    tp = Color(0xFF14161C), ts = Color(0xFF4A4F5C), tm = Color(0xFF7A8090), td = Color(0xFFB4B9C4),
+    accent = Color(0xFF5B4BE8), accent2 = Color(0xFF0E8FA8), accent3 = Color(0xFFB44BC0), accentFill = Color(0xFF5B4BE8),
+    screen = Color(0xFFF4F4F6), screen2 = Color(0xFFF2F2F5), light = true,
+    shadow = Color(0x1A14161C)
 )
 
 /**
@@ -79,15 +91,21 @@ object Glass {
     val screen: Color get() = p.screen
     val screen2: Color get() = p.screen2
 
+    /** The pane colour, one step above the screen. */
+    val base: Color get() = p.base
+
+    /** The neutral drop under a glass pane. */
+    val shadow: Color get() = p.shadow
+
     /** A glass pane. */
     fun fill(alpha: Float): Color =
-        if (p.light) p.base.copy(alpha = alpha.coerceIn(0.52f, 0.9f))
+        if (p.light) p.base.copy(alpha = alpha.coerceIn(0.52f, 0.92f))
         else p.base.copy(alpha = alpha.coerceIn(0.30f, 0.94f))
 
     /** A richer pane for sheets that carry a lot of text. */
     fun sheetFill(alpha: Float): Color =
-        if (p.light) p.sheet.copy(alpha = (alpha + 0.30f).coerceIn(0.85f, 0.99f))
-        else p.sheet.copy(alpha = (alpha + 0.30f).coerceIn(0.55f, 0.98f))
+        if (p.light) p.sheet.copy(alpha = (alpha + 0.30f).coerceIn(0.85f, 0.97f))
+        else p.sheet.copy(alpha = (alpha + 0.30f).coerceIn(0.55f, 0.96f))
 
     /** A subtler pane for chips and list rows. */
     fun rowFill(alpha: Float): Color =

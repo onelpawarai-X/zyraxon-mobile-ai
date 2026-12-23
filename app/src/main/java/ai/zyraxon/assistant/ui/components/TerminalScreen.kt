@@ -365,7 +365,6 @@ fun TerminalScreen(
     Box(modifier = modifier.fillMaxSize().background(TerminalBg)) {
         if (fx) {
             MatrixRainBackground(Modifier.fillMaxSize())
-            BloodVeins(Modifier.fillMaxSize(), seed = 9)
         }
         Row(modifier = Modifier.fillMaxSize()) {
             if (sidebar) {
@@ -676,20 +675,9 @@ fun TerminalScreen(
                 }
             }
         }
-        // The skin: a faint scan, a heartbeat vignette and a pulsing red frame are
-        // always on; "fx" adds the veins, falling code, eyes and slow drips.
-        // None of it takes touches, and the middle stays readable.
-        Scanlines(Modifier.fillMaxSize(), lineAlpha = 0.05f)
-        HorrorVignette(Modifier.fillMaxSize(), intensity = 0.9f)
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .bloodPulseBorder(RoundedCornerShape(0.dp), 1.5.dp)
-        )
-        if (fx) {
-            WatchingEyes(Modifier.fillMaxSize(), seed = 77, pairs = 2)
-            BloodDrips(Modifier.align(Alignment.TopStart), seed = 21, count = 6, maxLength = 40.dp)
-        }
+        // The terminal is the same matte material as the rest of the app — one
+        // grain over the scrollback, with no vignette or scan sweep.
+        SheetGrain(Modifier.fillMaxSize())
     }
 }
 

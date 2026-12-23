@@ -9,6 +9,7 @@ import ai.zyraxon.assistant.model.ChatMessage
 import ai.zyraxon.assistant.model.MessageRole
 import ai.zyraxon.assistant.model.ToolExecutionItem
 import ai.zyraxon.assistant.ui.theme.Glass
+import ai.zyraxon.assistant.ui.theme.glassPane
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
@@ -67,6 +68,12 @@ fun MessageBubble(
     modifier: Modifier = Modifier
 ) {
     val isUser = message.role == MessageRole.USER
+    val bubbleShape = RoundedCornerShape(
+        topStart = 18.dp,
+        topEnd = 18.dp,
+        bottomStart = if (isUser) 18.dp else 4.dp,
+        bottomEnd = if (isUser) 4.dp else 18.dp
+    )
 
     val transition = rememberLiveTransition(label = "cursor")
     val cursorAlpha by transition.animateFloat(
@@ -88,34 +95,15 @@ fun MessageBubble(
         Column(
             modifier = Modifier
                 .widthIn(max = 310.dp)
-                .clip(
-                    RoundedCornerShape(
-                        topStart = 18.dp,
-                        topEnd = 18.dp,
-                        bottomStart = if (isUser) 18.dp else 4.dp,
-                        bottomEnd = if (isUser) 4.dp else 18.dp
-                    )
-                )
-                .background(
-                    if (isUser) {
-                        Brush.horizontalGradient(
-                            colors = listOf(Color(0xFF8B0000), Color(0xFFFF1E44))
-                        )
-                    } else {
-                        Brush.verticalGradient(
-                            colors = listOf(Color(0xD9170206), Color(0xCF220409))
-                        )
-                    }
-                )
-                // The border beats like a heart: every message is alive.
-                .bloodPulseBorder(
-                    RoundedCornerShape(
-                        topStart = 18.dp,
-                        topEnd = 18.dp,
-                        bottomStart = if (isUser) 18.dp else 4.dp,
-                        bottomEnd = if (isUser) 4.dp else 18.dp
-                    ),
-                    if (isUser) 1.4.dp else 1.1.dp
+                // The user's words are tinted glass, the reply is neutral glass.
+                // Both carry the same hairline and grain as every other pane, and
+                // both follow the look that is on — the old bubbles were red in
+                // every theme, which is why light mode looked broken.
+                .glassPane(
+                    bubbleShape,
+                    if (isUser) Glass.pinkFill.copy(alpha = if (Glass.isLight) 0.10f else 0.18f)
+                    else Glass.sheetFill(0.72f),
+                    if (isUser) 4.dp else 3.dp
                 )
                 .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
@@ -228,7 +216,7 @@ fun MessageBubble(
             ) {
                 Text(
                     text = message.timestamp,
-                    color = if (isUser) Glass.fill(0.30f) else Glass.textMuted,
+                    color = Glass.textMuted,
                     fontSize = 10.5.sp
                 )
 
@@ -285,9 +273,7 @@ fun LiveToolRow(tool: ToolExecutionItem) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(Color(0x33000000))
-            .border(1.dp, Glass.cyanFill.copy(alpha = 0.35f), RoundedCornerShape(10.dp))
+            .glassPane(RoundedCornerShape(10.dp), Glass.rowFill(0.34f), 2.dp)
             .padding(horizontal = 8.dp, vertical = 6.dp)
     ) {
         Row(
@@ -385,9 +371,7 @@ fun QuickActionChips(
         chips.forEach { chip ->
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(Color(0xCC1A0307))
-                    .border(1.dp, Color(0x66FF1E44), RoundedCornerShape(16.dp))
+                    .glassPane(RoundedCornerShape(16.dp), Glass.rowFill(0.5f), 2.dp)
                     .clickable {
                         Glass.vibrate(context, 10)
                         onChipClick(chip)
@@ -396,7 +380,7 @@ fun QuickActionChips(
             ) {
                 Text(
                     text = chip,
-                    color = Color(0xFFFFB3C1),
+                    color = Glass.textSecondary,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium
                 )
