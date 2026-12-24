@@ -128,6 +128,7 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 | `6.25.12` | `74` | 2026-11-29 | ✅ published | Six life systems: scam shield, evidence keeper, emergency mode, attention guard, health timeline, negotiator; native engine v3.3.0 |
 | `6.25.13` | `75` | 2026-12-05 | ✅ published | A soft glass look for all three themes, a new aura that changes colour with the theme and rides the microphone like waves, cotton-soft raised buttons, and no more squeezed buttons |
 | `6.25.14` | `76` | 2026-12-23 | ✅ published | The cotton look is replaced by one premium matte surface with an ultra-fine, seamless micro-grain in Light, Dark and Horror, and true glass panes, bubbles and buttons on top of it |
+| `6.25.15` | `77` | 2026-12-24 | 🟡 ready | One agent on three surfaces: a shared suffix, chat blocks that draw on the phone (charts, maths, graphs, proofs, decisions) and the skill library for every design task |
 
 > **What is the next version?** — the row below the last ✅ row, and nothing
 > else. With `6.25.6` published the next is `6.25.7` — the last published number
@@ -143,6 +144,50 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 Every section heading below must stay in the exact form `## vX.Y.Z` — the release
 workflow (`scripts/release-notes.sh`) finds the notes by that heading. The notes
 themselves are written in English, because they are the release body.
+
+## v6.25.15
+
+**Date:** 2026-12-24 · **versionCode:** 77 · **Native engine:** v3.3.0
+
+# ZYRAXON v6.25.15 — One agent, three surfaces
+
+**The phone, the desktop app and the web app now share one agent. Start a
+conversation on any of them and continue it on another — it knows where each
+message comes from and follows that surface's rules.**
+
+## One suffix, three sections
+
+Every cloud conversation now carries the same "One agent, three surfaces"
+section, word for word the same on the phone, the desktop and the web. It holds
+the rules of all three surfaces and tells the agent how to pick between them:
+each message you send starts with a hidden line naming the surface it came from
+(`surface mobile` on the phone). A conversation opened on the phone and
+continued on the desktop no longer leaves the agent guessing which rules apply.
+The hidden line, and any mode contract another surface wrote, never shows in the
+chat.
+
+## Chat blocks on the phone
+
+The agent can now answer with real blocks, not only text: charts and data
+tables, formulas, step-by-step solutions, function graphs, geometry, proof
+cards, verification by running code, decision matrices and trees, what-if
+calculators, flashcards, quizzes, timelines, Gantt and org charts, callouts and
+fold-away sections. The phone draws each one with the same renderer the web chat
+uses, so a block looks identical on every surface. Without a connection the
+block falls back to the plain code box after a few seconds. Mermaid diagrams and
+ordinary code keep the phone's own boxes.
+
+## The skill library for every design task
+
+The agent is told that the whole skill library (design, UI/UX, brand, motion,
+3D, presentations, engineering, writing, research and more) is available to it
+from the phone too. When a task fits a module it reads the module in full and
+works from it; a module you pick is binding.
+
+## Under the hood
+
+The shared section and the chat-blocks guide are checked against a hash in the
+unit tests, so the phone, the desktop and the web can never drift apart.
 
 ## v6.25.14
 
