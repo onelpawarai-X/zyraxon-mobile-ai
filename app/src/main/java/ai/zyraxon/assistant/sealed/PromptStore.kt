@@ -11,6 +11,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
+import java.io.IOException
 import java.util.concurrent.TimeUnit
 import javax.crypto.Cipher
 import javax.crypto.SecretKeyFactory
@@ -35,6 +36,13 @@ import javax.crypto.spec.SecretKeySpec
  * The cache lives in `filesDir/prompts/<version>/` and is keyed by the manifest
  * version, so a new manifest downloads into a fresh directory and the old one is
  * dropped whole — no half-updated mix of old and new contracts.
+ *
+ * The site is behind Cloudflare, which refuses a burst of requests from one
+ * client with `403`: twelve rapid fetches were twelve refusals, and a cold start
+ * that fetched nine files back to back lost the whole bundle. Two things answer
+ * that — the manifest may now name a single `bundle` (one request, not nine),
+ * and [fetch] retries a refusal with a growing pause instead of giving up on the
+ * first one.
  */
 object PromptStore {
 
@@ -42,6 +50,10 @@ object PromptStore {
     const val BASE = "https://zyraxonai.lovable.app"
 
     private const val MANIFEST = "mobile-bolt/manifest.json"
+
+    /** Four tries over about three seconds; a Cloudflare refusal is usually gone by then. */
+    private const val TRIES = 4
+    private const val USER_AGENT = "ZYRAXON-AI/1.0 (Android)"
     private const val DIR = "prompts"
 
     private val keyParts = arrayOf("zx-se", "aled-", "asset", "s-v1")
@@ -166,17 +178,39 @@ object PromptStore {
             staging.mkdirs()
 
             val texts = mutableMapOf<String, String>()
-            entries.forEachIndexed { index, entry ->
-                val blob = fetch("$BASE/${entry.path}")
-                if (entry.bytes > 0 && blob.size.toLong() != entry.bytes) {
-                    throw IllegalStateException("${entry.name}: ${blob.size} bytes, manifest says ${entry.bytes}")
+            val bundle = manifest.optJSONObject("bundle")
+            if (bundle != null) {
+                // One request carries every prompt, so a rate limit cannot cut a
+                // bundle in half, and a cold start costs two fetches instead of nine.
+                val path = bundle.getString("path")
+                val blob = fetch("$BASE/$path")
+                val bytes = bundle.optLong("bytes", -1)
+                val sum = bundle.optString("sha256")
+                if (bytes > 0 && blob.size.toLong() != bytes) {
+                    throw IllegalStateException("bundle: ${blob.size} bytes, manifest says $bytes")
                 }
-                if (entry.sha256.isNotBlank() && sha256(blob) != entry.sha256) {
-                    throw IllegalStateException("${entry.name}: hash mismatch")
+                if (sum.isNotBlank() && sha256(blob) != sum) {
+                    throw IllegalStateException("bundle: hash mismatch")
                 }
-                texts[entry.name] = decrypt(blob)
-                File(staging, entry.name).writeText(texts[entry.name]!!, Charsets.UTF_8)
-                onProgress((index + 1).toFloat() / entries.size)
+                val listed = entries.associateBy { it.name }
+                val parts = frames(blob)
+                parts.forEachIndexed { index, frame ->
+                    val entry = listed[frame.name]
+                    texts[frame.name] = if (entry == null) {
+                        decrypt(frame.blob)
+                    } else {
+                        textOf(frame.name, frame.blob, entry.bytes, entry.sha256)
+                    }
+                    File(staging, frame.name).writeText(texts.getValue(frame.name), Charsets.UTF_8)
+                    onProgress((index + 1).toFloat() / parts.size)
+                }
+            } else {
+                entries.forEachIndexed { index, entry ->
+                    val blob = fetch("$BASE/${entry.path}")
+                    texts[entry.name] = textOf(entry.name, blob, entry.bytes, entry.sha256)
+                    File(staging, entry.name).writeText(texts.getValue(entry.name), Charsets.UTF_8)
+                    onProgress((index + 1).toFloat() / entries.size)
+                }
             }
 
             val live = File(root(context), version.toString())
@@ -205,11 +239,76 @@ object PromptStore {
         }
 
     private fun fetch(url: String): ByteArray {
-        val request = Request.Builder().url(url).header("Accept", "*/*").build()
-        http.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) throw IllegalStateException("$url answered ${response.code}")
-            return response.body?.bytes() ?: throw IllegalStateException("$url sent no body")
+        var last: Exception? = null
+        repeat(TRIES) { attempt ->
+            try {
+                val request = Request.Builder()
+                    .url(url)
+                    .header("User-Agent", USER_AGENT)
+                    .header("Accept", "*/*")
+                    .build()
+                http.newCall(request).execute().use { response ->
+                    if (response.isSuccessful) {
+                        return response.body?.bytes() ?: throw IllegalStateException("$url sent no body")
+                    }
+                    val code = response.code
+                    // A refusal or a rate limit is worth another try; a 404 is not.
+                    if (code != 403 && code != 429 && code < 500) {
+                        throw IllegalStateException("$url answered $code")
+                    }
+                    last = IllegalStateException("$url answered $code")
+                }
+            } catch (e: IOException) {
+                last = e
+            }
+            if (attempt < TRIES - 1) Thread.sleep(400L * (1L shl attempt))
         }
+        throw last ?: IllegalStateException("$url failed")
+    }
+
+    /** One prompt inside the single-file bundle: its name and its sealed bytes. */
+    private class Frame(val name: String, val blob: ByteArray)
+
+    /**
+     * Splits the bundle the website publishes (`ZXB1`, count, then
+     * `nameLen,name,blobLen,blob` per prompt). A frame that runs past the end or
+     * a bundle with trailing bytes is refused rather than half-read.
+     */
+    private fun frames(bundle: ByteArray): List<Frame> {
+        require(bundle.size > 5) { "bundle is too short" }
+        require(bundle[0] == 'Z'.code.toByte() && bundle[1] == 'X'.code.toByte() &&
+            bundle[2] == 'B'.code.toByte() && bundle[3] == '1'.code.toByte()) { "bundle header" }
+        val count = bundle[4].toInt() and 0xFF
+        var at = 5
+        val out = ArrayList<Frame>(count)
+        repeat(count) {
+            require(at < bundle.size) { "bundle ends inside a frame" }
+            val nameLen = bundle[at].toInt() and 0xFF
+            at += 1
+            require(at + nameLen + 4 <= bundle.size) { "bundle ends inside a name" }
+            val name = String(bundle, at, nameLen, Charsets.UTF_8)
+            at += nameLen
+            val len = ((bundle[at].toInt() and 0xFF) shl 24) or
+                ((bundle[at + 1].toInt() and 0xFF) shl 16) or
+                ((bundle[at + 2].toInt() and 0xFF) shl 8) or
+                (bundle[at + 3].toInt() and 0xFF)
+            at += 4
+            require(len > 0 && at + len <= bundle.size) { "bundle is short for $name" }
+            out += Frame(name, bundle.copyOfRange(at, at + len))
+            at += len
+        }
+        require(at == bundle.size) { "bundle has trailing bytes" }
+        return out
+    }
+
+    private fun textOf(name: String, blob: ByteArray, bytes: Long, sum: String): String {
+        if (bytes > 0 && blob.size.toLong() != bytes) {
+            throw IllegalStateException("$name: ${blob.size} bytes, manifest says $bytes")
+        }
+        if (sum.isNotBlank() && sha256(blob) != sum) {
+            throw IllegalStateException("$name: hash mismatch")
+        }
+        return decrypt(blob)
     }
 
     private fun sha256(bytes: ByteArray): String =
