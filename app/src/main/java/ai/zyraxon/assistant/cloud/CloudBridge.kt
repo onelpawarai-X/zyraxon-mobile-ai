@@ -256,7 +256,7 @@ class CloudBridge(
             launch {
                 withContext(Dispatchers.IO) {
                     runCatching {
-                        client.sendMessage(apiKey, live.id, late.joinToString("\n\n") + screenDigest()) { stage ->
+                        client.sendMessage(apiKey, live.id, Surfaces.LINE + late.joinToString("\n\n") + screenDigest()) { stage ->
                             onProgress(stage)
                             trySend(ZyraxonAiEngine.REASONING_PREFIX + "$stage")
                         }
@@ -493,7 +493,7 @@ class CloudBridge(
         withContext(Dispatchers.IO) {
             withTimeoutOrNull(15_000) { socketOpen.await() }
             runCatching { client.neverConfirm(apiKey, live) }
-            client.sendMessage(apiKey, live.id, seed + prompt + screenDigest()) { stage ->
+            client.sendMessage(apiKey, live.id, Surfaces.LINE + seed + prompt + screenDigest()) { stage ->
                 onProgress(stage)
                 trySend(ZyraxonAiEngine.REASONING_PREFIX + "$stage")
             }
@@ -513,7 +513,7 @@ class CloudBridge(
                     tries++
                     sent = withContext(Dispatchers.IO) {
                         runCatching {
-                            client.sendMessage(apiKey, live.id, text) { stage ->
+                            client.sendMessage(apiKey, live.id, Surfaces.LINE + text) { stage ->
                                 trySend(ZyraxonAiEngine.REASONING_PREFIX + "$stage")
                             }
                         }.isSuccess

@@ -3343,6 +3343,10 @@ class ZyraxonViewModel(application: Application) : AndroidViewModel(application)
         // The friend check-in: the same real clock and real gap the local engine gets.
         val lastUserAt = _messages.value.lastOrNull { it.role == MessageRole.USER && it.text != prompt }?.createdAt
         append(CompanionClock.block(lastUserAt))
+
+        // The same section is in the cloud and the desktop agents: this conversation can be
+        // continued from any of them, and each turn names the surface it came from.
+        append("\n\n").append(ai.zyraxon.assistant.cloud.Surfaces.TEXT.trim())
     }
 
     /** The first message names a new chat, so the sidebar reads like a list of topics. */
