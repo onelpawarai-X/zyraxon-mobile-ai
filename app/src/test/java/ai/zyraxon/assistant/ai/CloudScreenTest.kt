@@ -144,6 +144,24 @@ class CloudScreenTest {
         val digest = java.security.MessageDigest.getInstance("SHA-256")
             .digest(ai.zyraxon.assistant.cloud.Surfaces.TEXT.toByteArray(Charsets.UTF_8))
             .joinToString("") { "%02x".format(it) }
-        assertEquals("89bc51b31cecfe0e01d143648b83963c054e7da136dd864c4aed6801e7b51d70", digest)
+        assertEquals("fc46f7e120cf69f8e27f0bb6676143f13b95132c1a0fe2c5177e80b5ffabe2f4", digest)
+    }
+
+    @Test
+    fun `the chat blocks guide is the shared text`() {
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(ai.zyraxon.assistant.cloud.Surfaces.BLOCKS.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+        assertEquals("2a4d33f69bc15c9e59daf7c69a98f7d94b01fcccd47046ea431e8247072af8b4", digest)
+    }
+
+    @Test
+    fun `block fences are drawn by the cloud renderer, other code is not`() {
+        val shell = ai.zyraxon.assistant.ui.shell.CloudBlocks
+        assertEquals(true, shell.draws("chart"))
+        assertEquals(true, shell.draws("Geometry"))
+        assertEquals(true, shell.draws("calc:title"))
+        assertEquals(false, shell.draws("kotlin"))
+        assertEquals(false, shell.draws("mermaid"))
     }
 }
