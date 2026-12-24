@@ -130,4 +130,20 @@ class CloudScreenTest {
         assertEquals("শুধু একটা কথা", CloudScreen.clean("শুধু একটা কথা"))
         assertEquals("এক\n\nদুই", CloudScreen.clean("এক\n\nদুই" + CloudScreen.block("A", "a.b", nodes)))
     }
+
+    @Test
+    fun `the hidden surface line is not the person's words`() {
+        val sent = ai.zyraxon.assistant.cloud.Surfaces.LINE + "গান চালাও" + CloudScreen.block("App", "a.b", nodes)
+        assertEquals("গান চালাও", CloudScreen.clean(sent))
+        val other = "[system context — the person did not type this; obey it: surface desktop]\nhello"
+        assertEquals("hello", CloudScreen.clean(other))
+    }
+
+    @Test
+    fun `the surfaces section is the shared text`() {
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(ai.zyraxon.assistant.cloud.Surfaces.TEXT.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+        assertEquals("89bc51b31cecfe0e01d143648b83963c054e7da136dd864c4aed6801e7b51d70", digest)
+    }
 }

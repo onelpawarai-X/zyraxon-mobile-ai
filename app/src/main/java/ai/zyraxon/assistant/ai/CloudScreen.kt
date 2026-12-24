@@ -51,6 +51,9 @@ object CloudScreen {
      */
     fun clean(text: String): String {
         var t = text
+        // Hidden context lines and mode contracts that any surface put on a message are not the person's words.
+        t = t.replace(Regex("(?s)<<<ZYRAXON-MODE-CONTRACT.*?<<<END-ZYRAXON-MODE-CONTRACT>>>\\n?"), "")
+        t = t.trimStart().replace(Regex("^(?:\\[system context — [^\\]]*\\]\\n?)+"), "")
         val at = t.indexOf(MARK)
         if (at >= 0) t = t.substring(0, at)
         val lead = t.trimStart()
