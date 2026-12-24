@@ -3347,6 +3347,7 @@ class ZyraxonViewModel(application: Application) : AndroidViewModel(application)
         // The same section is in the cloud and the desktop agents: this conversation can be
         // continued from any of them, and each turn names the surface it came from.
         append("\n\n").append(ai.zyraxon.assistant.cloud.Surfaces.TEXT.trim())
+        append("\n\n").append(ai.zyraxon.assistant.cloud.Surfaces.BLOCKS.trim())
     }
 
     /** The first message names a new chat, so the sidebar reads like a list of topics. */

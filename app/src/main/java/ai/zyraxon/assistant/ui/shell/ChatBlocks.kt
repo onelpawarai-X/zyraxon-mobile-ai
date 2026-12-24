@@ -449,7 +449,12 @@ fun MarkdownText(text: String, color: Color = Glass.textPrimary, modifier: Modif
     val codeBg = if (Glass.isLight) Color(0x14000000) else Color(0x33FFFFFF)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         for (b in blocks) when (b) {
-            is Block.Code -> CodeBox(b.text, b.lang, live = b.open, maxHeight = 320)
+            is Block.Code ->
+                if (!b.open && CloudBlocks.draws(b.lang)) {
+                    CloudBlock(b.lang, b.text) { CodeBox(b.text, b.lang, live = false, maxHeight = 320) }
+                } else {
+                    CodeBox(b.text, b.lang, live = b.open, maxHeight = 320)
+                }
             is Block.Heading -> Text(
                 inline(b.text, color, codeBg, onOpen), color = color, fontWeight = FontWeight.Bold,
                 fontSize = when (b.level) { 1 -> 18.sp; 2 -> 16.sp; else -> 14.5.sp }
