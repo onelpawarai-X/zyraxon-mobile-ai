@@ -223,6 +223,7 @@ fun ModelListPane(
     onPicked: () -> Unit,
     showClose: Boolean = false
 ) {
+    val context = LocalContext.current
     val selectedModel by viewModel.selectedModel.collectAsState()
     val availableModels by viewModel.availableModels.collectAsState()
     val isLoading by viewModel.isLoadingModels.collectAsState()
@@ -414,8 +415,17 @@ fun ModelListPane(
                                 shape = RoundedCornerShape(14.dp)
                             )
                             .clickable {
-                                viewModel.setModel(model)
-                                onPicked()
+                                if (viewModel.aiEngine.isLocked(model)) {
+                                    // A premium ZYRAXON model needs the key from the website.
+                                    android.widget.Toast.makeText(
+                                        context,
+                                        "${model.name} প্রিমিয়াম — সেটিংসে ZYRAXON API Key বসালে আনলক হবে। ফ্রিতে Neural বা Pulse নিন।",
+                                        android.widget.Toast.LENGTH_LONG
+                                    ).show()
+                                } else {
+                                    viewModel.setModel(model)
+                                    onPicked()
+                                }
                             }
                             .padding(12.dp)
                     ) {
@@ -463,7 +473,22 @@ fun ModelListPane(
                                                 text = "FREE",
                                                 fontSize = 9.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                color = Glass.greenFill
+                                                color = Glass.textPrimary
+                                            )
+                                        }
+                                    } else if (model.provider == "zyraxon") {
+                                        Spacer(modifier = Modifier.size(6.dp))
+                                        Box(
+                                            modifier = Modifier
+                                                .clip(RoundedCornerShape(6.dp))
+                                                .background(Glass.pinkFill.copy(alpha = 0.30f))
+                                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                                        ) {
+                                            Text(
+                                                text = if (viewModel.aiEngine.isLocked(model)) "PREMIUM · KEY" else "PREMIUM",
+                                                fontSize = 9.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = Glass.textPrimary
                                             )
                                         }
                                     }
@@ -2257,7 +2282,7 @@ fun SettingsSheet(
                         // The ZYRAXON line is the user's own provider. Its catalogue
                         // is public, so its ten models load before any key is set.
                         ProviderKeyRow(
-                            t("ZYRAXON API Key (নিজস্ব লাইন)"),
+                            t("ZYRAXON API Key (ফ্রি: Neural, Pulse · প্রিমিয়াম আনলক)"),
                             editZyraxonKey, { editZyraxonKey = it },
                             providerStatus["zyraxon"], "zyraxon" in providerBusy
                         ) {

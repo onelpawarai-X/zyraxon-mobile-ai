@@ -185,6 +185,9 @@ class ZyraxonAiEngine(private val context: Context) {
         /** The id of the phone's cloud agent model, always first in the picker. */
         const val APEX_MODEL_ID = "zyraxon/apex"
 
+        /** The two ZYRAXON models anyone can use with no key, the same two the website marks free. */
+        val ZYRAXON_FREE_DEFAULT = listOf("zyraxon-neural", "zyraxon-pulse")
+
         /** Lookups and launches that gain nothing from running twice with the same arguments. */
         private val REPEAT_GUARDED = setOf(
             "youtube_play", "web_search", "open_app", "launch_url", "read_url",
@@ -378,8 +381,12 @@ class ZyraxonAiEngine(private val context: Context) {
                 // there only returns the gate notice, so it must not take the
                 // default slot; a working provider leads instead.
                 val zx = out.filter { it.provider == "zyraxon" }
-                if (zx.isEmpty() || zyraxonGateOpen) return out
-                return out.filter { it.provider != "zyraxon" } + zx.sortedBy { zyraxonSpeedRank(it.id) }
+                if (zx.isEmpty()) return out
+                // The two free models are pinned on top of ZYRAXON's group, the premium
+                // ones follow by speed. A shut gate sends the whole group to the end.
+                val ordered = zx.sortedWith(compareBy({ if (isZyraxonFree(it.id)) 0 else 1 }, { zyraxonSpeedRank(it.id) }))
+                val rest = out.filter { it.provider != "zyraxon" }
+                return if (zyraxonGateOpen) ordered + rest else rest + ordered
             }
 
             coroutineScope {
@@ -506,9 +513,15 @@ class ZyraxonAiEngine(private val context: Context) {
                     if (spec.id == "zyraxon") {
                         // The gate is the provider's own statement about whether chat
                         // answers yet; it decides whether these models lead the list.
+                        // The endpoint reports `gate: null` and `provider.open: true` when it
+                        // answers; an explicit gate object still wins when it says shut.
                         zyraxonGateOpen = runCatching {
-                            JSONObject(body).optJSONObject("gate")?.optBoolean("open", false) ?: false
+                            val root = JSONObject(body)
+                            val gate = root.optJSONObject("gate")
+                            if (gate != null) gate.optBoolean("open", false)
+                            else root.optJSONObject("provider")?.optBoolean("open", true) ?: true
                         }.getOrDefault(false)
+                        zyraxonFreeIds = runCatching { ProviderCatalog.freeModelIds(body) }.getOrDefault(emptySet())
                     }
                     val ids = ProviderCatalog.parseModels(spec, body)
                     val source = if (ids.isNotEmpty()) ids else spec.seedModels
@@ -516,8 +529,8 @@ class ZyraxonAiEngine(private val context: Context) {
                     // it makes one. Where it does not, a naming rule decides.
                     val declared = ProviderCatalog.declaredModalities(body)
                     source.map { rawId ->
-                        val isFree = spec.id == "zyraxon" || spec.id == "opencode" ||
-                            rawId.lowercase().contains("free")
+                        val isFree = if (spec.id == "zyraxon") isZyraxonFree(rawId)
+                        else spec.id == "opencode" || rawId.lowercase().contains("free")
                         val realtime = spec.isRealtimeModel(rawId)
                         val caps = MediaSupport.capsFor(spec.id, rawId, declared[rawId])
                         AiModel(
@@ -546,8 +559,8 @@ class ZyraxonAiEngine(private val context: Context) {
      * the selector shows the quickest models first.
      */
     private fun zyraxonSpeedRank(id: String): Int = when {
-        id.contains("pulse") -> 0
-        id.contains("neural") -> 1
+        id.contains("neural") -> 0
+        id.contains("pulse") -> 1
         id.contains("codex") -> 2
         id.contains("visionary") -> 3
         id.contains("matrix") -> 4
@@ -596,6 +609,21 @@ class ZyraxonAiEngine(private val context: Context) {
      */
     @Volatile
     private var zyraxonGateOpen: Boolean = false
+
+    /** The ids the endpoint itself marks free; the two named ones when it says nothing. */
+    @Volatile
+    private var zyraxonFreeIds: Set<String> = emptySet()
+
+    /** Neural and Pulse are free with no key; the other eight need a key made on the website. */
+    fun isZyraxonFree(id: String): Boolean =
+        if (zyraxonFreeIds.isNotEmpty()) id in zyraxonFreeIds else id in ZYRAXON_FREE_DEFAULT
+
+    /** True when this model is a premium ZYRAXON model and no key has been saved yet. */
+    fun isLocked(model: AiModel): Boolean =
+        model.provider == "zyraxon" && !isZyraxonFree(model.id) && getApiKey("zyraxon").isBlank()
+
+    private fun lockedMessage(model: AiModel) =
+        "${model.name} প্রিমিয়াম মডেল — zyraxonai.lovable.app থেকে API কী বানিয়ে সেটিংসে ZYRAXON API Key-তে বসালে আনলক হবে। ফ্রিতে ZYRAXON Neural বা Pulse ব্যবহার করুন।"
 
     /**
      * Per-provider failure text from the last catalogue fetch, so the settings
@@ -844,7 +872,10 @@ class ZyraxonAiEngine(private val context: Context) {
         // app is broken. While a provider is reachable it answers, because it is far
         // stronger than any phone-sized model.
         val local = OnDeviceModel.get(context)
-        val noKey = ProviderCatalog.specs.none { it.id == "zyraxon" && getApiKey(it.id).isNotBlank() } &&
+        // A free ZYRAXON model answers with no key at all, so it never drops to the phone model.
+        val freeZyraxon = model.provider == "zyraxon" && isZyraxonFree(model.id)
+        val noKey = !freeZyraxon &&
+            ProviderCatalog.specs.none { it.id == "zyraxon" && getApiKey(it.id).isNotBlank() } &&
             ProviderCatalog.specs.none { it.needsKeyForCatalog && getApiKey(it.id).isNotBlank() }
         val offline = !isOnline() || noKey ||
             ai.zyraxon.assistant.permission.AutomationPolicy.onDeviceOnly(context)
@@ -1615,6 +1646,10 @@ class ZyraxonAiEngine(private val context: Context) {
             lastProviderError = "${spec.label}: API কী বসানো হয়নি"
             return null
         }
+        if (isLocked(model)) {
+            lastProviderError = lockedMessage(model)
+            return null
+        }
         val body = JSONObject()
             .put("model", model.id)
             .put("messages", messages)
@@ -1761,6 +1796,13 @@ class ZyraxonAiEngine(private val context: Context) {
      */
     private fun failoverCandidates(primary: AiModel): List<AiModel> {
         val out = mutableListOf<AiModel>()
+        // A ZYRAXON model that dies is retried on the other free one first, which needs no key.
+        if (primary.provider == "zyraxon") {
+            for (id in ZYRAXON_FREE_DEFAULT) {
+                if (id == primary.id) continue
+                out.add(AiModel(id = id, name = formatModelName(id), category = "ZYRAXON", description = "ZYRAXON", provider = "zyraxon"))
+            }
+        }
         for (spec in ProviderCatalog.specs.sortedBy { it.speedRank }) {
             if (spec.id == primary.provider) continue
             if (getApiKey(spec.id).isBlank()) continue
@@ -1794,6 +1836,10 @@ class ZyraxonAiEngine(private val context: Context) {
         val spec = ProviderCatalog.find(model.provider) ?: return callModelLegacy(model, messages, tools)
         val key = getApiKey(model.provider)
         if (key.isBlank() && spec.needsKeyForCatalog) return null
+        if (isLocked(model)) {
+            lastProviderError = lockedMessage(model)
+            return null
+        }
         return try {
             val builder = Request.Builder()
                 .url(ProviderCatalog.urlFor(spec, key, forCatalog = false))

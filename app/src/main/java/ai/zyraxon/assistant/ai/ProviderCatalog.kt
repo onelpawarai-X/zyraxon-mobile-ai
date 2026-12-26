@@ -363,6 +363,19 @@ object ProviderCatalog {
         return ids
     }
 
+    /** The model ids a ZYRAXON `/models` answer marks `free: true`. */
+    fun freeModelIds(body: String): Set<String> {
+        val data = JSONObject(body).optJSONArray("data") ?: return emptySet()
+        val out = mutableSetOf<String>()
+        for (i in 0 until data.length()) {
+            val item = data.optJSONObject(i) ?: continue
+            if (item.optBoolean("free", false) || item.optString("tier") == "free") {
+                item.optString("id").takeIf { it.isNotBlank() }?.let(out::add)
+            }
+        }
+        return out
+    }
+
     /**
      * The input modalities a catalogue declares for each of its models.
      *
