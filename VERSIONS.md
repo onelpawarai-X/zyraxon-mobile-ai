@@ -129,7 +129,7 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 | `6.25.13` | `75` | 2026-12-05 | ✅ published | A soft glass look for all three themes, a new aura that changes colour with the theme and rides the microphone like waves, cotton-soft raised buttons, and no more squeezed buttons |
 | `6.25.14` | `76` | 2026-12-23 | ✅ published | The cotton look is replaced by one premium matte surface with an ultra-fine, seamless micro-grain in Light, Dark and Horror, and true glass panes, bubbles and buttons on top of it |
 | `6.25.15` | `77` | 2026-12-24 | ✅ published | One agent on three surfaces: a shared suffix, chat blocks that draw on the phone (charts, maths, graphs, proofs, decisions) and the skill library for every design task |
-| `6.25.16` | `78` | 2026-12-26 | 🟡 ready | ZYRAXON Neural and Pulse answer with no key at all, the eight premium models wait for a key, and the prompt bundle downloads in one request that survives a refusal |
+| `6.25.16` | `78` | 2026-12-26 | ✅ published | ZYRAXON Neural and Pulse answer with no key at all, the eight premium models wait for a key, and the prompt bundle downloads in one request that survives a refusal |
 
 > **What is the next version?** — the row below the last ✅ row, and nothing
 > else. With `6.25.6` published the next is `6.25.7` — the last published number
