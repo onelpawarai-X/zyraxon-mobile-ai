@@ -2017,7 +2017,12 @@ class ZyraxonViewModel(application: Application) : AndroidViewModel(application)
         if (models.isEmpty()) return
         val current = _selectedModel.value
         if (current.id.isBlank()) {
-            if (complete) setModel(models[0])
+            // Without the cloud agent's key the first model would be one that cannot answer;
+            // a fresh install starts on a free ZYRAXON model instead.
+            val start = if (aiEngine.getApiKey(ZYRAXON_APEX).isBlank())
+                models.firstOrNull { it.provider == "zyraxon" && aiEngine.isZyraxonFree(it.id) } ?: models[0]
+            else models[0]
+            if (complete) setModel(start)
             return
         }
         // A key that has just been saved for the cloud agent is a clear statement of
