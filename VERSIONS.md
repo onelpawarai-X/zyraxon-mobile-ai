@@ -128,7 +128,8 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 | `6.25.12` | `74` | 2026-11-29 | ✅ published | Six life systems: scam shield, evidence keeper, emergency mode, attention guard, health timeline, negotiator; native engine v3.3.0 |
 | `6.25.13` | `75` | 2026-12-05 | ✅ published | A soft glass look for all three themes, a new aura that changes colour with the theme and rides the microphone like waves, cotton-soft raised buttons, and no more squeezed buttons |
 | `6.25.14` | `76` | 2026-12-23 | ✅ published | The cotton look is replaced by one premium matte surface with an ultra-fine, seamless micro-grain in Light, Dark and Horror, and true glass panes, bubbles and buttons on top of it |
-| `6.25.15` | `77` | 2026-12-24 | 🟡 ready | One agent on three surfaces: a shared suffix, chat blocks that draw on the phone (charts, maths, graphs, proofs, decisions) and the skill library for every design task |
+| `6.25.15` | `77` | 2026-12-24 | ✅ published | One agent on three surfaces: a shared suffix, chat blocks that draw on the phone (charts, maths, graphs, proofs, decisions) and the skill library for every design task |
+| `6.25.16` | `78` | 2026-12-26 | 🟡 ready | ZYRAXON Neural and Pulse answer with no key at all, the eight premium models wait for a key, and the prompt bundle downloads in one request that survives a refusal |
 
 > **What is the next version?** — the row below the last ✅ row, and nothing
 > else. With `6.25.6` published the next is `6.25.7` — the last published number
@@ -144,6 +145,50 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 Every section heading below must stay in the exact form `## vX.Y.Z` — the release
 workflow (`scripts/release-notes.sh`) finds the notes by that heading. The notes
 themselves are written in English, because they are the release body.
+
+## v6.25.16
+
+**Date:** 2026-12-26 · **versionCode:** 78 · **Native engine:** v3.3.0
+
+# ZYRAXON v6.25.16 — A free line that answers without a key
+
+**Two ZYRAXON models now answer on a fresh install with no key and no setup:
+Neural and Pulse. Everything else still works exactly as before, and the premium
+models make it clear that they wait for a key.**
+
+## Free models, no key
+
+`zyraxon-neural` and `zyraxon-pulse` answer straight away. The picker reads the
+free flag from the ZYRAXON catalogue itself, so a model the endpoint marks
+`free: true` joins them, and the two named ones stand in when it says nothing.
+A fresh install now starts on the free line instead of a model that cannot
+answer, and a first launch no longer drops to the phone's own model while a free
+model could have replied.
+
+When a free model fails mid-turn, the other free model is tried before any
+provider that needs a key, so the free line keeps answering.
+
+## The premium models say what they need
+
+The other eight ZYRAXON models show `PREMIUM` in the picker, and `PREMIUM · KEY`
+while no key is saved. Choosing one without a key no longer fails silently: a
+notice explains where to make the key on the website and names the free
+alternatives. The settings row reads `ZYRAXON API Key (free: Neural, Pulse ·
+premium unlock)`, so the choice is visible before the first turn rather than
+after it.
+
+The free models are pinned on top of the ZYRAXON group and the premium ones
+follow by speed. A provider whose gate is shut still goes to the end of the
+list, so nothing unsettled ever leads.
+
+## Prompts arrive in one request
+
+The prompt bundle is now one sealed file. A cold start used to fetch nine files
+back to back, and the site in front of it answered a burst with a refusal, which
+lost the whole bundle. One request carries every prompt, with the whole-file
+size and hash checked before anything is unpacked. A refusal or a rate limit is
+retried with a growing pause — about three seconds over four tries — instead of
+giving up on the first answer. A missing file is still reported at once.
 
 ## v6.25.15
 
