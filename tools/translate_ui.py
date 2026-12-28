@@ -122,7 +122,7 @@ MASKED = re.compile(r"\[{1,2}\s*(\d+)\s*\]{1,2}")
 
 # A `{N}` placeholder must survive the round trip, and so must a URL. The endpoint
 # treats a bare domain as a transliterable word — Serbian turns
-# `zyraxonaix.lovable.app` into Cyrillic `апп.алл-хандс.дев`, which is a link that
+# `zyraxonai.lovable.app` into Cyrillic `апп.алл-хандс.дев`, which is a link that
 # goes nowhere. Both are masked through the same table, so the order they appear
 # in is preserved and one restore puts every one of them back.
 PROTECTED = re.compile(
@@ -156,7 +156,7 @@ def restore(text, names):
 # itself survives every script, including Serbian, which is the one language that
 # transliterates an ASCII marker instead of passing it through.
 #
-# A name that is part of a domain (`zyraxonaix.lovable.app`) is left for `protect`,
+# A name that is part of a domain (`zyraxonai.lovable.app`) is left for `protect`,
 # which masks the whole URL: masking the prefix first would strand `ai.lovable.app`
 # and the endpoint would then translate that instead.
 BRAND = re.compile(r"(?:ZYRAXON|জাইরাক্সন)(?![\w-]*\.[a-z]{2,})", re.I)

@@ -176,7 +176,7 @@ fun ApexKeyPrompt(vm: ZyraxonViewModel, onDone: () -> Unit) {
                 color = Glass.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold
             )
             listOf(
-                t("নিচের বোতামে চাপ দিয়ে zyraxonaix.lovable.app সাইটে যান।"),
+                t("নিচের বোতামে চাপ দিয়ে zyraxonai.lovable.app সাইটে যান।"),
                 t("সেখানে একাউন্ট খুলুন (ইমেইল বা গুগল দিয়ে)।"),
                 t("ঢুকে সেটিংসে যান।"),
                 t("API Key / Access Token অংশে ঢুকে নতুন কী তৈরি করুন।"),
@@ -205,7 +205,7 @@ fun ApexKeyPrompt(vm: ZyraxonViewModel, onDone: () -> Unit) {
                 onClick = {
                     try {
                         context.startActivity(
-                            Intent(Intent.ACTION_VIEW, Uri.parse("https://zyraxonaix.lovable.app/mobile"))
+                            Intent(Intent.ACTION_VIEW, Uri.parse("https://zyraxonai.lovable.app/mobile"))
                                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         )
                     } catch (_: Exception) {
@@ -217,7 +217,7 @@ fun ApexKeyPrompt(vm: ZyraxonViewModel, onDone: () -> Unit) {
                 AppIcon(AppIcons.link, null, size = 16.dp, tint = Glass.textPrimary)
                 Spacer(Modifier.width(7.dp))
                 Text(
-                    t("ওয়েবসাইট খুলুন — zyraxonaix.lovable.app"),
+                    t("ওয়েবসাইট খুলুন — zyraxonai.lovable.app"),
                     color = Glass.textPrimary, fontSize = 13.sp
                 )
             }

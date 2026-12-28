@@ -51,9 +51,9 @@ class ChatLinkTest {
 
     @Test
     fun aMarkdownLinkKeepsItsTarget() {
-        val links = linksIn("ডক দেখো", "ডক দেখো [ডকুমেন্ট](https://zyraxonaix.lovable.app/docs/sdk)")
+        val links = linksIn("ডক দেখো", "ডক দেখো [ডকুমেন্ট](https://zyraxonai.lovable.app/docs/sdk)")
         assertEquals(1, links.size)
-        assertEquals("https://zyraxonaix.lovable.app/docs/sdk", (links[0] as LinkAnnotation.Url).url)
+        assertEquals("https://zyraxonai.lovable.app/docs/sdk", (links[0] as LinkAnnotation.Url).url)
     }
 
     @Test

@@ -9,7 +9,7 @@ Verwenden Sie die Modellschaltfläche in der Nachrichtenleiste oder Einstellunge
 Einstellungen → Modell und Identität → Auf dem Gerät. Das Modell läuft auf dem Telefon, ohne dass Daten es verlassen. Die Dateien sind groß (Hunderte MB bis einige GB), also laden Sie sie auf Wi-Fi herunter. Sie sind klein bis groß aufgeführt; Wählen Sie auf einem Telefon mit wenig RAM das leichteste. Der Werkzeugaufruf wird von den Paketen Gemma und FunctionGemma unterstützt. Ein Hugging Face-Token gilt nur für geschützte Dateien. Geladene Modelle werden gespeichert.
 
 ## Die ZYRAXON-Website
-zyraxonaix.lovable.app: Erstellen Sie ein Konto (E-Mail oder Google), öffnen Sie Einstellungen, API-Schlüssel/Zugriffstoken, erstellen Sie einen Schlüssel und fügen Sie ihn in die App ein. Ohne Schlüssel können Sie die App weiterhin mit On-Device-Modellen und lokalen Tools verwenden.
+zyraxonai.lovable.app: Erstellen Sie ein Konto (E-Mail oder Google), öffnen Sie Einstellungen, API-Schlüssel/Zugriffstoken, erstellen Sie einen Schlüssel und fügen Sie ihn in die App ein. Ohne Schlüssel können Sie die App weiterhin mit On-Device-Modellen und lokalen Tools verwenden.
 
 ## Kosten und Daten
 Cloud-Anbieter rechnen Ihnen nach ihren eigenen Regeln ab. Wenn „Nur auf dem Gerät“ aktiviert ist, wird nichts an einen Anbieter gesendet.

@@ -9,7 +9,7 @@ Sebenzisa inkinobho yemodeli kubha yomlayezo noma Izilungiselelo → Imodeli & n
 Izilungiselelo → Imodeli nobuwena → Kudivayisi. Imodeli isebenza ocingweni kungekho datha eyishiyayo. Amafayela makhulu (amakhulu e-MB ukuya ku-GB ambalwa), ngakho landa kokuthi Wi-Fi. Zibalwe ezincane nezinkulu; ocingweni olune-RAM encane khetha okulula kakhulu. Ukushaya kwethuluzi kusekelwa Gemma nezinqwaba FunctionGemma. Ithokheni Hugging Face ingeyamafayela anesango kuphela. Amamodeli alayishiwe ayakhunjulwa.
 
 ## Iwebhusayithi ZYRAXON
-zyraxonaix.lovable.app: dala i-akhawunti (i-imeyili noma Google), vula Izilungiselelo, Ukhiye we-API / Ithokheni yokufinyelela, dala ukhiye bese unamathisele kuhlelo lokusebenza. Ngaphandle kokhiye usengasebenzisa uhlelo lokusebenza ngamamodeli akudivayisi namathuluzi endawo.
+zyraxonai.lovable.app: dala i-akhawunti (i-imeyili noma Google), vula Izilungiselelo, Ukhiye we-API / Ithokheni yokufinyelela, dala ukhiye bese unamathisele kuhlelo lokusebenza. Ngaphandle kokhiye usengasebenzisa uhlelo lokusebenza ngamamodeli akudivayisi namathuluzi endawo.
 
 ## Izindleko nedatha
 Abahlinzeki bamafu bakukhokhisa ngokwemithetho yabo. Uma "Kudivayisi kuphela" kuvuliwe akukho okuthunyelwa kunoma yimuphi umhlinzeki.

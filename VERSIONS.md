@@ -479,11 +479,11 @@ payload archives contain **zero** entries that use it.
 ships a `sources.list` that names us:
 
 ```
-deb [trusted=yes] https://zyraxonaix.lovable.app/api/public/zyraxon/pkgs/zyrxon-main stable main
-deb [trusted=yes] https://zyraxonaix.lovable.app/api/public/zyraxon/pkgs/zyrxon-root stable main
+deb [trusted=yes] https://zyraxonai.lovable.app/api/public/zyraxon/pkgs/zyrxon-main stable main
+deb [trusted=yes] https://zyraxonai.lovable.app/api/public/zyraxon/pkgs/zyrxon-root stable main
 ```
 
-The address is not compiled in. The app reads `https://zyraxonaix.lovable.app/pkgs/source.json`
+The address is not compiled in. The app reads `https://zyraxonai.lovable.app/pkgs/source.json`
 at runtime, probes the repository's signed `Release` before it trusts it, and
 caches the answer for six hours — so the in-point can move to another host and
 every installed phone follows without a new build.
@@ -908,7 +908,7 @@ are filled to match `tools-en`, and the translation tooling writes to
 `app/src/main/assets/i18n`, which nothing has read for some time.
 
 The same tooling had a second fault, found while filling the tables: it let the
-translator rewrite a URL. Serbian turned `zyraxonaix.lovable.app` into Cyrillic
+translator rewrite a URL. Serbian turned `zyraxonai.lovable.app` into Cyrillic
 `апп.алл-хандс.дев`, a link that goes nowhere. A URL is now masked through the
 endpoint exactly like a `{N}` placeholder, so it comes back as it went out.
 
@@ -925,7 +925,7 @@ and picks up the fix without the user reinstalling anything.
 
 **The key prompt opens the mobile page.** The first-run box that asks for a token,
 and the provider sheet in Settings, both opened the site root. They now open
-`https://zyraxonaix.lovable.app/mobile`, the page that belongs to the app, in all
+`https://zyraxonai.lovable.app/mobile`, the page that belongs to the app, in all
 60 languages.
 
 ## v6.25.0

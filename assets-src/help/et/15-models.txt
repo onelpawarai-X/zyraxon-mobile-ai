@@ -9,7 +9,7 @@ Kasutage sõnumiribal mudelinuppu või seadeid → Mudel ja identiteet → Mudel
 Seaded → Mudel ja identiteet → Seadmesisene. Mudel töötab telefonis ilma andmeteta. Failid on suured (sadu MB kuni paar GB), nii et laadige alla saidilt Wi-Fi. Need on loetletud väikestest suurteni; väikese RAM-iga telefonis valige kergeim. Tööriistade kutsumist toetavad Gemma ja FunctionGemma komplektid. Märk Hugging Face on ainult väravatega failide jaoks. Koormatud mudelid jäävad meelde.
 
 ## Veebisait ZYRAXON
-zyraxonaix.lovable.app: looge konto (e-post või Google), avage Settings, API Key / Access Token, looge võti ja kleepige see rakendusse. Ilma võtmeta saate siiski kasutada rakendust seadmesiseste mudelite ja kohalike tööriistadega.
+zyraxonai.lovable.app: looge konto (e-post või Google), avage Settings, API Key / Access Token, looge võti ja kleepige see rakendusse. Ilma võtmeta saate siiski kasutada rakendust seadmesiseste mudelite ja kohalike tööriistadega.
 
 ## Kulud ja andmed
 Pilveteenuse pakkujad arveldavad teile vastavalt oma reeglitele. Kui seade „Ainult seadmes” on sisse lülitatud, ei saadeta midagi ühelegi teenusepakkujale.

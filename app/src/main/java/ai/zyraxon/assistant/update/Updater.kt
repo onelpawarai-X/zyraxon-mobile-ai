@@ -129,7 +129,7 @@ class Updater(private val context: Context) {
      * the site is down.
      */
     private fun feedUrl(abi: String): String {
-        val base = "https://zyraxonaix.lovable.app/api/app/update"
+        val base = "https://zyraxonai.lovable.app/api/app/update"
         return if (abi.isBlank()) base else "$base?abi=$abi"
     }
 

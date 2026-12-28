@@ -22,7 +22,7 @@ import java.net.URLEncoder
  */
 object RemoteTtsRequest {
 
-    const val BASE_URL = "https://zyraxonaix.lovable.app"
+    const val BASE_URL = "https://zyraxonai.lovable.app"
     const val TTS_PATH = "/api/public/tts"
     const val VOICES_PATH = "/api/public/tts/voices"
 

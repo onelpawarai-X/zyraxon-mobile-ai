@@ -127,8 +127,8 @@ object ProviderCatalog {
         ProviderSpec(
             id = "zyraxon",
             label = "ZYRAXON",
-            modelsUrl = "https://zyraxonaix.lovable.app/api/public/zyraxon/v1/models",
-            chatUrl = "https://zyraxonaix.lovable.app/api/public/zyraxon/v1/chat/completions",
+            modelsUrl = "https://zyraxonai.lovable.app/api/public/zyraxon/v1/models",
+            chatUrl = "https://zyraxonai.lovable.app/api/public/zyraxon/v1/chat/completions",
             auth = ProviderSpec.AuthStyle.BEARER,
             // The catalogue is public, so the ten models list before a key is
             // set. Chat still needs the key.
@@ -263,8 +263,8 @@ object ProviderCatalog {
         ProviderSpec(
             id = "zyraxon_apex",
             label = "ZYRAXON Apex",
-            modelsUrl = "https://zyraxonaix.lovable.app/api/oh/v1",
-            chatUrl = "https://zyraxonaix.lovable.app/api/oh/v1",
+            modelsUrl = "https://zyraxonai.lovable.app/api/oh/v1",
+            chatUrl = "https://zyraxonai.lovable.app/api/oh/v1",
             auth = ProviderSpec.AuthStyle.BEARER,
             speedRank = 0,
             category = "ZYRAXON Apex",

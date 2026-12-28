@@ -623,7 +623,7 @@ class ZyraxonAiEngine(private val context: Context) {
         model.provider == "zyraxon" && !isZyraxonFree(model.id) && getApiKey("zyraxon").isBlank()
 
     private fun lockedMessage(model: AiModel) =
-        "${model.name} প্রিমিয়াম মডেল — zyraxonaix.lovable.app থেকে API কী বানিয়ে সেটিংসে ZYRAXON API Key-তে বসালে আনলক হবে। ফ্রিতে ZYRAXON Neural বা Pulse ব্যবহার করুন।"
+        "${model.name} প্রিমিয়াম মডেল — zyraxonai.lovable.app থেকে API কী বানিয়ে সেটিংসে ZYRAXON API Key-তে বসালে আনলক হবে। ফ্রিতে ZYRAXON Neural বা Pulse ব্যবহার করুন।"
 
     /**
      * Per-provider failure text from the last catalogue fetch, so the settings

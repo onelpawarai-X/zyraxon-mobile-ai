@@ -47,7 +47,7 @@ import javax.crypto.spec.SecretKeySpec
 object PromptStore {
 
     /** The website that serves the sealed prompt bundle. */
-    const val BASE = "https://zyraxonaix.lovable.app"
+    const val BASE = "https://zyraxonai.lovable.app"
 
     private const val MANIFEST = "mobile-bolt/manifest.json"
 

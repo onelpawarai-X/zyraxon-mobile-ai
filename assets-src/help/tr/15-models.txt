@@ -9,7 +9,7 @@ Mesaj çubuğundaki model düğmesini veya Ayarlar → Model ve kimlik → Model
 Ayarlar → Model ve kimlik → Cihazda. Model, hiçbir veri bırakmadan telefonda çalışır. Dosyalar büyük (yüzlerce MB ile birkaç GB arası), bu nedenle Wi-Fi adresinden indirin. Küçükten büyüğe sıralanmıştır; RAM'i az olan bir telefonda en hafif olanı seçin. Araç çağırma, Gemma ve FunctionGemma paketleri tarafından desteklenir. Hugging Face belirteci yalnızca geçitli dosyalar içindir. Yüklenen modeller hatırlanır.
 
 ## ZYRAXON web sitesi
-zyraxonaix.lovable.app: bir hesap oluşturun (e-posta veya Google), Ayarlar'ı, API Anahtarını / Erişim Simgesini açın, bir anahtar oluşturun ve bunu uygulamaya yapıştırın. Anahtar olmadan uygulamayı cihazdaki modeller ve yerel araçlarla kullanmaya devam edebilirsiniz.
+zyraxonai.lovable.app: bir hesap oluşturun (e-posta veya Google), Ayarlar'ı, API Anahtarını / Erişim Simgesini açın, bir anahtar oluşturun ve bunu uygulamaya yapıştırın. Anahtar olmadan uygulamayı cihazdaki modeller ve yerel araçlarla kullanmaya devam edebilirsiniz.
 
 ## Maliyetler ve veriler
 Bulut sağlayıcıları size kendi kurallarına göre fatura keser. "Yalnızca cihazda" seçeneği açıkken hiçbir sağlayıcıya hiçbir şey gönderilmez.

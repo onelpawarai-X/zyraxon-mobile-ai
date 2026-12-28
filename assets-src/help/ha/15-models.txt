@@ -9,7 +9,7 @@ Yi amfani da maɓallin ƙira a mashigin saƙo ko Saituna → Model & ainihi → 
 Saituna → Model & ainihi → Akan na'ura. Samfurin yana gudana akan wayar ba tare da bayanan barin ta ba. Fayilolin suna da girma (daruruwan MB zuwa GB kaɗan), don haka zazzage akan Wi-Fi. An jera su kanana zuwa babba; akan waya mai ƙaramin RAM zaɓe mafi sauƙi. Ana samun goyan bayan kiran kayan aiki ta daure Gemma da FunctionGemma. Alamar Hugging Face na gated fayiloli ne kawai. Ana tunawa da samfuran da aka ɗora.
 
 ## Gidan yanar gizon ZYRAXON
-zyraxonaix.lovable.app: ƙirƙiri asusu (email ko Google), buɗe Saituna, Maɓallin API / Alamar shiga, ƙirƙiri maɓalli kuma liƙa a cikin ƙa'idar. Ba tare da maɓalli ba har yanzu kuna iya amfani da ƙa'idar tare da samfuran kan na'urori da kayan aikin gida.
+zyraxonai.lovable.app: ƙirƙiri asusu (email ko Google), buɗe Saituna, Maɓallin API / Alamar shiga, ƙirƙiri maɓalli kuma liƙa a cikin ƙa'idar. Ba tare da maɓalli ba har yanzu kuna iya amfani da ƙa'idar tare da samfuran kan na'urori da kayan aikin gida.
 
 ## Farashin da bayanai
 Masu samar da girgije suna lissafin ku bisa ga dokokinsu. Tare da "Akan na'urar kawai" kun kunna ba a aika komai zuwa kowane mai bayarwa.

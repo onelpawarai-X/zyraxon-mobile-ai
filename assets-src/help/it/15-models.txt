@@ -9,7 +9,7 @@ Utilizza il pulsante del modello nella barra dei messaggi o Impostazioni → Mod
 Impostazioni → Modello e identità → Sul dispositivo. Il modello funziona sul telefono senza lasciare dati. I file sono di grandi dimensioni (da centinaia di MB a pochi GB), quindi scaricali su Wi-Fi. Sono elencati da piccoli a grandi; su un telefono con poca RAM scegli il più leggero. La chiamata degli strumenti è supportata dai bundle Gemma e FunctionGemma. Un token Hugging Face è solo per i file con gate. I modelli caricati vengono ricordati.
 
 ## Il sito web ZYRAXON.
-zyraxonaix.lovable.app: crea un account (e-mail o Google), apri Impostazioni, Chiave API/Token di accesso, crea una chiave e incollala nell'app. Senza una chiave puoi comunque utilizzare l'app con modelli sul dispositivo e strumenti locali.
+zyraxonai.lovable.app: crea un account (e-mail o Google), apri Impostazioni, Chiave API/Token di accesso, crea una chiave e incollala nell'app. Senza una chiave puoi comunque utilizzare l'app con modelli sul dispositivo e strumenti locali.
 
 ## Costi e dati
 I fornitori di servizi cloud ti fatturano secondo le proprie regole. Con l'opzione "Solo su dispositivo" attivata non viene inviato nulla a nessun provider.

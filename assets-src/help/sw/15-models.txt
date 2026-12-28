@@ -9,7 +9,7 @@ Tumia kitufe cha muundo katika upau wa ujumbe au Mipangilio → Muundo na utambu
 Mipangilio → Muundo na utambulisho → Kwenye kifaa. Mfano huendesha kwenye simu bila data kuiacha. Faili ni kubwa (mamia ya MB hadi GB chache), kwa hivyo pakua kwenye Wi-Fi. Zimeorodheshwa ndogo hadi kubwa; kwenye simu yenye RAM kidogo chagua nyepesi zaidi. Kupiga simu kwa zana kunaauniwa na vifurushi vya Gemma na FunctionGemma. Tokeni ya Hugging Face ni ya faili zilizo na lango pekee. Mifano zilizopakiwa zinakumbukwa.
 
 ## Tovuti ya ZYRAXON
-zyraxonaix.lovable.app: fungua akaunti (barua pepe au Google), fungua Mipangilio, Ufunguo wa API / Tokeni ya Ufikiaji, unda ufunguo na ubandike kwenye programu. Bila ufunguo bado unaweza kutumia programu na miundo ya kifaa na zana za ndani.
+zyraxonai.lovable.app: fungua akaunti (barua pepe au Google), fungua Mipangilio, Ufunguo wa API / Tokeni ya Ufikiaji, unda ufunguo na ubandike kwenye programu. Bila ufunguo bado unaweza kutumia programu na miundo ya kifaa na zana za ndani.
 
 ## Gharama na data
 Watoa huduma za wingu wanakutoza kulingana na sheria zao. Ukiwasha "Kwenye kifaa pekee" hakuna kinachotumwa kwa mtoa huduma yeyote.

@@ -9,7 +9,7 @@ Använd modellknappen i meddelandefältet eller Inställningar → Modell & iden
 Inställningar → Modell & identitet → På enheten. Modellen körs på telefonen utan att data lämnar den. Filerna är stora (hundratals MB till några få GB), så ladda ner på Wi-Fi. De är listade små till stora; på en telefon med lite RAM, välj den lättaste. Verktygsanrop stöds av paketen Gemma och FunctionGemma. En Hugging Face token är endast för gated filer. Laddade modeller kommer ihåg.
 
 ## Webbplatsen ZYRAXON
-zyraxonaix.lovable.app: skapa ett konto (e-post eller Google), öppna Inställningar, API Key / Access Token, skapa en nyckel och klistra in den i appen. Utan nyckel kan du fortfarande använda appen med modeller på enheten och lokala verktyg.
+zyraxonai.lovable.app: skapa ett konto (e-post eller Google), öppna Inställningar, API Key / Access Token, skapa en nyckel och klistra in den i appen. Utan nyckel kan du fortfarande använda appen med modeller på enheten och lokala verktyg.
 
 ## Kostnader och data
 Molnleverantörer fakturerar dig enligt sina egna regler. Med "On-device only" aktiverat skickas ingenting till någon leverantör.
