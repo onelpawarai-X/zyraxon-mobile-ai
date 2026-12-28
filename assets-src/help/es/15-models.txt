@@ -9,7 +9,7 @@ Usa el botón de modelo de la barra de mensajes o Ajustes → Model & identity �
 Ajustes → Model & identity → On-device. El modelo se ejecuta en el teléfono sin que salgan datos de él. Los archivos son grandes (de cientos de MB a unos pocos GB), así que descarga con Wi-Fi. Se listan de pequeños a grandes; en un teléfono con poca RAM elige el más ligero. Las llamadas a herramientas son compatibles con los paquetes Gemma y FunctionGemma. Un token de Hugging Face es solo para archivos restringidos. Los modelos cargados se recuerdan.
 
 ## El sitio web de ZYRAXON
-zyraxonai.lovable.app: crea una cuenta (correo o Google), abre Settings, API Key / Access Token, crea una clave y pégala en la app. Sin clave aún puedes usar la app con modelos del dispositivo y herramientas locales.
+zyraxonaix.lovable.app: crea una cuenta (correo o Google), abre Settings, API Key / Access Token, crea una clave y pégala en la app. Sin clave aún puedes usar la app con modelos del dispositivo y herramientas locales.
 
 ## Costes y datos
 Los proveedores en la nube te cobran según sus propias reglas. Con "On-device only" activado no se envía nada a ningún proveedor.

@@ -9,7 +9,7 @@ Izmantojiet modeļa pogu ziņojumu joslā vai Iestatījumi → Modelis un identi
 Iestatījumi → Modelis un identitāte → Ierīcē. Modelis darbojas tālrunī, neatstājot datus. Faili ir lieli (no simtiem MB līdz dažiem GB), tāpēc lejupielādējiet to vietnē Wi-Fi. Tie ir uzskaitīti no maziem līdz lieliem; tālrunī ar mazu operatīvo atmiņu izvēlieties vieglāko. Rīku izsaukšanu atbalsta Gemma un FunctionGemma komplekti. Hugging Face marķieris ir paredzēts tikai ierobežotiem failiem. Ielādētie modeļi tiek atcerēti.
 
 ## Vietne ZYRAXON
-zyraxonai.lovable.app: izveidojiet kontu (e-pasts vai Google), atveriet Settings, API Key/ Access Token, izveidojiet atslēgu un ielīmējiet to lietotnē. Bez atslēgas joprojām varat izmantot lietotni ar ierīces modeļiem un vietējiem rīkiem.
+zyraxonaix.lovable.app: izveidojiet kontu (e-pasts vai Google), atveriet Settings, API Key/ Access Token, izveidojiet atslēgu un ielīmējiet to lietotnē. Bez atslēgas joprojām varat izmantot lietotni ar ierīces modeļiem un vietējiem rīkiem.
 
 ## Izmaksas un dati
 Mākoņu pakalpojumu sniedzēji maksā jums saskaņā ar saviem noteikumiem. Ja ir ieslēgta opcija “Tikai ierīcē”, nekas netiek nosūtīts nevienam pakalpojumu sniedzējam.

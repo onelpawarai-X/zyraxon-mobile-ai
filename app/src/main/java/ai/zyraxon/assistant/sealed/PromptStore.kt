@@ -47,7 +47,7 @@ import javax.crypto.spec.SecretKeySpec
 object PromptStore {
 
     /** The website that serves the sealed prompt bundle. */
-    const val BASE = "https://zyraxonai.lovable.app"
+    const val BASE = "https://zyraxonaix.lovable.app"
 
     private const val MANIFEST = "mobile-bolt/manifest.json"
 
@@ -239,6 +239,19 @@ object PromptStore {
         }
 
     private fun fetch(url: String): ByteArray {
+        // Either host will do; the second is tried only when the first gives up.
+        var last: Exception? = null
+        for (candidate in ai.zyraxon.assistant.net.SiteOrigins.candidates(url)) {
+            try {
+                return fetchOne(candidate)
+            } catch (e: Exception) {
+                last = e
+            }
+        }
+        throw last ?: IllegalStateException("$url failed")
+    }
+
+    private fun fetchOne(url: String): ByteArray {
         var last: Exception? = null
         repeat(TRIES) { attempt ->
             try {

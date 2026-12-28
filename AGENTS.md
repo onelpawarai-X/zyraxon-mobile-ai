@@ -13,13 +13,13 @@ The APK is a **native Jetpack Compose** app. The runtime path is:
 - `app/src/main/java/ai/zyraxon/assistant/ai/ZyraxonAiEngine.kt` — the engine (prompt building, streaming, agentic loop, failover, judge).
 - `ai/ToolRegistry.kt` — the native tool set for the APK (`defs` list + `execute()` dispatch).
 - `ai/OpenAiSse.kt` — SSE streaming; parses `delta.content` **and** reasoning deltas (`reasoning_content` / `reasoning` / `thinking`) into `StreamedTurn.reasoning`.
-- `ai/ProviderCatalog.kt` — provider endpoints. `zyraxon` = built-in proprietary endpoint (`zyraxonai.lovable.app`) — **keep it, do not delete**; it will be enabled later. `speedRank` orders providers fastest-first (Groq 1, Gemini 2, …).
+- `ai/ProviderCatalog.kt` — provider endpoints. `zyraxon` = built-in proprietary endpoint (`zyraxonaix.lovable.app`) — **keep it, do not delete**; it will be enabled later. `speedRank` orders providers fastest-first (Groq 1, Gemini 2, …).
 - `update/Updater.kt` — in-app update (GitHub releases → PackageInstaller). `installPackage(apk, appPackageName)` installs **any** APK; the name is passed only for a self-update.
 - `viewer/DocViewer.kt` + `viewer/PdfPages.kt` — render Word, Excel, PowerPoint, PDF, pictures, Markdown, CSV and code as a page the Preview's WebView can draw. `tools/PreviewBridge.kt` holds `openFile()`, which turns a file into that page and brings the Preview tab forward.
 - The agent's `open_file` tool hands a file to the phone's own viewer through a `FileProvider` link (`in="app"`, the default) or shows it in the Preview (`in="preview"`). `ToolRegistry.resolve()` returns the path the agent asked for — an absolute path outside the workspace is **not** rewritten; the phone's own permissions decide and a refusal is reported as it is.
 - `shell/SystemShell.kt` — Shizuku system shell (uid 2000 / root). `shell/ShizukuBundle.kt` — installs the bundled Shizuku app.
 
-**Links must point somewhere real.** The project's site is `https://zyraxonai.lovable.app`
+**Links must point somewhere real.** The project's site is `https://zyraxonaix.lovable.app`
 and support is the issue tracker at `https://github.com/onelpawarai-X/zyraxon-mobile-ai/issues`.
 A release once shipped `https://zyraxon.dev` in the ZYRAXON OS banner and `os-release`, and that
 domain does not resolve — everyone who followed it reached nothing. Before writing a URL into
@@ -28,7 +28,7 @@ a string, a prompt or an asset, check that it resolves; do not invent a domain t
 **The old `app/src/main/assets/js|css/*` web/PWA layer was deleted** (dead weight for the APK). Only `aura/aura.html` is loaded in a WebView. Do not recreate the JS layer; port anything needed to Kotlin.
 
 ## System prompts — three mode files
-Runtime prompts do **not** ship in the app. They live in the website repository under `mobile-bolt/src/` as exactly eight files: `mode-agent.txt`, `mode-build.txt` and `character-{lover,boyfriend,friend,assistant,cyber,philosopher}.txt`. The app fetches the sealed bundle from `https://zyraxonai.lovable.app/mobile-bolt/manifest.json` on first open (`sealed/PromptStore.kt`), decrypts it, and keeps it under `filesDir/prompts/`. Agent, Build, the on-device model, the cloud agent, live voice and phone-call screening all read one of the two mode contracts — there is no separate cloud, offline or live prompt. Seal with `python3 mobile-bolt/seal.py` in the website repo. Tool access is gated in code per mode (`ToolRegistry.allowed/schemas(mode)`), never by prompt text alone.
+Runtime prompts do **not** ship in the app. They live in the website repository under `mobile-bolt/src/` as exactly eight files: `mode-agent.txt`, `mode-build.txt` and `character-{lover,boyfriend,friend,assistant,cyber,philosopher}.txt`. The app fetches the sealed bundle from `https://zyraxonaix.lovable.app/mobile-bolt/manifest.json` on first open (`sealed/PromptStore.kt`), decrypts it, and keeps it under `filesDir/prompts/`. Agent, Build, the on-device model, the cloud agent, live voice and phone-call screening all read one of the two mode contracts — there is no separate cloud, offline or live prompt. Seal with `python3 mobile-bolt/seal.py` in the website repo. Tool access is gated in code per mode (`ToolRegistry.allowed/schemas(mode)`), never by prompt text alone.
 
 ## System prompt (legacy md) — kept for tests
 
@@ -173,7 +173,7 @@ Add the key in both places, or the emoji fallback path and the vector path disag
 
 - Native Compose only. No WebView JS app.
 - Language: the user speaks Bangla; replies in the user's language, never English unless the user writes English. Code/identifiers/comments stay English.
-- `zyraxonai.lovable.app` stays (built-in proprietary, to be enabled later).
+- `zyraxonaix.lovable.app` stays (built-in proprietary, to be enabled later).
 - MCP tools keep auto-injecting as schemas; the model inspects them itself with `mcp_list`.
 - **No animation may ever be cut or removed.** Performance work must not delete motion; only the boot intro duration and unit-test-only guards may change. The one
   deliberate exception is the **background scene**, removed on the user's own
@@ -327,7 +327,7 @@ authorship on top of the component's text.
 mirror catalogue: `etc/zyrxon/mirrors/*` was inherited from the distribution
 this system was forked from and is deleted on install, because a list of hosts
 nobody maintains is a list of failures waiting to be picked. What replaces it is
-one address, read at runtime from `https://zyraxonai.lovable.app/pkgs/source.json`
+one address, read at runtime from `https://zyraxonaix.lovable.app/pkgs/source.json`
 by `PackageRepo`, so the repository can move without a new APK.
 
 Two rules keep `pkg` able to install:
@@ -511,7 +511,7 @@ is skipped by timestamp, the same way the live REST tail does it.
 ## Cloud transport — everything goes through the ZYRAXON gateway
 
 The app never talks to an upstream host. `CloudClient.CLOUD` is
-`https://zyraxonai.lovable.app/api/oh/v1`, and the website's gateway forwards
+`https://zyraxonaix.lovable.app/api/oh/v1`, and the website's gateway forwards
 from there. Two upstreams sit behind it and they are not interchangeable:
 
 - the **account API** (`/api/oh/v1/*`) creates, lists, reads, deletes and sends;

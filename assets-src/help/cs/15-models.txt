@@ -9,7 +9,7 @@ Použijte tlačítko modelu na panelu zpráv nebo Nastavení → Model & identit
 Nastavení → Model a identita → Na zařízení. Model běží na telefonu, aniž by z něj odcházela žádná data. Soubory jsou velké (stovky MB až několik GB), stahujte je na Wi-Fi. Jsou uvedeny od malých po velké; na telefonu s malou RAM vyberte nejlehčí. Volání nástroje podporují balíčky Gemma a FunctionGemma. Token Hugging Face je pouze pro gated soubory. Načtené modely jsou zapamatovány.
 
 ## Web ZYRAXON
-zyraxonai.lovable.app: vytvořte si účet (e-mail nebo Google), otevřete Nastavení, Klíč API / Přístupový token, vytvořte klíč a vložte jej do aplikace. Bez klíče můžete aplikaci stále používat s modely na zařízení a místními nástroji.
+zyraxonaix.lovable.app: vytvořte si účet (e-mail nebo Google), otevřete Nastavení, Klíč API / Přístupový token, vytvořte klíč a vložte jej do aplikace. Bez klíče můžete aplikaci stále používat s modely na zařízení a místními nástroji.
 
 ## Náklady a data
 Poskytovatelé cloudu vám účtují podle svých vlastních pravidel. Když je zapnuto „Pouze na zařízení“, nic se žádnému poskytovateli neodesílá.
