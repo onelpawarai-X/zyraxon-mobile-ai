@@ -13,7 +13,7 @@ The APK is a **native Jetpack Compose** app. The runtime path is:
 - `app/src/main/java/ai/zyraxon/assistant/ai/ZyraxonAiEngine.kt` — the engine (prompt building, streaming, agentic loop, failover, judge).
 - `ai/ToolRegistry.kt` — the native tool set for the APK (`defs` list + `execute()` dispatch).
 - `ai/OpenAiSse.kt` — SSE streaming; parses `delta.content` **and** reasoning deltas (`reasoning_content` / `reasoning` / `thinking`) into `StreamedTurn.reasoning`.
-- `ai/ProviderCatalog.kt` — provider endpoints. `zyraxon` = built-in proprietary endpoint (`zyraxonai.lovable.app`) — **keep it, do not delete**; it will be enabled later. `speedRank` orders providers fastest-first (Groq 1, Gemini 2, …).
+- `ai/ProviderCatalog.kt` — provider endpoints. `zyraxon` = built-in proprietary endpoint (`zyraxonaix.lovable.app`) — **keep it, do not delete**; it will be enabled later. `speedRank` orders providers fastest-first (Groq 1, Gemini 2, …).
 - `update/Updater.kt` — in-app update (GitHub releases → PackageInstaller). `installPackage(apk, appPackageName)` installs **any** APK; the name is passed only for a self-update.
 - `viewer/DocViewer.kt` + `viewer/PdfPages.kt` — render Word, Excel, PowerPoint, PDF, pictures, Markdown, CSV and code as a page the Preview's WebView can draw. `tools/PreviewBridge.kt` holds `openFile()`, which turns a file into that page and brings the Preview tab forward.
 - The agent's `open_file` tool hands a file to the phone's own viewer through a `FileProvider` link (`in="app"`, the default) or shows it in the Preview (`in="preview"`). `ToolRegistry.resolve()` returns the path the agent asked for — an absolute path outside the workspace is **not** rewritten; the phone's own permissions decide and a refusal is reported as it is.
@@ -173,7 +173,7 @@ Add the key in both places, or the emoji fallback path and the vector path disag
 
 - Native Compose only. No WebView JS app.
 - Language: the user speaks Bangla; replies in the user's language, never English unless the user writes English. Code/identifiers/comments stay English.
-- `zyraxonai.lovable.app` stays (built-in proprietary, to be enabled later).
+- `zyraxonaix.lovable.app` stays (built-in proprietary, to be enabled later).
 - MCP tools keep auto-injecting as schemas; the model inspects them itself with `mcp_list`.
 - **No animation may ever be cut or removed.** Performance work must not delete motion; only the boot intro duration and unit-test-only guards may change. The one
   deliberate exception is the **background scene**, removed on the user's own

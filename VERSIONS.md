@@ -918,7 +918,7 @@ are filled to match `tools-en`, and the translation tooling writes to
 `app/src/main/assets/i18n`, which nothing has read for some time.
 
 The same tooling had a second fault, found while filling the tables: it let the
-translator rewrite a URL. Serbian turned `zyraxonai.lovable.app` into Cyrillic
+translator rewrite a URL. Serbian turned `zyraxonaix.lovable.app` into Cyrillic
 `апп.алл-хандс.дев`, a link that goes nowhere. A URL is now masked through the
 endpoint exactly like a `{N}` placeholder, so it comes back as it went out.
 

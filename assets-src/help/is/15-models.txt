@@ -9,7 +9,7 @@ Notaðu líkanhnappinn á skilaboðastikunni eða Stillingar → Gerð og auðke
 Stillingar → Gerð og auðkenni → Í tæki. Líkanið keyrir á símanum án þess að gögn fara úr honum. Skrár eru stórar (hundruð MB til nokkurra GB), svo hlaðið niður á Wi-Fi. Þeir eru skráðir smáir til stórir; á síma með lítið vinnsluminni veldu það léttasta. Verkfærasímtöl eru studd af Gemma og FunctionGemma búntum. Hugging Face tákn er aðeins fyrir hliðaðar skrár. Hlaðin módel er minnst.
 
 ## Vefsíðan ZYRAXON
-zyraxonai.lovable.app: búðu til reikning (tölvupóstur eða Google), opnaðu Stillingar, API lykil / aðgangslykil, búðu til lykil og límdu hann í appið. Án lykils geturðu samt notað appið með gerðum í tækinu og staðbundnum verkfærum.
+zyraxonaix.lovable.app: búðu til reikning (tölvupóstur eða Google), opnaðu Stillingar, API lykil / aðgangslykil, búðu til lykil og límdu hann í appið. Án lykils geturðu samt notað appið með gerðum í tækinu og staðbundnum verkfærum.
 
 ## Kostnaður og gögn
 Skýjaveitendur rukka þig samkvæmt eigin reglum. Þegar kveikt er á „On-device only“ er ekkert sent til neins veitanda.

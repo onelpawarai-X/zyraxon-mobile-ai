@@ -2254,7 +2254,7 @@ fun SettingsSheet(
                         // Without it a returning user who lost the key has nowhere
                         // to look inside the app.
                         Text(
-                            t("নিচের বোতামে চাপ দিয়ে zyraxonai.lovable.app সাইটে যান। সেখানে একাউন্ট খুলে সেটিংসের API Key / Access Token অংশ থেকে নতুন কী তৈরি করে এখানে বসান।"),
+                            t("নিচের বোতামে চাপ দিয়ে zyraxonaix.lovable.app সাইটে যান। সেখানে একাউন্ট খুলে সেটিংসের API Key / Access Token অংশ থেকে নতুন কী তৈরি করে এখানে বসান।"),
                             color = Glass.textMuted, fontSize = 11.5.sp, lineHeight = 17.sp
                         )
                         Spacer(modifier = Modifier.height(6.dp))
@@ -2275,7 +2275,7 @@ fun SettingsSheet(
                         ) {
                             Icon(Icons.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(t("ওয়েবসাইট খুলুন — zyraxonai.lovable.app"), fontSize = 12.sp)
+                            Text(t("ওয়েবসাইট খুলুন — zyraxonaix.lovable.app"), fontSize = 12.sp)
                         }
                         Spacer(modifier = Modifier.height(10.dp))
 

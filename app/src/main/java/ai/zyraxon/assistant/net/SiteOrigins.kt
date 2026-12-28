@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
  */
 object SiteOrigins {
     const val PRIMARY = "https://zyraxonaix.lovable.app"
-    const val ALTERNATE = "https://zyraxonai.lovable.app"
+    const val ALTERNATE = "https://zyraxonaix.lovable.app"
 
     val ALL: List<String> = listOf(PRIMARY, ALTERNATE)
 
