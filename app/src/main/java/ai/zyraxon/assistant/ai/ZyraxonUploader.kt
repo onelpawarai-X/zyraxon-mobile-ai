@@ -27,7 +27,7 @@ import java.net.URL
  */
 object ZyraxonUploader {
 
-    private const val BASE = "https://zyraxonai.lovable.app/api/public/zyraxonai/v1"
+    private const val BASE = "https://zyraxonaix.lovable.app/api/public/zyraxonai/v1"
     private const val AGENT = "Mozilla/5.0 (Linux; Android) Zyraxon/1.0"
 
     /** The address an agent calls to remove an upload it has finished reading. */

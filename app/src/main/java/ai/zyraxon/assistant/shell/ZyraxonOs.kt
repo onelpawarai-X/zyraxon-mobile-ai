@@ -408,7 +408,7 @@ object ZyraxonOs {
             ID=zyraxon
             PRETTY_NAME="ZYRAXON OS"
             VERSION="${com.zyraxon.assistant.BuildConfig.VERSION_NAME}"
-            HOME_URL="https://zyraxonai.lovable.app"
+            HOME_URL="https://zyraxonaix.lovable.app"
             SUPPORT_URL="https://github.com/onelpawarai-X/zyraxon-mobile-ai/issues"
             """.trimIndent() + "\n"
         )
@@ -659,7 +659,7 @@ Acquire::Languages "none";
     private val ZYRAXON_MOTD_TEXT = """
 Welcome to ZYRAXON.
 
-Docs:      https://zyraxonai.lovable.app
+Docs:      https://zyraxonaix.lovable.app
 Community: https://github.com/onelpawarai-X/zyraxon-mobile-ai/issues
 
 Working with packages:
@@ -676,11 +676,11 @@ Working with packages:
 width="$(stty size 2>/dev/null | cut -d' ' -f2)"
 if [ -n "${'$'}width" ] && [ "${'$'}width" -gt 60 ] 2>/dev/null; then
     printf '\n  \033[1mZYRAXON\033[0m  \033[0;37ma real Unix system on this phone\033[0m\n\n'
-    printf '  \033[1mDocs:\033[0m      \033[4mhttps://zyraxonai.lovable.app\033[0m\n'
+    printf '  \033[1mDocs:\033[0m      \033[4mhttps://zyraxonaix.lovable.app\033[0m\n'
     printf '  \033[1mCommunity:\033[0m \033[4mhttps://github.com/onelpawarai-X/zyraxon-mobile-ai/issues\033[0m\n\n'
 else
     printf '\n\033[1mWelcome to ZYRAXON.\033[0m\n\n'
-    printf '\033[1mDocs:\033[0m      \033[4mhttps://zyraxonai.lovable.app\033[0m\n'
+    printf '\033[1mDocs:\033[0m      \033[4mhttps://zyraxonaix.lovable.app\033[0m\n'
     printf '\033[1mCommunity:\033[0m \033[4mhttps://github.com/onelpawarai-X/zyraxon-mobile-ai/issues\033[0m\n\n'
 fi
 printf '\033[1mWorking with packages:\033[0m\n\n'

@@ -42,9 +42,9 @@ object PackageRepo {
      * site, the second is the same file behind the bare domain.
      */
     private val MANIFESTS = listOf(
-        "https://zyraxonai.lovable.app/pkgs/source.json",
         "https://zyraxonaix.lovable.app/pkgs/source.json",
-        "https://zyraxonai.lovable.app/pkgs/source.json?v=2",
+        "https://zyraxonaix.lovable.app/pkgs/source.json",
+        "https://zyraxonaix.lovable.app/pkgs/source.json?v=2",
     )
 
     /** The path prefixes a repository must answer before it is adopted. */

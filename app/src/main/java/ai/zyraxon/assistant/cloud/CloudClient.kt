@@ -65,7 +65,7 @@ class CloudClient(
          * or shown to the user. The per-conversation agent server the gateway
          * hands back lives under `<this base>/../agent`.
          */
-        const val CLOUD = "https://zyraxonai.lovable.app/api/oh/v1"
+        const val CLOUD = "https://zyraxonaix.lovable.app/api/oh/v1"
 
         /** Methods OkHttp requires a body on, even when there is nothing to say. */
         private val BODIED_METHODS = setOf("POST", "PUT", "PATCH")
