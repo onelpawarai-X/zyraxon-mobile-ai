@@ -155,7 +155,12 @@ class Updater(private val context: Context) {
                 readRelease(candidate, abis)?.let { return@runCatching it }
             }
             readRelease(githubUrl, abis)?.let { return@runCatching it }
-            // Both answered and neither carried a newer release.
+            // api.github.com refuses a shared carrier address with 403 often enough
+            // that a phone was told "no update" while one was published. The release
+            // page needs no quota: its own URL names the tag, and the release job
+            // names the assets by that tag, so both are read from it.
+            readReleasePage(abiName())?.let { return@runCatching it }
+            // Every feed answered and none carried a newer release.
             null
         }
     }
@@ -175,6 +180,37 @@ class Updater(private val context: Context) {
             val release = parseLatest(response.body?.string().orEmpty(), abis) ?: return@use null
             if (release.version > currentVersion) release else null
         }
+    }
+
+    /**
+     * The newest release read from the release page itself, or null.
+     *
+     * `github.com/<repo>/releases/latest` redirects to `/releases/tag/<tag>`, so the
+     * tag is the last path segment of the answer's own URL. The assets are named
+     * `ZYRAXON-<tag>-<abi>.apk` by the release job, which is what makes the download
+     * URL derivable without the API. A missing size is fine: the download only
+     * checks a size that was declared.
+     */
+    private fun readReleasePage(abi: String): UpdateRelease? {
+        val request = Request.Builder()
+            .url("https://github.com/$REPO/releases/latest")
+            .header("User-Agent", "ZYRAXON-Android")
+            .build()
+        val tag = client.newCall(request).execute().use { response ->
+            val segment = response.request.url.pathSegments.lastOrNull { it.isNotBlank() }
+            segment?.takeIf { it != "latest" && it.startsWith("v") }
+        } ?: return null
+
+        val version = Version.parse(tag) ?: return null
+        if (version <= currentVersion) return null
+
+        val name = "ZYRAXON-$tag-$abi.apk"
+        return UpdateRelease(
+            tag = tag,
+            version = version,
+            notes = "",
+            apk = ReleaseAsset(name, "https://github.com/$REPO/releases/download/$tag/$name", 0)
+        )
     }
 
     /**
