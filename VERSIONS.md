@@ -130,6 +130,7 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 | `6.25.14` | `76` | 2026-12-23 | ✅ published | The cotton look is replaced by one premium matte surface with an ultra-fine, seamless micro-grain in Light, Dark and Horror, and true glass panes, bubbles and buttons on top of it |
 | `6.25.15` | `77` | 2026-12-24 | ✅ published | One agent on three surfaces: a shared suffix, chat blocks that draw on the phone (charts, maths, graphs, proofs, decisions) and the skill library for every design task |
 | `6.25.16` | `78` | 2026-12-26 | ✅ published | ZYRAXON Neural and Pulse answer with no key at all, the eight premium models wait for a key, and the prompt bundle downloads in one request that survives a refusal |
+| `6.25.17` | `79` | 2026-12-28 | ✅ published | The update check survives a rate-limited API: the release page itself is the last feed, so a phone on a shared carrier address is still offered a new build |
 
 > **What is the next version?** — the row below the last ✅ row, and nothing
 > else. With `6.25.6` published the next is `6.25.7` — the last published number
@@ -145,6 +146,15 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 Every section heading below must stay in the exact form `## vX.Y.Z` — the release
 workflow (`scripts/release-notes.sh`) finds the notes by that heading. The notes
 themselves are written in English, because they are the release body.
+
+## v6.25.17
+
+# ZYRAXON v6.25.17 — The update check no longer gives up
+
+An installed phone could sit on an old build with no update offered: the site
+feed and `api.github.com` both refuse a shared carrier address, and the check
+read that as "up to date". The release page is now the last feed — it needs no
+quota, names its own tag, and the release job names the assets by that tag.
 
 ## v6.25.16
 
