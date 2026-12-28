@@ -151,7 +151,9 @@ class Updater(private val context: Context) {
             val abis = Build.SUPPORTED_ABIS.toList()
             // The site first. A blank body or a parse that yields nothing is not
             // an error to report — it is a reason to ask GitHub instead.
-            readRelease(feedUrl(abiName()), abis)?.let { return@runCatching it }
+            for (candidate in ai.zyraxon.assistant.net.SiteOrigins.candidates(feedUrl(abiName()))) {
+                readRelease(candidate, abis)?.let { return@runCatching it }
+            }
             readRelease(githubUrl, abis)?.let { return@runCatching it }
             // Both answered and neither carried a newer release.
             null

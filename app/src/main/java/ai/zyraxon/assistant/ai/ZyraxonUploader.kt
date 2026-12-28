@@ -6,6 +6,7 @@ package ai.zyraxon.assistant.ai
 
 import android.content.Context
 import android.provider.Settings
+import ai.zyraxon.assistant.net.SiteOrigins
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
@@ -105,13 +106,22 @@ object ZyraxonUploader {
     }
 
     private fun init(deviceId: String, name: String, mime: String, size: Long): JSONObject? {
+        // The site answers on two hosts; the other is tried when the first cannot
+        // take the upload at all, so a retired deployment is not a lost file.
+        for (candidate in SiteOrigins.candidates("$BASE/upload/init")) {
+            initOn(candidate, deviceId, name, mime, size)?.let { return it }
+        }
+        return null
+    }
+
+    private fun initOn(url: String, deviceId: String, name: String, mime: String, size: Long): JSONObject? {
         val body = JSONObject()
             .put("device_id", deviceId)
             .put("name", name)
             .put("mime", mime)
             .put("size", size)
         return runCatching {
-            val conn = (URL("$BASE/upload/init").openConnection() as HttpURLConnection).apply {
+            val conn = (URL(url).openConnection() as HttpURLConnection).apply {
                 requestMethod = "POST"
                 doOutput = true
                 connectTimeout = 12_000
@@ -149,8 +159,15 @@ object ZyraxonUploader {
         }
     }.getOrDefault(false)
 
-    private fun complete(id: String): Boolean = runCatching {
-        val conn = (URL("$BASE/upload/complete").openConnection() as HttpURLConnection).apply {
+    private fun complete(id: String): Boolean {
+        for (candidate in SiteOrigins.candidates("$BASE/upload/complete")) {
+            if (completeOn(candidate, id)) return true
+        }
+        return false
+    }
+
+    private fun completeOn(url: String, id: String): Boolean = runCatching {
+        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             doOutput = true
             connectTimeout = 12_000

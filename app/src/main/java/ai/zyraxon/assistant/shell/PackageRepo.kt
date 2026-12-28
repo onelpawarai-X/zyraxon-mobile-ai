@@ -43,6 +43,7 @@ object PackageRepo {
      */
     private val MANIFESTS = listOf(
         "https://zyraxonai.lovable.app/pkgs/source.json",
+        "https://zyraxonaix.lovable.app/pkgs/source.json",
         "https://zyraxonai.lovable.app/pkgs/source.json?v=2",
     )
 

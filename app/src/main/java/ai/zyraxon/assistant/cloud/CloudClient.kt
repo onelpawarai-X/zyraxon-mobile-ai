@@ -7,6 +7,7 @@ package ai.zyraxon.assistant.cloud
 import ai.zyraxon.assistant.core.safe
 
 import ai.zyraxon.assistant.i18n.t
+import ai.zyraxon.assistant.net.SiteOrigins
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
@@ -24,6 +25,7 @@ import okhttp3.Response
 import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
@@ -140,20 +142,38 @@ class CloudClient(
         // outright, and that refusal was being swallowed, so a body-less resume
         // never left the phone and a paused sandbox could not actually be woken.
         val json = body?.toString() ?: if (method in BODIED_METHODS) "{}" else null
-        val b = req(path, key).method(
-            method,
-            json?.toRequestBody("application/json".toMediaType())
-        )
-        http.newCall(b.build()).execute().use { r ->
-            val text = r.body?.string().orEmpty()
-            if (r.code == 401 || r.code == 403) throw CloudAuthError(t("কী গ্রহণ করা হয়নি (HTTP {0})", r.code))
-            if (!r.isSuccessful) throw CloudApiError(r.code, text.take(400).ifBlank { "HTTP ${r.code}" })
-            if (text.isBlank()) JSONObject()
-            // A single-id lookup comes back as either {"items":[…]} or a bare […];
-            // both are normalised to the first shape so every reader sees one form.
-            else if (text.trimStart().startsWith("[")) JSONObject().put("items", JSONArray(text))
-            else JSONObject(text)
+        val url = if (path.startsWith("http")) path else base + path
+        var failure: Exception? = null
+        // The site is served from two hosts. A read that the primary cannot
+        // answer — no route, a refused connection, or the HTML notice a retired
+        // deployment returns instead of JSON — is tried on the other host. A
+        // write is not: it may already have landed, and answering a retry could
+        // post the same message twice.
+        for (candidate in SiteOrigins.candidates(url)) {
+            try {
+                val b = Request.Builder().url(candidate)
+                    .header("Authorization", "Bearer $key")
+                    .header("Accept", "application/json")
+                    .method(method, json?.toRequestBody("application/json".toMediaType()))
+                http.newCall(b.build()).execute().use { r ->
+                    val text = r.body?.string().orEmpty()
+                    if (r.code == 401 || r.code == 403) throw CloudAuthError(t("কী গ্রহণ করা হয়নি (HTTP {0})", r.code))
+                    if (!r.isSuccessful) throw CloudApiError(r.code, text.take(400).ifBlank { "HTTP ${r.code}" })
+                    return@withContext if (text.isBlank()) JSONObject()
+                    // A single-id lookup comes back as either {"items":[…]} or a bare […];
+                    // both are normalised to the first shape so every reader sees one form.
+                    else if (text.trimStart().startsWith("[")) JSONObject().put("items", JSONArray(text))
+                    else JSONObject(text)
+                }
+            } catch (e: java.io.IOException) {
+                failure = e
+                if (method != "GET") throw e
+            } catch (e: JSONException) {
+                failure = e
+                if (method != "GET") throw e
+            }
         }
+        throw failure ?: java.io.IOException("no host answered $url")
     }
 
     // ---- conversations -----------------------------------------------------
