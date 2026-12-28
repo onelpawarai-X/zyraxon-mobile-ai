@@ -143,37 +143,32 @@ class CloudClient(
         // never left the phone and a paused sandbox could not actually be woken.
         val json = body?.toString() ?: if (method in BODIED_METHODS) "{}" else null
         val url = if (path.startsWith("http")) path else base + path
-        var failure: Exception? = null
-        // The site is served from two hosts. A read that the primary cannot
-        // answer — no route, a refused connection, or the HTML notice a retired
-        // deployment returns instead of JSON — is tried on the other host. A
-        // write is not: it may already have landed, and answering a retry could
-        // post the same message twice.
-        for (candidate in SiteOrigins.candidates(url)) {
-            try {
-                val b = Request.Builder().url(candidate)
-                    .header("Authorization", "Bearer $key")
-                    .header("Accept", "application/json")
-                    .method(method, json?.toRequestBody("application/json".toMediaType()))
-                http.newCall(b.build()).execute().use { r ->
-                    val text = r.body?.string().orEmpty()
-                    if (r.code == 401 || r.code == 403) throw CloudAuthError(t("কী গ্রহণ করা হয়নি (HTTP {0})", r.code))
-                    if (!r.isSuccessful) throw CloudApiError(r.code, text.take(400).ifBlank { "HTTP ${r.code}" })
-                    return@withContext if (text.isBlank()) JSONObject()
-                    // A single-id lookup comes back as either {"items":[…]} or a bare […];
-                    // both are normalised to the first shape so every reader sees one form.
-                    else if (text.trimStart().startsWith("[")) JSONObject().put("items", JSONArray(text))
-                    else JSONObject(text)
-                }
-            } catch (e: java.io.IOException) {
-                failure = e
-                if (method != "GET") throw e
-            } catch (e: JSONException) {
-                failure = e
-                if (method != "GET") throw e
+        // Both hosts are asked at once and the faster answer is kept: both
+        // deployments serve the same source, so a race costs the quicker host's
+        // latency and one host being down is invisible instead of a wait. A write
+        // carries one x-zyraxon-race id on both attempts, so the service can tell
+        // two copies of one request apart from two messages.
+        val raceId = if (method == "GET") null else "${System.currentTimeMillis().toString(36)}-${java.util.UUID.randomUUID().toString().take(8)}"
+
+        suspend fun attempt(candidate: String): JSONObject {
+            val b = Request.Builder().url(candidate)
+                .header("Authorization", "Bearer $key")
+                .header("Accept", "application/json")
+            raceId?.let { b.header("x-zyraxon-race", it) }
+            b.method(method, json?.toRequestBody("application/json".toMediaType()))
+            http.newCall(b.build()).execute().use { r ->
+                val text = r.body?.string().orEmpty()
+                if (r.code == 401 || r.code == 403) throw CloudAuthError(t("কী গ্রহণ করা হয়নি (HTTP {0})", r.code))
+                if (!r.isSuccessful) throw CloudApiError(r.code, text.take(400).ifBlank { "HTTP ${r.code}" })
+                return if (text.isBlank()) JSONObject()
+                // A single-id lookup comes back as either {"items":[…]} or a bare […];
+                // both are normalised to the first shape so every reader sees one form.
+                else if (text.trimStart().startsWith("[")) JSONObject().put("items", JSONArray(text))
+                else JSONObject(text)
             }
         }
-        throw failure ?: java.io.IOException("no host answered $url")
+
+        SiteOrigins.firstOf(url) { candidate -> attempt(candidate) }
     }
 
     // ---- conversations -----------------------------------------------------

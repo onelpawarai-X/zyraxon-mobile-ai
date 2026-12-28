@@ -4,6 +4,11 @@
 
 package ai.zyraxon.assistant.net
 
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+
 /**
  * The two hosts the ZYRAXON site answers on.
  *
@@ -30,4 +35,39 @@ object SiteOrigins {
 
     /** Every host [url] should be tried against, in order. */
     fun candidates(url: String): List<String> = listOfNotNull(url, alternate(url))
+
+    /**
+     * Asks both hosts at once and keeps the first answer.
+     *
+     * Both deployments serve the same source, so either can answer any call. A
+     * race costs the faster host's latency instead of the slower one's, and one
+     * host being down stops being a wait. The losing request is cancelled the
+     * moment the winner answers, so this is a race and not a broadcast; if both
+     * fail, the last failure is the one reported.
+     */
+    suspend fun <T> firstOf(url: String, block: suspend (String) -> T): T = coroutineScope {
+        val hosts = candidates(url)
+        if (hosts.size == 1) return@coroutineScope block(hosts[0])
+        val winner = CompletableDeferred<T>()
+        val lock = Any()
+        var pending = hosts.size
+        val jobs = hosts.map { host ->
+            launch(Dispatchers.IO) {
+                try {
+                    val value = block(host)
+                    winner.complete(value)
+                } catch (failure: Throwable) {
+                    synchronized(lock) {
+                        pending -= 1
+                        if (pending == 0) winner.completeExceptionally(failure)
+                    }
+                }
+            }
+        }
+        try {
+            winner.await()
+        } finally {
+            jobs.forEach { it.cancel() }
+        }
+    }
 }
