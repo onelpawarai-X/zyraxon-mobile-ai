@@ -111,7 +111,7 @@ Security issues: see [SECURITY.md](SECURITY.md).
 
 ## Built by
 
-**ZYRAXON LAB** — this agent was built by our own team, from start to finish.
+**ZYRAXON AI Ltd., Bangladesh** — this agent was built by our own team, from start to finish.
 
 **[zyraxon-group-x.lovable.app](https://zyraxon-group-x.lovable.app/)**
 
@@ -119,5 +119,6 @@ Security issues: see [SECURITY.md](SECURITY.md).
 
 <p align="center">
   <b>ZYRAXON</b> — the most capable AI agent on your phone.<br/>
-  <sub>© ZYRAXON LAB</sub>
+  <sub>© 2026 ZYRAXON AI Ltd. All rights reserved.</sub><br/>
+  <sub>ZYRAXON AI Ltd. · ZYRAXON Lab Limited · ZYRAXON Technologies Ltd.</sub>
 </p>

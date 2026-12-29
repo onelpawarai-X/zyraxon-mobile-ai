@@ -69,7 +69,7 @@ APK-এর পাশে sha256 দেওয়া থাকে — ইনস্�
 
 ## তৈরি করেছে
 
-**ZYRAXON LAB** — এই এজেন্টটি আমাদের নিজস্ব টিম তৈরি করেছে, শুরু থেকে শেষ পর্যন্ত।
+**ZYRAXON AI Ltd., Bangladesh** — এই এজেন্টটি আমাদের নিজস্ব টিম তৈরি করেছে, শুরু থেকে শেষ পর্যন্ত।
 
 **[zyraxon-group-x.lovable.app](https://zyraxon-group-x.lovable.app/)**
 
@@ -77,5 +77,6 @@ APK-এর পাশে sha256 দেওয়া থাকে — ইনস্�
 
 <p align="center">
   <b>ZYRAXON</b> — আপনার ফোনে বিশ্বের সবচেয়ে ক্ষমতাধর AI এজেন্ট।<br/>
-  <sub>© ZYRAXON LAB</sub>
+  <sub>© 2026 ZYRAXON AI Ltd. All rights reserved.</sub><br/>
+  <sub>ZYRAXON AI Ltd. · ZYRAXON Lab Limited · ZYRAXON Technologies Ltd.</sub>
 </p>

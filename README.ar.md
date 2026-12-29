@@ -65,7 +65,7 @@ ZYRAXON ليس مجرد تطبيق دردشة — إنه وكيل كامل في 
 
 ## من صنعه
 
-**ZYRAXON LAB** — هذا الوكيل من صنع فريقنا الخاص، من البداية إلى النهاية.
+**ZYRAXON AI Ltd., Bangladesh** — هذا الوكيل من صنع فريقنا الخاص، من البداية إلى النهاية.
 
 **[zyraxon-group-x.lovable.app](https://zyraxon-group-x.lovable.app/)**
 
@@ -73,5 +73,6 @@ ZYRAXON ليس مجرد تطبيق دردشة — إنه وكيل كامل في 
 
 <p align="center">
   <b>ZYRAXON</b> — أقدر وكيل ذكاء اصطناعي على هاتفك.<br/>
-  <sub>© ZYRAXON LAB</sub>
+  <sub>© 2026 ZYRAXON AI Ltd. All rights reserved.</sub><br/>
+  <sub>ZYRAXON AI Ltd. · ZYRAXON Lab Limited · ZYRAXON Technologies Ltd.</sub>
 </p>

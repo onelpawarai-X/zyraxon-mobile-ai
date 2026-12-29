@@ -65,7 +65,7 @@ APK 旁附带 sha256——安装前请核对。
 
 ## 开发者
 
-**ZYRAXON LAB**——这个智能体由我们自己的团队从零到一打造。
+**ZYRAXON AI Ltd., Bangladesh**——这个智能体由我们自己的团队从零到一打造。
 
 **[zyraxon-group-x.lovable.app](https://zyraxon-group-x.lovable.app/)**
 
@@ -73,5 +73,6 @@ APK 旁附带 sha256——安装前请核对。
 
 <p align="center">
   <b>ZYRAXON</b> — 你手机里最强大的 AI 智能体。<br/>
-  <sub>© ZYRAXON LAB</sub>
+  <sub>© 2026 ZYRAXON AI Ltd. All rights reserved.</sub><br/>
+  <sub>ZYRAXON AI Ltd. · ZYRAXON Lab Limited · ZYRAXON Technologies Ltd.</sub>
 </p>
