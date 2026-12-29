@@ -131,6 +131,7 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 | `6.25.15` | `77` | 2026-12-24 | ✅ published | One agent on three surfaces: a shared suffix, chat blocks that draw on the phone (charts, maths, graphs, proofs, decisions) and the skill library for every design task |
 | `6.25.16` | `78` | 2026-12-26 | ✅ published | ZYRAXON Neural and Pulse answer with no key at all, the eight premium models wait for a key, and the prompt bundle downloads in one request that survives a refusal |
 | `6.25.17` | `79` | 2026-12-28 | ✅ published | The update check survives a rate-limited API: the release page itself is the last feed, so a phone on a shared carrier address is still offered a new build |
+| `6.25.18` | `80` | 2026-12-29 | ⏳ next | Every request goes to the live host: 6.25.17 still called `zyraxonai.lovable.app`, which Lovable took down and blocked, so the free models could not answer on a phone |
 
 > **What is the next version?** — the row below the last ✅ row, and nothing
 > else. With `6.25.6` published the next is `6.25.7` — the last published number
@@ -146,6 +147,18 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 Every section heading below must stay in the exact form `## vX.Y.Z` — the release
 workflow (`scripts/release-notes.sh`) finds the notes by that heading. The notes
 themselves are written in English, because they are the release body.
+
+## v6.25.18
+
+**Date:** 2026-12-29 · **versionCode:** 80 · **Native engine:** v3.3.0
+
+# ZYRAXON v6.25.18 — The app calls the host that is still there
+
+The free models stopped answering on the phone while the website's own helper kept
+working. The cause was the address, not the models: `ProviderCatalog` named
+`zyraxonai.lovable.app`, which Lovable took down and blocked, so every request went
+to a host that no longer answers. Every URL in the app now reads
+`zyraxonaix.lovable.app`.
 
 ## v6.25.17
 
