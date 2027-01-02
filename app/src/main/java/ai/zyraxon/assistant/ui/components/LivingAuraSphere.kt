@@ -99,7 +99,7 @@ private val DotX = FloatArray(DOT_COUNT)
 private val DotY = FloatArray(DOT_COUNT)
 private val DotZ = FloatArray(DOT_COUNT)
 
-private const val DOT_COUNT = 380
+private const val DOT_COUNT = 1100
 
 private val dotsReady: Boolean = run {
     val golden = PI * (3.0 - sqrt(5.0))
@@ -170,16 +170,16 @@ fun LivingAuraSphere(
 
     Box(
         modifier = modifier
-            .size(260.dp)
+            .size(300.dp)
             .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {
                 Glass.vibrate(context, 22)
                 onClick()
             },
         contentAlignment = Alignment.Center
     ) {
-        Canvas(modifier = Modifier.size(260.dp)) {
+        Canvas(modifier = Modifier.size(300.dp)) {
             val c = Offset(size.width / 2f, size.height / 2f)
-            val orbR = (size.width / 2f) * 0.50f * breath * (1f + level * 0.07f)
+            val orbR = (size.width / 2f) * 0.54f * breath * (1f + level * 0.07f)
             val isLight = Glass.mode == ZyThemeMode.LIGHT
 
             // 1. Ambient glow, wide and soft.
@@ -238,9 +238,9 @@ fun LivingAuraSphere(
                 val z2 = y * st + z1 * ct
                 if (z2 < -0.04f) continue
                 val depth = (z2 + 1f) / 2f
-                val rad = (0.55f + 1.55f * depth).dp.toPx()
+                val rad = (0.50f + 1.45f * depth).dp.toPx()
                 drawCircle(
-                    color = look.dot.copy(alpha = (0.10f + 0.58f * depth) * (if (isLight) 0.85f else 1f)),
+                    color = look.dot.copy(alpha = (0.16f + 0.74f * depth) * (if (isLight) 0.90f else 1f)),
                     radius = rad,
                     center = Offset(c.x + x1 * sphereR, c.y + y2 * sphereR)
                 )

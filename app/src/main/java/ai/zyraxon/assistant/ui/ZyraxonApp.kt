@@ -124,12 +124,12 @@ fun ZyraxonApp(viewModel: ZyraxonViewModel) {
             // The middle: the person (or aura) always fills it; a panel opens over it as glass.
             Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp)) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    // Light and dark never show the eye-style auras or blood red; the
+                    // Light and dark show the orb, but never the eye-style auras or blood red; the
                     // horror look keeps whatever the user picked. Under other panels the
                     // aura stays alive (voice and mouth keep moving) but invisible, so
                     // the chat is a clean surface.
                     val calm = !Glass.isHorror
-                    val shownStyle = if (calm && (auraStyle == "orb" || auraStyle == "swarm" || auraStyle == "crown" ||
+                    val shownStyle = if (calm && (auraStyle == "swarm" || auraStyle == "crown" ||
                             auraStyle !in ai.zyraxon.assistant.ui.components.AuraStyleIds)) "twin" else auraStyle
                     val shownHue = if (calm && auraHue == 325) 255 else auraHue
                     Box(

@@ -110,6 +110,14 @@ fun CodeWorkspace(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
             busy = false; tick++
         }
     }
+    fun securityScan() {
+        busy = true
+        scope.launch {
+            val r = withContext(Dispatchers.IO) { ai.zyraxon.assistant.tools.ProjectScan.run(root) }
+            log += ai.zyraxon.assistant.tools.ProjectScan.report(r)
+            busy = false
+        }
+    }
     fun tool(name: String, args: JSONObject) {
         busy = true
         scope.launch {
@@ -145,7 +153,8 @@ fun CodeWorkspace(vm: ZyraxonViewModel, modifier: Modifier = Modifier) {
                         Triple(t("ব্রাঞ্চ"), AppIcons.hub) { dialog = "branch" },
                         Triple("Pull Request", AppIcons.handshake) { dialog = "pr" },
                         Triple("GitHub Actions", AppIcons.bolt) { dialog = "actions" },
-                        Triple(t("টোকেন"), AppIcons.key) { dialog = "token" }
+                        Triple(t("টোকেন"), AppIcons.key) { dialog = "token" },
+                        Triple(t("সিকিউরিটি স্ক্যান"), AppIcons.shield) { securityScan() }
                     )
                     items.forEach { (label, icon, action) ->
                         DropdownMenuItem(
