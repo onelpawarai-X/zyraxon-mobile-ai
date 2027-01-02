@@ -131,7 +131,8 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 | `6.25.15` | `77` | 2026-12-24 | ✅ published | One agent on three surfaces: a shared suffix, chat blocks that draw on the phone (charts, maths, graphs, proofs, decisions) and the skill library for every design task |
 | `6.25.16` | `78` | 2026-12-26 | ✅ published | ZYRAXON Neural and Pulse answer with no key at all, the eight premium models wait for a key, and the prompt bundle downloads in one request that survives a refusal |
 | `6.25.17` | `79` | 2026-12-28 | ✅ published | The update check survives a rate-limited API: the release page itself is the last feed, so a phone on a shared carrier address is still offered a new build |
-| `6.25.18` | `80` | 2026-12-29 | ⏳ next | Every request goes to the live host: 6.25.17 still called `zyraxonai.lovable.app`, which Lovable took down and blocked, so the free models could not answer on a phone |
+| `6.25.18` | `80` | 2026-12-29 | ✅ published | Every request goes to the live host: 6.25.17 still called `zyraxonai.lovable.app`, which Lovable took down and blocked, so the free models could not answer on a phone |
+| `6.25.19` | `81` | 2027-01-02 | ⏳ next | The round aura orb in every theme and denser, Bangla numbers and money read aloud in Bangla, a security scan in the code workspace, and sharper read / find / grep file tools |
 
 > **What is the next version?** — the row below the last ✅ row, and nothing
 > else. With `6.25.6` published the next is `6.25.7` — the last published number
@@ -147,6 +148,19 @@ Status: **✅ published** · **🟡 ready (not yet published)** · **🔜 planne
 Every section heading below must stay in the exact form `## vX.Y.Z` — the release
 workflow (`scripts/release-notes.sh`) finds the notes by that heading. The notes
 themselves are written in English, because they are the release body.
+
+## v6.25.19
+
+**Date:** 2027-01-02 · **versionCode:** 81 · **Native engine:** v3.3.0
+
+# ZYRAXON v6.25.19 — One orb in every theme, and sharper file tools
+
+- **The aura orb everywhere.** The round, slowly turning orb is now shown in Light and Dark as well as Horror. It is denser (1,100 dots instead of 380) and a little larger.
+- **Bangla voice.** Numbers, taka and dollar amounts, percentages and common acronyms (AI, API, APK, OTP…) inside Bangla sentences are now read aloud in Bangla. English sentences are untouched.
+- **Security scan.** The code workspace has a new Git-menu entry that scans the project for hard-coded keys and tokens, `.env` files, `eval` and unsafe HTML. Snippets are masked; nothing is changed.
+- **Sharper file tools.** `read_file` gets `tail`, `numbered` and a continue hint, and reports binary files instead of dumping them. `find_files` understands `src/**/*.kt`, skips `.git` / `node_modules` / build folders, and returns newest first with size and age. `grep_files` adds `glob`, `context`, `files_only`, `max_results`, skips binary files and reports bad regexes.
+- **Safer cloud blocks.** The WebView that draws cloud blocks can no longer open local files or navigate to another site.
+- Full automation is unchanged.
 
 ## v6.25.18
 

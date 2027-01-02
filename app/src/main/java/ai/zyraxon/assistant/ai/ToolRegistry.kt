@@ -392,18 +392,21 @@ object ToolRegistry {
             .put("parameters", S(JSONObject().put("path", str()).put("content", str()).put("find", str()).put("replace", str())
                 .put("all", bool()).put("append", bool()), listOf("path"))),
         "read_file" to JSONObject()
-            .put("description", "Read a file. An optional line range is allowed.")
-            .put("parameters", S(JSONObject().put("path", str()).put("from_line", num()).put("to_line", num()), listOf("path"))),
+            .put("description", "Read a file. Optional: a line range (`from_line`/`to_line`), the last N lines (`tail`), or `numbered` to prefix each line with its number so an edit can point at exact lines. Large files are cut with a note saying how many lines remain; binary files are reported, not dumped.")
+            .put("parameters", S(JSONObject().put("path", str()).put("from_line", num()).put("to_line", num())
+                .put("tail", num()).put("numbered", bool()), listOf("path"))),
         "list_dir" to JSONObject()
             .put("description", "List the files and folders inside a directory.")
             .put("parameters", S(JSONObject().put("path", str()), emptyList())),
         "find_files" to JSONObject()
-            .put("description", "Find files by name pattern, for example **/*.js or *.md.")
-            .put("parameters", S(JSONObject().put("path", str()).put("pattern", str()), listOf("pattern"))),
+            .put("description", "Find files by name pattern, for example **/*.js or *.md or src/**/*.kt. Skips .git, node_modules and build folders. Newest first, with size and age. Optional: `type` (file, dir or any), `changed_within_minutes`, `max_results`.")
+            .put("parameters", S(JSONObject().put("path", str()).put("pattern", str()).put("type", str())
+                .put("changed_within_minutes", num()).put("max_results", num()), listOf("pattern"))),
         "grep_files" to JSONObject()
-            .put("description", "Search text or a regular expression inside files. Returns which file and which line.")
+            .put("description", "Search text or a regular expression inside files. Returns file, line and text. Skips binary files, .git, node_modules and build folders. Optional: `glob` (only files whose name matches, e.g. *.kt), `context` (lines shown before and after each match), `files_only` (just the list of files that match), `max_results`.")
             .put("parameters", S(JSONObject().put("path", str()).put("query", str())
-                .put("regex", bool()).put("case_sensitive", bool()), listOf("query"))),
+                .put("regex", bool()).put("case_sensitive", bool()).put("glob", str()).put("context", num())
+                .put("files_only", bool()).put("max_results", num()), listOf("query"))),
         "delete_file" to JSONObject()
             .put("description", "Delete a file or folder.")
             .put("parameters", S(JSONObject().put("path", str()).put("recursive", bool()), listOf("path"))),
@@ -1760,19 +1763,64 @@ object ToolRegistry {
         }
     }
 
+    private val SKIP_DIRS = setOf(".git", "node_modules", ".gradle", ".idea", "build", "dist", ".next", ".cache", "__pycache__")
+
+    private fun globRegex(pattern: String): Regex {
+        val sb = StringBuilder("^")
+        var i = 0
+        while (i < pattern.length) {
+            val c = pattern[i]
+            when {
+                c == '*' && i + 1 < pattern.length && pattern[i + 1] == '*' -> {
+                    i++
+                    if (i + 1 < pattern.length && pattern[i + 1] == '/') { i++; sb.append("(?:.*/)?") } else sb.append(".*")
+                }
+                c == '*' -> sb.append("[^/]*")
+                c == '?' -> sb.append("[^/]")
+                else -> sb.append(Regex.escape(c.toString()))
+            }
+            i++
+        }
+        return Regex(sb.append("$").toString(), RegexOption.IGNORE_CASE)
+    }
+
+    /** A cheap binary check: a NUL byte in the first 4 KB. */
+    private fun looksBinary(f: File): Boolean = try {
+        f.inputStream().use { ins ->
+            val buf = ByteArray(4096)
+            val n = ins.read(buf)
+            (0 until maxOf(n, 0)).any { buf[it] == 0.toByte() }
+        }
+    } catch (_: Exception) { false }
+
+    private fun walkClean(root: File) = root.walkTopDown().onEnter { it == root || it.name !in SKIP_DIRS }
+
     private fun readFile(context: Context, args: JSONObject): JSONObject {
         val f = resolve(context, args.safe("path"))
         if (!f.exists()) return err("not-found", "ফাইলটি নেই: ${f.name}")
         if (f.isDirectory) return listDir(context, args)
+        if (looksBinary(f)) return ok("binary file, ${f.length()} bytes — not text", "${f.name} বাইনারি ফাইল (${f.length()} বাইট)")
         return try {
-            val from = args.optInt("from_line", 0)
-            val to = args.optInt("to_line", 0)
-            var text = f.readText()
-            if (from > 0) {
-                val lines = text.split("\n")
-                text = lines.drop(maxOf(from - 1, 0)).let { if (to > 0) it.take(maxOf(to - from + 1, 1)) else it }.joinToString("\n")
+            val all = f.readLines()
+            val total = all.size
+            val tail = args.optInt("tail", 0)
+            val from = if (tail > 0) maxOf(total - tail + 1, 1) else maxOf(args.optInt("from_line", 1), 1)
+            val to = if (tail > 0) total else args.optInt("to_line", 0).let { if (it <= 0) total else minOf(it, total) }
+            val numbered = args.optBoolean("numbered")
+            val picked = if (from > total) emptyList() else all.subList(from - 1, maxOf(to, from - 1).coerceAtMost(total))
+            val sb = StringBuilder()
+            var shown = 0
+            for ((i, line) in picked.withIndex()) {
+                val row = if (numbered) "${from + i}\t$line\n" else line + "\n"
+                if (sb.length + row.length > 120_000) break
+                sb.append(row); shown++
             }
-            ok(text.take(120000), "${f.name} পড়া হয়েছে")
+            val last = from + shown - 1
+            if (shown < picked.size || last < total) {
+                sb.append("\n[… lines ").append(from).append('–').append(last).append(" of ").append(total)
+                    .append(" shown — pass from_line=").append(last + 1).append(" to continue]")
+            }
+            ok(sb.toString().trimEnd('\n'), "${f.name} পড়া হয়েছে ($total লাইন)")
         } catch (e: Exception) {
             err((e.message ?: e.toString()), "ফাইল পড়া যায়নি: ${f.name}")
         }
@@ -1792,37 +1840,78 @@ object ToolRegistry {
 
     private fun findFiles(context: Context, args: JSONObject): JSONObject {
         val root = resolve(context, args.safe("path"))
-        val pattern = args.safe("pattern", "*").substringAfterLast('/')
-        val regex = Regex("^" + Regex.escape(pattern).replace("\\*", ".*").replace("\\?", ".") + "$", RegexOption.IGNORE_CASE)
-        val out = JSONArray()
-        root.walkTopDown().take(4000).forEach {
-            if (out.length() < 200 && regex.matches(it.name)) out.put(it.absolutePath)
+        val raw = args.safe("pattern", "*").trim().ifBlank { "*" }
+        // A pattern with a slash matches the path under the search root; one without matches the name only.
+        val byPath = raw.contains('/')
+        val regex = globRegex(raw.removePrefix("./"))
+        val type = args.safe("type", "file").lowercase()
+        val within = args.optLong("changed_within_minutes", 0)
+        val cutoff = if (within > 0) System.currentTimeMillis() - within * 60_000 else 0L
+        val cap = args.optInt("max_results", 200).coerceIn(1, 1000)
+        val hits = ArrayList<File>()
+        for (it in walkClean(root).take(20_000)) {
+            if (it == root) continue
+            if (type == "file" && !it.isFile) continue
+            if (type == "dir" && !it.isDirectory) continue
+            if (cutoff > 0 && it.lastModified() < cutoff) continue
+            val rel = it.relativeTo(root).path.replace('\\', '/')
+            if (regex.matches(if (byPath) rel else it.name)) hits.add(it)
         }
-        return ok(out.toString(), "${out.length()} টি ফাইল পাওয়া গেছে")
+        val now = System.currentTimeMillis()
+        val out = JSONArray()
+        hits.sortedByDescending { it.lastModified() }.take(cap).forEach {
+            out.put(JSONObject().put("path", it.absolutePath).put("dir", it.isDirectory)
+                .put("bytes", if (it.isDirectory) 0 else it.length())
+                .put("age_minutes", ((now - it.lastModified()) / 60_000).coerceAtLeast(0)))
+        }
+        val more = if (hits.size > cap) " (আরও ${hits.size - cap}টি আছে)" else ""
+        return ok(out.toString(), "${out.length()} টি পাওয়া গেছে$more")
     }
 
     private fun grepFiles(context: Context, args: JSONObject): JSONObject {
         val root = resolve(context, args.safe("path"))
         val query = args.safe("query")
+        if (query.isEmpty()) return err("bad-args", "খোঁজার লেখা দরকার")
         val caseSensitive = args.optBoolean("case_sensitive")
         val matcher: (String) -> Boolean = if (args.optBoolean("regex")) {
-            val re = try { Regex(query, if (caseSensitive) emptySet() else setOf(RegexOption.IGNORE_CASE)) } catch (_: Exception) { null }
-            { s -> re?.containsMatchIn(s) == true }
+            val re = try { Regex(query, if (caseSensitive) emptySet() else setOf(RegexOption.IGNORE_CASE)) }
+            catch (e: Exception) { return err("bad-regex", "রেজেক্স ঠিক নয়: ${e.message}") }
+            { s -> re.containsMatchIn(s) }
         } else {
             { s -> if (caseSensitive) s.contains(query) else s.contains(query, ignoreCase = true) }
         }
+        val glob = args.safe("glob").takeIf { it.isNotBlank() }?.let { globRegex(it) }
+        val ctx = args.optInt("context", 0).coerceIn(0, 10)
+        val filesOnly = args.optBoolean("files_only")
+        val cap = args.optInt("max_results", 120).coerceIn(1, 500)
         val out = JSONArray()
-        root.walkTopDown().take(3000).forEach { f ->
-            if (out.length() >= 120 || !f.isFile || f.length() > 2_000_000) return@forEach
+        val matchedFiles = LinkedHashSet<String>()
+        var scanned = 0
+        val files = if (root.isFile) sequenceOf(root) else walkClean(root).take(20_000).filter { it.isFile }
+        for (f in files) {
+            if (out.length() >= cap || scanned >= 5000) break
+            if (f.length() > 2_000_000) continue
+            if (glob != null && !glob.matches(f.name)) continue
+            if (looksBinary(f)) continue
+            scanned++
             try {
-                f.readLines().forEachIndexed { i, line ->
-                    if (out.length() < 120 && matcher(line)) {
-                        out.put(JSONObject().put("file", f.absolutePath).put("line", i + 1).put("text", line.trim().take(200)))
+                val lines = f.readLines()
+                for (i in lines.indices) {
+                    if (out.length() >= cap) break
+                    if (!matcher(lines[i])) continue
+                    matchedFiles.add(f.absolutePath)
+                    if (filesOnly) { out.put(f.absolutePath); break }
+                    val o = JSONObject().put("file", f.absolutePath).put("line", i + 1).put("text", lines[i].trim().take(200))
+                    if (ctx > 0) {
+                        o.put("before", JSONArray(lines.subList(maxOf(0, i - ctx), i).map { it.trim().take(160) }))
+                        o.put("after", JSONArray(lines.subList(i + 1, minOf(lines.size, i + 1 + ctx)).map { it.trim().take(160) }))
                     }
+                    out.put(o)
                 }
             } catch (_: Exception) {}
         }
-        return ok(out.toString(), "${out.length()} টি মিল পাওয়া গেছে")
+        val capped = if (out.length() >= cap) " (সীমা $cap — আরও সংকীর্ণ করে খোঁজো)" else ""
+        return ok(out.toString(), "${matchedFiles.size}টি ফাইলে ${out.length()} টি মিল$capped")
     }
 
     private fun deleteFile(context: Context, args: JSONObject): JSONObject {
