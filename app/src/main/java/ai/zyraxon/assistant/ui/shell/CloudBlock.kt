@@ -35,6 +35,7 @@ import org.json.JSONObject
  */
 object CloudBlocks {
     private const val ORIGIN = "https://zyraxon-pro-x.lovable.app"
+    val origin: String get() = ORIGIN
 
     val fences: Set<String> = setOf(
         "chart", "datatable", "tabs", "diff", "patch", "tip", "note", "info", "important", "warning", "danger",
@@ -87,6 +88,11 @@ fun CloudBlock(lang: String, text: String, fallback: @Composable () -> Unit) {
                 overScrollMode = android.view.View.OVER_SCROLL_NEVER
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
+                // This page only ever shows the cloud's own block renderer: no
+                // local files, and no way to wander off to another site while the
+                // height bridge below is attached.
+                settings.allowFileAccess = false
+                settings.allowContentAccess = false
                 addJavascriptInterface(object {
                     @JavascriptInterface
                     fun height(px: Int) {
@@ -97,6 +103,9 @@ fun CloudBlock(lang: String, text: String, fallback: @Composable () -> Unit) {
                     }
                 }, "ZyraxonBlock")
                 webViewClient = object : WebViewClient() {
+                    override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean =
+                        !request.url.toString().startsWith(CloudBlocks.origin)
+
                     override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
                         if (request.isForMainFrame) failed = true
                     }

@@ -16,6 +16,13 @@ import org.junit.Test
 class SpeechCleaningTest {
 
     @Test
+    fun banglaSpeechReadsNumbersAndMoneyInBangla() {
+        assertEquals("দাম ১০০০ টাকা, ৫০ শতাংশ ছাড়", SpeechTextCleaner.clean("দাম ৳1,000, 50% ছাড়"))
+        assertEquals("এআই কাজ করছে", SpeechTextCleaner.clean("AI কাজ করছে"))
+        assertEquals("AI is ready 5", SpeechTextCleaner.clean("AI is ready 5"))
+    }
+
+    @Test
     fun stripsMarkdownAndEmojiFromSpokenText() {
         val spoken = SpeechTextCleaner.clean("**ঠিক আছে!** 😀 আমি ফাইল বানাচ্ছি 🎉 [ডক](https://x.dev)")
         assertFalse(spoken.contains("*"))
@@ -98,7 +105,7 @@ class SpeechCleaningTest {
         assertEquals("ঠিক আছে চলো", spoken)
         // A keycap is a digit followed by U+FE0F U+20E3. The mark is dropped and the
         // digit stays: it is a number the sentence is about.
-        assertEquals("নম্বর 1 দেখো", SpeechTextCleaner.clean("নম্বর 1\uFE0F\u20E3 দেখো"))
+        assertEquals("নম্বর ১ দেখো", SpeechTextCleaner.clean("নম্বর 1\uFE0F\u20E3 দেখো"))
     }
 
     @Test
@@ -126,7 +133,7 @@ class SpeechCleaningTest {
         // The drops are by block, so nothing adjacent to an emoji is collateral:
         // Bangla, Latin, digits, the Bangla full stop and the question mark all survive.
         assertEquals(
-            "কাজ শেষ। 2 + 2 = 4",
+            "কাজ শেষ। ২ + ২ = ৪",
             SpeechTextCleaner.clean("কাজ শেষ। 2 + 2 = 4")
         )
         assertEquals(

@@ -120,6 +120,47 @@ object SpeechTextCleaner {
         // Normalize spaces and punctuation
         out = out.replace(Regex("[ \\t\\r\\n]+"), " ")
         out = out.replace(Regex(" +([।,.?!;])"), "$1")
-        return out.trim()
+        out = out.trim()
+        return if (BANGLA.containsMatchIn(out)) banglaSpeech(out) else out
+    }
+
+    private val BANGLA = Regex("[\\u0980-\\u09FF]")
+    private val BN_DIGITS = "০১২৩৪৫৬৭৮৯"
+    private val THOUSANDS = Regex("(\\d),(?=\\d{3}(?!\\d))")
+    private val TAKA = Regex("৳\\s?(\\d[\\d.]*)")
+    private val DOLLAR = Regex("\\$\\s?(\\d[\\d.]*)")
+    private val PERCENT = Regex("(\\d)\\s?%")
+    private val ACRONYMS = listOf(
+        Regex("\\bAI\\b") to "এআই",
+        Regex("\\bAPI\\b") to "এপিআই",
+        Regex("\\bAPK\\b") to "এপিকে",
+        Regex("\\bURL\\b") to "ইউআরএল",
+        Regex("\\bUI\\b") to "ইউআই",
+        Regex("\\bPDF\\b") to "পিডিএফ",
+        Regex("\\bSMS\\b") to "এসএমএস",
+        Regex("\\bOTP\\b") to "ওটিপি",
+        Regex("\\bGB\\b") to "জিবি",
+        Regex("\\bMB\\b") to "এমবি",
+        Regex("(?i)\\bwi-?fi\\b") to "ওয়াইফাই",
+        Regex("\\bOK\\b") to "ঠিক আছে"
+    )
+
+    /**
+     * Makes a Bangla sentence read the way it is said: numbers become Bangla
+     * digits (so the Bangla voice reads them as Bangla numbers, not English),
+     * money and percent are spoken with their words, and common Latin acronyms
+     * get their Bangla reading. Text with no Bangla in it is left alone.
+     */
+    private fun banglaSpeech(text: String): String {
+        var out = text
+        var prev: String
+        do { prev = out; out = out.replace(THOUSANDS, "$1") } while (out != prev)
+        out = out.replace(TAKA) { "${it.groupValues[1]} টাকা" }
+        out = out.replace(DOLLAR) { "${it.groupValues[1]} ডলার" }
+        out = out.replace(PERCENT) { "${it.groupValues[1]} শতাংশ" }
+        for ((re, word) in ACRONYMS) out = re.replace(out, word)
+        val sb = StringBuilder(out.length)
+        for (ch in out) sb.append(if (ch in '0'..'9') BN_DIGITS[ch - '0'] else ch)
+        return sb.toString()
     }
 }
